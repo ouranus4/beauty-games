@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Сценарій відео — Ксенія Воржева · Beauty Games</title>
-<meta name="description" content="Сценарій відео «INSTAGRAM RE:START» для Ксенії Воржевої: текст, вставки, суфлер.">
+<meta name="description" content="Сценарій відео «INSTAGRAM RE:START» для Ксенії Воржевої.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,41 +55,20 @@ nav.toc a:hover{background:var(--pink)}
 .blk-h{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
 .blk-h b{font:900 16px/1.2 Montserrat,sans-serif;text-transform:uppercase}
 .blk-h span{flex:none;font:700 12px/1 "JetBrains Mono",monospace;color:var(--deep)}
-.blk-h button{flex:none;border:0;background:#FFE3F0;color:var(--deep);font:800 11px/1 Montserrat,sans-serif;text-transform:uppercase;padding:8px 10px;border-radius:999px;cursor:pointer}
 .slide{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#F4EEF1;color:#6B5762;font-size:13.5px}
 .slide::before{content:"На екрані: ";font-weight:800;color:#3B2A33}
 body.noslides .slide{display:none}
 .blk p{margin:0 0 14px;font-size:18px;line-height:1.6;color:#22141C}
 .ins{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:2px dashed #E3A800;background:#FFF7DA;color:#5A4300;font-size:15.5px}
-.ins::before{content:"✏️ Ваше: ";font-weight:800}
+.ins::before{content:"✏️ Твоє: ";font-weight:800}
 .var{margin-top:14px;padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(255,201,77,.18),rgba(255,46,136,.18));border:1px solid rgba(255,201,77,.5);font-size:14.5px;color:rgba(255,255,255,.9)}
 .var b{color:var(--gold)}
 footer{margin-top:50px;color:rgba(255,255,255,.55);font-size:13px;text-align:center}
-/* суфлер */
-#tp{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column}
-#tp.on{display:flex}
-#tp-scroll{flex:1;min-height:0;overflow-y:auto;padding:0 7vw;scrollbar-width:none}
-#tp-text{padding:40vh 0 70vh}
-#tp-scroll::-webkit-scrollbar{display:none}
-#tp.mirror #tp-scroll{transform:scaleX(-1)}
-#tp-text{max-width:1100px;margin:0 auto;font:700 var(--tps,44px)/1.45 Manrope,sans-serif;color:#fff}
-#tp-text h3{margin:1.4em 0 .5em;font:900 .5em/1.2 Montserrat,sans-serif;color:var(--pink);text-transform:uppercase;letter-spacing:.05em}
-#tp-text p{margin:0 0 .8em}
-#tp-text .ins{font-size:.55em;border-color:#E3A800;background:#2A2200;color:#FFD966}
-#tp-line{position:fixed;left:0;right:0;top:42vh;height:0;border-top:2px solid rgba(255,46,136,.6);pointer-events:none;z-index:51}
-#tp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px;background:#111;border-top:1px solid #333;font:700 13px/1 Montserrat,sans-serif}
-#tp-bar button{min-width:44px;height:44px;padding:0 14px;border-radius:12px;border:0;background:#2A2A2A;color:#fff;font:800 14px/1 Montserrat,sans-serif;cursor:pointer}
-#tp-bar button.go{background:var(--pink)}
-#tp-bar span{color:#aaa;min-width:70px;text-align:center}
 @media (max-width:640px){
   .hero{grid-template-columns:1fr}
   .hero img{width:120px;height:120px;aspect-ratio:1;border-radius:50%;order:-1;box-shadow:0 0 0 3px var(--pink),0 10px 40px rgba(255,46,136,.4)}
   .facts{grid-template-columns:1fr}
   .blk p{font-size:17px}
-  #tp-scroll{padding-left:5vw;padding-right:5vw}
-  #tp-bar{gap:6px;padding:8px}
-  #tp-bar button{min-width:40px;height:40px;padding:0 10px;font-size:13px}
-  #tp-bar span{min-width:58px}
 }
 </style>
 </head>
@@ -101,18 +80,17 @@ footer{margin-top:50px;color:rgba(255,255,255,.55);font-size:13px;text-align:cen
     <div>
       <span class="k">Для Ксенії Воржевої</span>
       <h1>Ваш сценарій<br><em>для відео</em></h1>
-      <p class="lede">Ксеніє, тут увесь текст відео «INSTAGRAM RE:START» від першої секунди до останньої. Від вас — тільки прочитати його на камеру. Монтаж, слайди, субтитри й кнопки робимо ми.</p>
+      <p class="lede">Ксюшо, тут увесь текст відео «INSTAGRAM RE:START» від першої секунди до останньої. Від тебе — тільки розповісти його на камеру. Монтаж, слайди, субтитри й кнопки робимо ми.</p>
       <div class="btns">
-        <button class="btn btn-p" id="open-tp">▶ Відкрити суфлер</button>
-        <a class="btn btn-g" href="#script">Читати сценарій</a>
-        <button class="btn btn-g" id="dl">⬇ Текст для суфлера (.txt)</button>
+        <a class="btn btn-p" href="#script">Читати сценарій</a>
+        <a class="btn btn-g" href="#prep">Що підготувати</a>
       </div>
     </div>
     <img src="assets/people/vorzheva.jpg" alt="Ксенія Воржева" width="900" height="1350">
   </div>
 
   <div class="facts">
-    <div><b>≈ 39 хв</b><span>готове відео разом з вашими вставками</span></div>
+    <div><b>≈ 39 хв</b><span>готове відео разом з твоїми вставками</span></div>
     <div><b>5 частин</b><span>можна записувати частинами й у кілька дублів</span></div>
     <div><b>2 дублі</b><span>заклику (частина 4): обидва записуємо, в монтаж іде один</span></div>
   </div>
@@ -120,26 +98,25 @@ footer{margin-top:50px;color:rgba(255,255,255,.55);font-size:13px;text-align:cen
   <div class="box">
     <h2>Як записувати</h2>
     <ul>
-      <li>Говоріть своїми словами, якщо так природніше. Головне — зберегти зміст і заклики.</li>
-      <li>Дивіться в камеру, а не в текст. Паузи після важливих фраз — це добре, ми їх залишимо.</li>
-      <li>Записуйте блоками. Збилися — повторіть фразу з початку, ми виріжемо зайве.</li>
-      <li>Жовті поля <b style="color:var(--gold)">✏️ Ваше</b> — тут ви розповідаєте своє: цифри, історію, приклади. Тільки реальні факти. Немає кейсу — просто пропускайте блок.</li>
+      <li>Говори своїми словами — головне зберегти зміст і заклики. Текст нижче — це опора, а не читання з листа.</li>
+      <li>Дивися в камеру. Паузи після важливих фраз — це добре, ми їх залишимо.</li>
+      <li>Записуй блоками. Збилася — повтори фразу з початку, ми виріжемо зайве.</li>
+      <li>Жовті поля <b style="color:var(--gold)">✏️ Твоє</b> — тут ти розповідаєш своє: цифри, історію, приклади. Тільки реальні факти. Немає кейсу — просто пропускай блок.</li>
       <li>Цін, дат і «залишилось 3 місця» у відео немає — так воно працюватиме довго.</li>
       <li>Світло спереду (вікно або лампа), петличка, телефон на рівні очей. Горизонтально, 1920×1080.</li>
-      <li>Суфлер: кнопка «Відкрити суфлер» на цій сторінці (на телефоні або ноутбуці) або завантажте .txt у будь-який застосунок-суфлер.</li>
     </ul>
   </div>
 
-  <div class="box todo">
+  <div class="box todo" id="prep">
     <h2>Що підготувати <em>до запису</em></h2>
     <label><input type="checkbox" data-k="t1"><span>Цифри про себе<small>Скільки років у професії, скільки учениць, скільки записів з Instagram на місяць, чек на старті й зараз.</small></span></label>
-    <label><input type="checkbox" data-k="t2"><span>Скріни для слайдів<small>Відгуки учениць, заявки в Direct, записи. Надішліть нам — ми вставимо в монтаж.</small></span></label>
+    <label><input type="checkbox" data-k="t2"><span>Скріни для слайдів<small>Відгуки учениць, заявки в Direct, записи. Надішли нам — ми вставимо в монтаж.</small></span></label>
     <label><input type="checkbox" data-k="t3"><span>Історія «як було / як стало»<small>4–5 речень фактів про старт і про те, що зараз.</small></span></label>
     <label><input type="checkbox" data-k="t4"><span>Приклад з ChatGPT або AI-фото<small>Запис екрана на 1–2 хвилини: план сторіс, підпис чи фото. Без інструкції «куди натискати».</small></span></label>
     <label><input type="checkbox" data-k="t5"><span>Кейс учениці (якщо є)<small>Хто вона → що було → що зробили → що стало. З її дозволу.</small></span></label>
     <label><input type="checkbox" data-k="t6"><span>Урок «AI-фотосесія без фотографа»<small>Це секретний подарок у кінці відео. Можна коротким відео або скрінами.</small></span></label>
-    <label><input type="checkbox" data-k="t7"><span>Розбір Instagram як бонус — так чи ні?<small>Якщо не хочете — просто пропустіть цей рядок у частині 4.</small></span></label>
-    <label><input type="checkbox" data-k="t8"><span>Одне питання, яке вам часто ставлять учениці<small>І ваша відповідь — для блоку «Питання».</small></span></label>
+    <label><input type="checkbox" data-k="t7"><span>Розбір Instagram як бонус — так чи ні?<small>Якщо не хочеш — просто пропусти цей рядок у частині 4.</small></span></label>
+    <label><input type="checkbox" data-k="t8"><span>Одне питання, яке вам часто ставлять учениці<small>І твоя відповідь — для блоку «Питання».</small></span></label>
   </div>
 
   <nav class="toc" id="toc"></nav>
@@ -150,20 +127,7 @@ footer{margin-top:50px;color:rgba(255,255,255,.55);font-size:13px;text-align:cen
 
   <div id="parts"></div>
 
-  <footer>Beauty Games · сторінка лише для Ксенії, не для публікації</footer>
-</div>
-
-<!-- суфлер -->
-<div id="tp" aria-hidden="true">
-  <div id="tp-line"></div>
-  <div id="tp-scroll"><div id="tp-text"></div></div>
-  <div id="tp-bar">
-    <button class="go" id="tp-play">▶</button>
-    <button id="tp-slow">−</button><span id="tp-speed">швидк. 3</span><button id="tp-fast">+</button>
-    <button id="tp-small">A−</button><button id="tp-big">A+</button>
-    <button id="tp-mirror">⇋ Дзеркало</button>
-    <button id="tp-close">✕ Закрити</button>
-  </div>
+  <footer>Beauty Games · сторінка лише для тебе, не для публікації</footer>
 </div>
 
 <script>
@@ -171,7 +135,7 @@ footer{margin-top:50px;color:rgba(255,255,255,.55);font-size:13px;text-align:cen
 // рядок = текст; {i:"…"} = вставка Ксенії; slide = що на екрані
 const PARTS = [
  {id:"p1", n:"Частина 1", t:"0:00–11:00", title:"Початок, подарунки, хто я", blocks:[
-  {time:"0:00", title:"Гачок", slide:"«Instagram за 10 хвилин на день — і записи на перманент та доглядові процедури» · ваше фото", lines:[
+  {time:"0:00", title:"Гачок", slide:"«Instagram за 10 хвилин на день — і записи на перманент та доглядові процедури» · твоє фото", lines:[
    "Як за 10 хвилин на день вести Instagram, з якого записуються на перманент і доглядові процедури, — без щоденних зйомок, без тисяч підписників і без SMM-ниці за гроші.",
    "Мене звати Ксенія Воржева, і в цьому відео я покажу чотири кроки, після яких профіль майстрині продає, поки ви працюєте."]},
   {time:"0:40", title:"Подарунки за перегляд", slide:"три коробки: «30 AI-промптів» · «15 серій сторіс» · третя закрита замком «Секретний подарунок»", lines:[
@@ -186,7 +150,7 @@ const PARTS = [
    "друге — карту RE:START: чотири кроки, як перезібрати Instagram майстрині перманенту чи косметологині;",
    "третє — як штучний інтелект бере на себе контент-план, тексти і навіть фото, і на Instagram іде 10 хвилин на день;",
    "і четверте — що робити, якщо ви хочете не просто більше клієнток, а вищий чек, своє навчання і нову сходинку в професії. Тут я розповім про проєкт, у якому я експертка й амбасадорка, і як він влаштований зсередини."]},
-  {time:"2:30", title:"Чому мені можна вірити", slide:"«Ксенія в цифрах» + ваші скріни відгуків і заявок", lines:[
+  {time:"2:30", title:"Чому мені можна вірити", slide:"«Ксенія в цифрах» + твої скріни відгуків і заявок", lines:[
    "Чому мені можна вірити. Я косметологиня з вищою медичною освітою і майстриня перманентного макіяжу. У професії…",
    {i:"скільки років. Далі 2–3 тверді факти з цифрами: скільки учениць пройшли навчання, скільки записів на місяць приходить з Instagram, який був чек на старті і який зараз."},
    "У мене студія в Запоріжжі, я навчаю майстрів офлайн і онлайн і веду їх на супроводі."]},
@@ -206,22 +170,22 @@ const PARTS = [
    "— Instagram для вас — щовечірня повинність, і ви не знаєте, що ще викласти;",
    "— ви хочете підняти ціну і не боятися, що клієнтки підуть;",
    "— ви думаєте про своє навчання, але не розумієте, з чого почати."]},
-  {time:"8:30", title:"Моя історія", slide:"«Як було» — ваше архівне фото → «Як стало» — студія, учениці", lines:[
+  {time:"8:30", title:"Моя історія", slide:"«Як було» — твоє архівне фото → «Як стало» — студія, учениці", lines:[
    "Я сама через це пройшла.",
-   {i:"як було, 4–5 речень фактів: де працювали на старті, яким був Instagram, скільки часу забирав, звідки приходили клієнтки, який був чек."},
+   {i:"як було, 4–5 речень фактів: де ти працювала на старті, яким був Instagram, скільки часу забирав, звідки приходили клієнтки, який був чек."},
    "А зараз…",
-   {i:"як стало: студія, учениці, навчання, супровід, що змінилося в доході й у вашому часі."},
+   {i:"як стало: студія, учениці, навчання, супровід, що змінилося в доході й у твоєму часі."},
    "І я точно знаю: різниця не в тому, що я знімаю більше сторіс. Я знімаю менше. Різниця — в системі."]}
  ]},
  {id:"p2", n:"Частина 2", t:"11:00–23:00", title:"Карта RE:START", blocks:[
-  {time:"11:00", title:"Карта", slide:"ви в кружечку в куті, на весь екран — «Карта RE:START», 4 кроки", lines:[
+  {time:"11:00", title:"Карта", slide:"ти в кружечку в куті, на весь екран — «Карта RE:START», 4 кроки", lines:[
    "Ось вона, карта RE:START. Чотири кроки. Я пройду кожен, і ви побачите всю логіку."]},
   {time:"11:30", title:"Крок 1. Позиціонування", slide:"шапка профілю «до» і «після»", lines:[
    "Перший крок — перестати бути «майстринею перманенту, м. Запоріжжя». Таких тисячі.",
    "За три секунди в шапці профілю клієнтка має зрозуміти три речі: хто ви, для кого і чому вам можна довіряти.",
    "Подивіться на приклад. «До»: «Перманентний макіяж. Запис у Direct». «Після»: «Природні брови для тих, хто боїться перманенту. Косметологиня з медичною освітою. 10 років практики».",
    "Відчуваєте різницю? У другому випадку клієнтка, яка боїться, думає: це для мене.",
-   {i:"ваш приклад: як ви змінили свою шапку або шапку учениці і що це дало (1–2 речення)."}]},
+   {i:"твій приклад: як ти змінила свою шапку або шапку учениці і що це дало (1–2 речення)."}]},
   {time:"14:00", title:"Крок 2. Контент, у якому є ви", slide:"«3 сторіс на день»: про роботу · про вас · корисна", lines:[
    "Другий крок — контент. Одна історія клієнтки продає краще, ніж десять фото до і після.",
    "Не «зробила брови», а: «Ця клієнтка п’ять років боялась перманенту, бо в подруги був невдалий досвід. Ми поговорили, я показала, як буде. Ось її реакція в дзеркалі».",
@@ -231,7 +195,7 @@ const PARTS = [
   {time:"17:00", title:"Крок 3. AI-помічник", slide:"запис екрана: ChatGPT", lines:[
    "Третій крок — віддати штучному інтелекту те, що забирає найбільше часу.",
    "Дивіться. Я відкриваю ChatGPT і пишу: «Я майстриня перманенту. Придумай п’ять ідей сторіс на тиждень, щоб клієнтки перестали боятися процедури». Через хвилину в мене план на тиждень.",
-   {i:"ваш реальний приклад, 1–2 хвилини: покажіть на екрані, як AI зробив вам план, підпис до поста чи фото для профілю. Тільки результат, без «куди натискати»."},
+   {i:"твій реальний приклад, 1–2 хвилини: покажи на екрані, як AI зробив тобі план, підпис до поста чи фото для профілю. Тільки результат, без «куди натискати»."},
    "Так само AI пише підписи, придумує ідеї для рилс і навіть робить фото для профілю. Готуєте контент раз на тиждень за пів години — і вечори знову ваші.",
    "Тридцять моїх промптів — це перший подарунок. А як зробити AI-фотосесію для профілю без фотографа, я покажу в секретному уроці. Слово назву в кінці."]},
   {time:"20:00", title:"Крок 4. Від записів до доходу", slide:"«Ціна · Продажі · Своє навчання»", lines:[
@@ -239,7 +203,7 @@ const PARTS = [
    "Для багатьох майстринь такий продукт — своє навчання. Ви вже вмієте те, чого хочуть навчитися інші. Це новий рівень доходу і новий статус у професії.",
    "Але тут самих сторіс уже не вистачить. Потрібні ціноутворення, продажі, особистий бренд, упаковка навчання, команда. Про це — за хвилину."]},
   {time:"21:30", title:"Кейс: було → стало", slide:"фото або скрін кейсу", lines:[
-   {i:"кейс учениці або клієнтки на супроводі, 1–1,5 хвилини: хто вона → що було, з цифрами → що зробили → що стало, з цифрами. Тільки реальний і з її дозволу. Немає — пропускайте."}]},
+   {i:"кейс учениці або клієнтки на супроводі, 1–1,5 хвилини: хто вона → що було, з цифрами → що зробили → що стало, з цифрами. Тільки реальний і з її дозволу. Немає — пропускай."}]},
   {time:"22:30", title:"Підсумок карти", slide:"карта повністю", lines:[
    "Отже, ще раз: позиціонування, контент, у якому є ви, AI-помічник і шлях від записів до доходу. Тепер у вас є вся система, і ви бачите логіку."]}
  ]},
@@ -260,7 +224,7 @@ const PARTS = [
    "Друге — команди і бали. Ви проходите сезон не сама, а в команді з іншими майстринями. Бали нараховуються за реальні дії: підняли ціну, запустили рекламу, зробили завдання. Це гра, і вона тримає в тонусі краще за будь-який дедлайн.",
    "Третє — експерти і куратор. Щотижня — тема і практик, який у ній працює. Завдання з перевіркою, а куратор поруч увесь сезон.",
    "Четверте — сцена. Реаліті знімається, учасниць бачать майстри з різних країн, а сезон завершується Гранд-фіналом у Тбілісі."]},
-  {time:"26:30", title:"Програма: 12 тижнів, 3 місяці", slide:"ви в кружечку, на весь екран — дорожня карта: 3 місяці по черзі", lines:[
+  {time:"26:30", title:"Програма: 12 тижнів, 3 місяці", slide:"ти в кружечку, на весь екран — дорожня карта: 3 місяці по черзі", lines:[
    "Тепер програма. Не буду читати назви уроків — розповім, що змінюється у вас щомісяця.",
    "Перший місяць — ви стаєте брендом. Мислення та енергія: звідки брати сили, щоб рости і не вигоріти. Ваш образ зі стилістом. Особистий бренд і Reels: як виглядати в камері впевнено, навіть якщо раніше ви її боялися.",
    "Результат місяця: профіль і образ, за якими клієнтка розуміє, хто ви і чому варто йти саме до вас.",
@@ -270,7 +234,7 @@ const PARTS = [
    "Третій місяць — ви виходите на новий рівень. Переговори і продажі: як називати ціну без страху і закривати в Direct. Масштабування: студія, навчання, свій напрям. А наприкінці — пітч-дек: ви упаковуєте свій проєкт так, щоб його можна було показати партнерам та інвесторам, і захищаєте його.",
    "Результат місяця: ви виходите із сезону з цифрами, планом росту і проєктом, який не соромно показати.",
    "Ведуть експерти-практики: маркетинг і упаковка, продажі, фінанси, податки, позиціонування.",
-   {i:"якщо ви ведете свою тему в програмі — скажіть яку."}]},
+   {i:"якщо ти ведеш свою тему в програмі — скажи яку."}]},
   {time:"29:00", title:"Гранд-фінал у Тбілісі", slide:"Тбілісі · сцена · 6 іконок фіналу", lines:[
    "А в кінці — Гранд-фінал у Тбілісі. Це не просто церемонія. Бізнес-квест. Батл переговорів. «Битва спікерів» — виступ на сцені у форматі TED. Reels-челендж. Пітч вашого проєкту перед реальними інвесторами. І урочиста вечеря з нагородженням переможниць.",
    "Уявіть: три місяці тому ви думали, що викласти в сторіс, а тепер виходите на сцену і розповідаєте про свій проєкт."]},
@@ -281,7 +245,7 @@ const PARTS = [
    "VIP — для тих, хто будує ім’я, своє навчання чи школу. Особиста робота з експертами і зйомки.",
    "Який підійде саме вам, залежить від того, де ви зараз і чого хочете. Тому ми не продаємо «в лоб»: спочатку розмова."]}
  ]},
- {id:"p4a", n:"Частина 4 · дубль А", t:"31:00–35:00", title:"Заклик: бронь місця", note:"Записуйте <b>обидва дублі частини 4</b> — А і Б. У монтаж піде один із них. Суму броні вголос не називаємо: вона буде на екрані й на кнопці, так її можна змінити без перезапису.", blocks:[
+ {id:"p4a", n:"Частина 4 · дубль А", t:"31:00–35:00", title:"Заклик: бронь місця", note:"Запиши <b>обидва дублі частини 4</b> — А і Б. У монтаж піде один із них. Суму броні вголос не називаємо: вона буде на екрані й на кнопці, так її можна змінити без перезапису.", blocks:[
   {time:"31:00", title:"Тут з’являється кнопка", slide:"стрілка вниз + «Забронювати місце»", lines:[
    "Ми не беремо в проєкт усіх підряд, бо працюємо на результат кожної учасниці. Тому спочатку — особистий дзвінок.",
    "Щоб дзвінок отримали ті, кому це справді потрібно, ми зробили бронь. Ви вносите невелику суму — вона на екрані — і за вами закріплюються місце в сезоні та особистий дзвінок з командою проєкту.",
@@ -292,7 +256,7 @@ const PARTS = [
    "Друге — особистий дзвінок-діагностика. Менеджерка розбере з вами, де ви зараз, який у вас чек і чого ви хочете, і чесно скаже, який формат вам підійде. Або що вам поки рано.",
    "Третє — бонуси від мене, які закріплюються за вами в момент броні.",
    "Перший бонус — воркбук «Моє перше навчання»: ваша учениця, програма, тарифи і план запуску. Заповнюєте його — і у вас на руках скелет вашого курсу.",
-   {i:"якщо погоджуєтесь: «Другий — я особисто розберу ваш Instagram: шапку, Актуальне, сторіс». Якщо ні — пропускайте."}]},
+   {i:"якщо погоджуєшся: «Другий — я особисто розберу ваш Instagram: шапку, Актуальне, сторіс». Якщо ні — пропускай."}]},
   {time:"33:30", title:"Як це працює", slide:"3 кроки: кнопка й оплата броні → менеджерка пише → дзвінок у зручний час", lines:[
    "Що зробити просто зараз.",
    "Натисніть кнопку під відео, залиште ім’я, телефон і зручний месенджер, оплатіть бронь.",
@@ -305,7 +269,7 @@ const PARTS = [
   {time:"31:30", title:"Бонуси від мене", slide:"коробки бонусів", lines:[
    "Для тих, хто приходить у проєкт через мене, є бонуси.",
    "Перший — воркбук «Моє перше навчання»: ваша учениця, програма, тарифи і план запуску.",
-   {i:"якщо погоджуєтесь: «Другий — я особисто розберу ваш Instagram: шапку, Актуальне, сторіс». Якщо ні — пропускайте."}]},
+   {i:"якщо погоджуєшся: «Другий — я особисто розберу ваш Instagram: шапку, Актуальне, сторіс». Якщо ні — пропускай."}]},
   {time:"32:30", title:"Як подати заявку", slide:"3 кроки: кнопка → форма → менеджерка напише", lines:[
    "Ми не беремо в проєкт усіх підряд, бо працюємо на результат кожної учасниці. Тому спочатку — заявка.",
    "Натисніть кнопку під відео. Залиште ім’я, телефон і зручний месенджер: Telegram, Viber чи WhatsApp.",
@@ -318,14 +282,14 @@ const PARTS = [
    "«Це дорого». Можна платити частинами. А навички ціноутворення окуповують участь, щойно ви піднімаєте ціну на свої процедури.",
    "«У мене мало підписників». Це неважливо. Ми про систему, роботи й дохід, а не про кількість підписників.",
    "«Я боюся сцени і чемпіонату». Це частина гри, а не іспит. І саме цей досвід потім видно у вашому профілі і у вашій впевненості.",
-   {i:"одне питання, яке вам реально ставлять учениці, і ваша відповідь."}]},
+   {i:"одне питання, яке тобі реально ставлять учениці, і твоя відповідь."}]},
   {time:"37:00", title:"Секретний подарунок", slide:"відкривається третя коробка — «Урок Ксенії: AI-фотосесія без фотографа»", lines:[
    "Ви додивилися до кінця, і я обіцяла секретний подарунок.",
    "Це мій урок «AI-фотосесія без фотографа»: як зробити гарні фото для профілю за допомогою штучного інтелекту, без студії і без грошей на фотографа."]},
   {time:"37:40", title:"Кодове слово", slide:"великими літерами: «Напишіть у Direct @beauty_games.pro слово ПОДАРУНОК»", lines:[
    "Щоб забрати всі три подарунки — 30 промптів, гайд по сторіс і мій урок, — напишіть у Direct Instagram @beauty_games.pro одне слово: ПОДАРУНОК.",
    "Бот перевірить підписку і одразу надішле всі подарунки."]},
-  {time:"38:15", title:"Фінал", slide:"ваше фото + кнопка під відео", lines:[
+  {time:"38:15", title:"Фінал", slide:"твоє фото + кнопка під відео", lines:[
    "Я дуже хочу, щоб ви перестали жити від віконця до віконця і знову отримували задоволення від своєї професії.",
    "Карта у вас є. Хочете пройти її разом з нами — кнопка під відео.",
    "До зустрічі в Beauty Games!"]}
@@ -340,7 +304,7 @@ PARTS.forEach(p => {
   let h = `<section class="part" id="${p.id}"><div class="part-h"><span class="n">${p.n}</span><span class="t">${p.t}</span></div><h2>${p.title}</h2>`;
   if (p.note) h += `<div class="var">${p.note}</div>`;
   p.blocks.forEach((b, bi) => {
-    h += `<div class="blk" id="${p.id}-${bi}"><div class="blk-h"><b>${b.title}</b><span>${b.time}</span><button data-tp="${p.id}-${bi}">Суфлер звідси</button></div>`;
+    h += `<div class="blk" id="${p.id}-${bi}"><div class="blk-h"><b>${b.title}</b><span>${b.time}</span></div>`;
     if (b.slide) h += `<div class="slide">${esc(b.slide)}</div>`;
     b.lines.forEach(l => { h += typeof l === 'string' ? `<p>${esc(l)}</p>` : `<div class="ins">${esc(l.i)}</div>`; });
     h += `</div>`;
@@ -356,76 +320,6 @@ document.querySelectorAll('.todo input').forEach(cb => {
   cb.addEventListener('change', () => { try { localStorage.setItem('ks-vsl-' + cb.dataset.k, cb.checked ? '1' : '0'); } catch (e) {} });
 });
 
-// .txt
-function plainText() {
-  let t = 'СЦЕНАРІЙ ВІДЕО «INSTAGRAM RE:START» — Ксенія Воржева\n[✏️ ...] — тут ваше\n';
-  PARTS.forEach(p => {
-    t += `\n\n========== ${p.n.toUpperCase()} · ${p.title.toUpperCase()} ==========\n`;
-    p.blocks.forEach(b => {
-      t += `\n--- ${b.title} ---\n\n`;
-      b.lines.forEach(l => { t += (typeof l === 'string' ? l : `[✏️ ${l.i}]`) + '\n\n'; });
-    });
-  });
-  return t;
-}
-document.getElementById('dl').addEventListener('click', () => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([plainText()], {type: 'text/plain;charset=utf-8'}));
-  a.download = 'Сценарій_Ксенії_VSL.txt'; a.click();
-});
-
-// ---------- СУФЛЕР ----------
-const tp = document.getElementById('tp'), sc = document.getElementById('tp-scroll'), tx = document.getElementById('tp-text');
-let tpHtml = '';
-PARTS.forEach(p => p.blocks.forEach((b, bi) => {
-  tpHtml += `<h3 id="tp-${p.id}-${bi}">${p.n} · ${b.title}</h3>`;
-  b.lines.forEach(l => { tpHtml += typeof l === 'string' ? `<p>${esc(l)}</p>` : `<div class="ins">${esc(l.i)}</div>`; });
-}));
-tx.innerHTML = tpHtml;
-let playing = false, speed = 3, size = 44, raf = null, last = 0, acc = 0;
-try { size = +localStorage.getItem('ks-tp-size') || size; speed = +localStorage.getItem('ks-tp-speed') || speed; } catch (e) {}
-if (innerWidth < 640 && size === 44) size = 30;
-const sp = document.getElementById('tp-speed'), play = document.getElementById('tp-play');
-function apply() {
-  tx.style.setProperty('--tps', size + 'px'); sp.textContent = 'швидк. ' + speed;
-  try { localStorage.setItem('ks-tp-size', size); localStorage.setItem('ks-tp-speed', speed); } catch (e) {}
-}
-function step(ts) {
-  if (!playing) return;
-  if (last) { acc += (ts - last) * speed * 0.012; const d = Math.floor(acc); if (d) { sc.scrollTop += d; acc -= d; } }
-  last = ts; raf = requestAnimationFrame(step);
-}
-function setPlay(v) { playing = v; play.textContent = v ? '❚❚' : '▶'; last = 0; if (v) raf = requestAnimationFrame(step); else cancelAnimationFrame(raf); }
-function openTp(from) {
-  tp.classList.add('on'); tp.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; apply();
-  const el = from && document.getElementById('tp-' + from);
-  sc.scrollTop = 0;
-  if (el) sc.scrollTop = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - sc.clientHeight * 0.4;
-  try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
-}
-function closeTp() {
-  setPlay(false); tp.classList.remove('on'); tp.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
-  try { document.fullscreenElement && document.exitFullscreen(); } catch (e) {}
-}
-document.getElementById('open-tp').onclick = () => openTp();
-document.querySelectorAll('[data-tp]').forEach(b => b.onclick = () => openTp(b.dataset.tp));
-play.onclick = () => setPlay(!playing);
-document.getElementById('tp-slow').onclick = () => { speed = Math.max(1, speed - 1); apply(); };
-document.getElementById('tp-fast').onclick = () => { speed = Math.min(12, speed + 1); apply(); };
-document.getElementById('tp-small').onclick = () => { size = Math.max(18, size - 4); apply(); };
-document.getElementById('tp-big').onclick = () => { size = Math.min(90, size + 4); apply(); };
-document.getElementById('tp-mirror').onclick = () => tp.classList.toggle('mirror');
-document.getElementById('tp-close').onclick = closeTp;
-sc.addEventListener('click', () => setPlay(!playing));
-document.addEventListener('keydown', e => {
-  if (!tp.classList.contains('on')) return;
-  if (e.code === 'Space') { e.preventDefault(); setPlay(!playing); }
-  else if (e.key === 'ArrowUp') { e.preventDefault(); sc.scrollTop -= 80; }
-  else if (e.key === 'ArrowDown') { e.preventDefault(); sc.scrollTop += 80; }
-  else if (e.key === 'ArrowRight') { speed = Math.min(12, speed + 1); apply(); }
-  else if (e.key === 'ArrowLeft') { speed = Math.max(1, speed - 1); apply(); }
-  else if (e.key === 'Escape') closeTp();
-});
 </script>
 </body>
 </html>
