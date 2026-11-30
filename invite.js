@@ -46,7 +46,7 @@
   /* ---------- персоналізація ---------- */
   if (name) {
     var greet = (D.g || 'Дорогая').trim();
-    $('envSmall').textContent = 'для: ' + name;
+    if ($('envSmall')) $('envSmall').textContent = 'для: ' + name;
     $('cardTo').textContent = greet + ' ' + name + ',';
     $('hello').textContent = greet + ' ' + name + '!';
     $('teamName').textContent = name;
