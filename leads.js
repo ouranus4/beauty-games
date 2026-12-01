@@ -31,6 +31,10 @@ window.BG_LEADS_URL_WEBINAR = '';
 // Адреса виду https://<проєкт>.vercel.app/api/lead. Форми зі списку йдуть туди замість лімітного e2t.
 window.BG_LEADS_API = 'https://bg-leads.vercel.app/api/lead';
 window.BG_LEADS_API_FORMS = ['webinar', 'blackfriday'];
+// CRM команди (beauty-games.pro/crm, база Supabase): кожна заявка паралельно падає в «Продажі» зі статусом «Нова».
+// Ключ публічний (publishable): він дозволяє тільки додати заявку через submit_lead, читати базу ним не можна.
+window.BG_CRM_URL = 'https://idxfafubfosdmscgaqgq.supabase.co/rest/v1/rpc/submit_lead';
+window.BG_CRM_KEY = 'sb_publishable_GtvFzIpgKyYytXOcfNV1lg_eTzYnd1d';
 
 (function () {
   var SUBJECT = {
@@ -144,6 +148,19 @@ window.BG_LEADS_API_FORMS = ['webinar', 'blackfriday'];
       });
   }
 
+  // у CRM — фоном: на успіх форми не впливає, помилки ковтаємо
+  function viaCrm(p) {
+    if (!window.BG_CRM_URL || !window.BG_CRM_KEY) return;
+    try {
+      fetch(window.BG_CRM_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: window.BG_CRM_KEY, Authorization: 'Bearer ' + window.BG_CRM_KEY },
+        body: JSON.stringify({ p: p }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   window.bgLeadsOn = function () {
     return !!(window.fetch && (window.BG_LEADS_EMAIL || window.BG_LEADS_URL));
   };
@@ -173,6 +190,7 @@ window.BG_LEADS_API_FORMS = ['webinar', 'blackfriday'];
     // Тест: старт із поп-апа, сторінка /avatar або заявка з уже заповненою картою гравця
     var isTest = !isBF && form === 'participant' && (p.page === 'avatar-start' || /avatar/.test(location.pathname) || !!(p.situation || p.goal || p.pains));
     if (isTest) p.form = 'test';
+    viaCrm(p);
     if (window.BG_LEADS_EMAIL) jobs.push(viaEmail(p));
     // запасне сповіщення через @email2telegrambot (ліміт 30/міс) — лише поки немає свого бота через BG_LEADS_URL
     var bfUrl = isBF && window.BG_LEADS_URL_BF;
