@@ -244,7 +244,7 @@ function supabaseApi() {
       const s = await this.session(); if (!s) return null;
       const p = unwrap(await sb.from("profiles").select("*").eq("id", s.user.id).maybeSingle());
       if (!p) return null;
-      return { id: p.id, name: p.name || p.email, title: p.title || "", role: p.title || (p.role === "admin" ? "Админ" : "Команда"), owner: p.role === "admin", admin: p.role === "admin", canWrite: true, status: p.approved ? "active" : "pending" };
+      return { id: p.id, email: p.email || "", name: p.name || p.email, title: p.title || "", role: p.title || (p.role === "admin" ? "Админ" : "Команда"), owner: p.role === "admin", admin: p.role === "admin", canWrite: true, status: p.approved ? "active" : "pending" };
     },
     async list(t) { try { return unwrap(await sb.from(t).select("*").order("id")); } catch { return []; } },
     async insert(t, row) { return unwrap(await sb.from(t).insert(row).select().single()); },
@@ -470,6 +470,7 @@ async function boot() {
     $("outBtn").hidden = !api.auth;
     show("app");
     await loadAll();
+    greet();
   } catch (err) { show("pending"); $("pendingText").textContent = errText(err); }
 }
 
@@ -494,6 +495,61 @@ function peopleNames() {
   for (const n of [...PEOPLE.map(p => p.name), ...rows.team.map(r => r.name), ...L.owner]) if (n && !out.includes(n)) out.push(n);
   return out;
 }
+function greet(force) {
+  const key = "bg-crm-hello-" + (ME.id || "x");
+  const today = new Date().toDateString();
+  let seen = "";
+  try { seen = localStorage.getItem(key) || ""; } catch {}
+  const needRole = !ME.title;
+  if (!force && !needRole && seen === today) return;
+  const h = new Date().getHours();
+  const hi = h >= 5 && h < 12 ? "Доброе утро" : h >= 12 && h < 17 ? "Добрый день" : h >= 17 && h < 23 ? "Добрый вечер" : "Доброй ночи";
+  const first = String(ME.name || "").trim().split(/\s+/)[0] || "";
+  $("hTitle").textContent = hi + (first ? ", " + first : "") + "!";
+  const av = $("hAv"); av.textContent = ""; av.append(avatar(ME.name));
+  $("hWho").textContent = [ME.name, ME.title || (ME.admin ? "Админ" : ""), ME.email].filter(Boolean).join(" · ");
+
+  const box = $("hStats"); box.textContent = "";
+  const stat = (label, value, note, cls, fn) => {
+    const b = el("button", "h-stat " + (cls || "")); b.type = "button";
+    b.append(el("span", "h-v", value), el("span", "h-l", label)); if (note) b.append(el("span", "h-n", note));
+    b.onclick = () => { $("hello").close(); fn(); }; box.append(b);
+  };
+  const mine = rows.tasks.filter(r => isMine(r.owner) && !TASK_DONE.includes(r.status));
+  const late = mine.filter(r => overdue(r.due)).length;
+  stat("мои задачи", String(mine.length), late ? "просрочено " + late : "без просрочек", late ? "bad" : "", () => go("tasks", "mine"));
+  const next = rows.schedule.filter(r => { const d = parseDay(r.date); return d && d >= TODAY; })
+    .sort((a, b) => (parseDay(a.date) - parseDay(b.date)) || String(a.time || "").localeCompare(String(b.time || "")))[0];
+  stat("ближайший урок", next ? next.date : "—", next ? next.title : "расписания нет", "", () => go("schedule"));
+  const fresh = rows.candidates.filter(r => r.status === "Новая").length;
+  stat("новые клиенты", String(fresh), "ждут первого сообщения", fresh ? "warn" : "", () => { view = "list"; go("candidates", "Новая"); });
+  if (ME.owner || ME.admin) stat("ждут подтверждения", String(ACCESS.pending.length), "заявки в команду", ACCESS.pending.length ? "warn" : "", () => go("team"));
+
+  const role = $("hRoleBox"); role.hidden = !needRole;
+  if (needRole) {
+    $("hName").value = ME.name || "";
+    const sel = $("hRole"); sel.textContent = ""; sel.append(new Option("— выберите свою роль —", ""));
+    for (const r of L.roles) sel.append(new Option(r, r));
+    $("hRoleOther").value = "";
+  }
+  const sync = () => { $("hGo").disabled = needRole && !($("hRole").value || $("hRoleOther").value.trim()) || needRole && !$("hName").value.trim(); };
+  $("hRole").onchange = sync; $("hRoleOther").oninput = sync; $("hName").oninput = sync; sync();
+  $("hMsg").textContent = "";
+  $("hGo").textContent = needRole ? "Сохранить и начать" : "Начать работу";
+  $("hGo").onclick = async () => {
+    if (needRole) {
+      const name = $("hName").value.trim(), title = $("hRoleOther").value.trim() || $("hRole").value;
+      $("hGo").disabled = true;
+      try { await api.setMyProfile(name, title); ME.name = name; ME.title = title; ME.role = title; renderMe(); }
+      catch (e) { $("hMsg").textContent = errText(e); $("hGo").disabled = false; return; }
+    }
+    try { localStorage.setItem(key, today); } catch {}
+    $("hello").close();
+  };
+  $("hello").oncancel = e => { if (needRole) e.preventDefault(); else { try { localStorage.setItem(key, today); } catch {} } };
+  $("hello").showModal();
+}
+
 function openProfile() {
   $("pName").value = ME.name || "";
   const sel = $("pRole"); sel.textContent = ""; sel.append(new Option("— выберите —", ""));

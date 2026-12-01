@@ -285,6 +285,26 @@
   <div class="dlg-foot"><span class="sp"></span><button class="btn primary" id="pSave" type="button">Сохранить</button></div>
 </dialog>
 
+<dialog id="hello" class="hello">
+  <div class="h-top">
+    <div class="gate-3d" data-i="logo3d"></div>
+    <div class="h-av" id="hAv"></div>
+  </div>
+  <h2 class="h-title" id="hTitle"></h2>
+  <p class="h-who" id="hWho"></p>
+  <div class="h-role" id="hRoleBox" hidden>
+    <p class="h-role-t">Давайте познакомимся: подтвердите имя и выберите свою роль в проекте. Так команда будет видеть, кто есть кто.</p>
+    <div class="fields">
+      <label class="full">Имя и фамилия<input id="hName" autocomplete="name"></label>
+      <label>Моя роль<select id="hRole"></select></label>
+      <label>Или своя роль<input id="hRoleOther" placeholder="если нет в списке"></label>
+    </div>
+  </div>
+  <div class="h-stats" id="hStats"></div>
+  <p class="msg err" id="hMsg"></p>
+  <button class="btn primary wide" id="hGo" type="button">Начать работу</button>
+</dialog>
+
 <dialog id="gn" class="ask">
   <div class="dlg-head"><h2>Собрать расписание</h2><button class="x" id="gClose" type="button" aria-label="Закрыть">×</button></div>
   <div class="fields">
