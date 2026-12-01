@@ -248,6 +248,7 @@
       <div class="page-a" id="pageActions">
         <label class="search" id="searchWrap"><svg><use href="#i-search"></use></svg><input id="search" type="search" placeholder="Поиск"></label>
         <button class="btn ghost" id="viewBtn" type="button" hidden></button>
+        <button class="btn ghost" id="genBtn" type="button" hidden>Собрать сетку</button>
         <button class="btn primary" id="addBtn" type="button"><svg><use href="#i-plus"></use></svg><span>Добавить</span></button>
       </div>
     </header>
@@ -282,6 +283,19 @@
     <p class="msg err full" id="pMsg"></p>
   </div>
   <div class="dlg-foot"><span class="sp"></span><button class="btn primary" id="pSave" type="button">Сохранить</button></div>
+</dialog>
+
+<dialog id="gn" class="ask">
+  <div class="dlg-head"><h2>Собрать расписание</h2><button class="x" id="gClose" type="button" aria-label="Закрыть">×</button></div>
+  <div class="fields">
+    <p class="muted full">Для каждой недели программы создам 3 урока: вторник и четверг уроки, суббота практика. Темы и спикеры возьмутся из раздела «Программа». Потом любой урок можно поправить.</p>
+    <label class="full">Вторник первой недели<input id="gStart" placeholder="напр. 12.01.2027"></label>
+    <label>Время уроков вт и чт<input id="gTime" value="19:00"></label>
+    <label>Время практики в сб<input id="gSat" value="11:00"></label>
+    <label>Сколько недель<input id="gWeeks" type="number" min="1" max="12" value="12"></label>
+    <p class="msg err full" id="gMsg"></p>
+  </div>
+  <div class="dlg-foot"><span class="sp"></span><button class="btn primary" id="gGo" type="button">Собрать</button></div>
 </dialog>
 
 <dialog id="ask" class="ask">

@@ -79,7 +79,7 @@ const ENT = {
     ],
   },
   tasks: {
-    title: "Задачи", sub: "Кто что делает и к какому сроку", icon: "calendar", one: "задачу",
+    title: "Задачи", sub: "Кто что делает и к какому сроку", icon: "ticket", one: "задачу",
     status: "status", statuses: L.task, nameField: "text", who: "owner",
     line: r => [r.due ? "срок " + r.due : "", r.author ? "от: " + r.author : "", r.meeting].filter(Boolean).join(" · "),
     next: r => r.note || "", late: r => !TASK_DONE.includes(r.status) && overdue(r.due),
@@ -140,6 +140,20 @@ const ENT = {
       ["date", "Дата", "date"], ["materials", "Материалы (ссылка)", "link"], ["note", "Комментарий", "area"],
     ],
   },
+  schedule: {
+    title: "Расписание", sub: "Уроки потока по датам: кто ведёт, ссылка на эфир, запись", icon: "calendar", one: "урок",
+    status: "status", statuses: L.lesson, nameField: "title",
+    line: r => [r.date ? r.date + (r.time ? ", " + r.time : "") : "дата не назначена", r.format, r.duration].filter(Boolean).join(" · "),
+    warn: r => r.speaker ? "" : "Спикер не назначен",
+    next: r => r.speaker ? "Ведёт: " + r.speaker : "",
+    group: r => r.week ? "Неделя " + r.week + (weekTitle(r.week) ? " · " + weekTitle(r.week) : "") : "Без недели",
+    sort: (a, b) => (a.week || 99) - (b.week || 99) || ((parseDay(a.date) || 9e15) - (parseDay(b.date) || 9e15)) || String(a.time || "").localeCompare(String(b.time || "")),
+    fields: [
+      ["title", "Тема урока", "text", 1], ["week", "Неделя программы", "num"], ["date", "Дата", "date"], ["time", "Время (Киев)"],
+      ["format", "Формат", L.format], ["duration", "Длительность"], ["speaker", "Кто ведёт", "speaker"], ["status", "Статус", L.lesson],
+      ["link", "Ссылка на эфир (Zoom)", "link"], ["recording", "Запись", "link"], ["materials", "Материалы и задание", "link"], ["note", "Комментарий", "area"],
+    ],
+  },
   partners: {
     title: "Партнёры", sub: "Кураторы, амбассадоры, бренды и спонсоры", icon: "crown", one: "партнёра",
     status: "status", statuses: L.contact, who: "owner",
@@ -156,7 +170,7 @@ const PAGES = {
   dash: { title: "Дашборд", sub: "Сводка по продажам, задачам и программе", icon: "chart" },
   team: { title: "Команда", sub: "Кто есть кто и у кого есть доступ", icon: "team" },
 };
-const NAV = ["dash", "candidates", "finance", "tasks", "meetings", "speakers", "program", "partners", "team"];
+const NAV = ["dash", "candidates", "finance", "tasks", "meetings", "speakers", "program", "schedule", "partners", "team"];
 const TABLES = [...Object.keys(ENT), "touches", "team"];
 let PEOPLE = [];
 
@@ -472,6 +486,9 @@ function isMine(name) {
   const a = String(name).trim().toLowerCase(), b = String(ME.name).trim().toLowerCase();
   return a === b || b.split(/\s+/)[0] === a || a.split(/\s+/)[0] === b.split(/\s+/)[0] && a.split(/\s+/).length === 1;
 }
+function weekRow(n) { return rows.program.find(r => Number(r.week) === Number(n)); }
+function weekTitle(n) { const r = weekRow(n); return r ? String(r.topic || "").replace(/^Неделя\s*\d+\.\s*/, "") : ""; }
+function fmtDate(d) { return d.getDate() + "." + (d.getMonth() + 1) + "." + d.getFullYear(); }
 function peopleNames() {
   const out = [];
   for (const n of [...PEOPLE.map(p => p.name), ...rows.team.map(r => r.name), ...L.owner]) if (n && !out.includes(n)) out.push(n);
@@ -536,6 +553,7 @@ function render() {
   $("addBtn").hidden = isDash || isTeam || ME.canWrite === false;
   const E = ENT[tab];
   $("viewBtn").hidden = !(E && E.board);
+  $("genBtn").hidden = tab !== "schedule" || ME.canWrite === false;
   if (E && E.board) { $("viewBtn").textContent = ""; $("viewBtn").append(icon(view === "board" ? "list" : "board"), el("span", null, view === "board" ? "Списком" : "Доской")); }
   const old = $("pageActions").querySelector(".countdown"); if (old) old.remove();
   if (isDash) return renderDash(list);
@@ -709,6 +727,10 @@ function renderDash(list) {
   if (next[0]) mItems.push({ main: next[0].title, small: "следующая", side: [next[0].date, next[0].time].filter(Boolean).join(", "), cls: "warn", fn: () => openIn("meetings", next[0]) });
   for (const r of past.slice(0, 3)) mItems.push({ main: r.title, small: [r.recording ? "запись" : "", r.summary ? "конспект" : ""].filter(Boolean).join(" · "), side: r.date || "", fn: () => openIn("meetings", r) });
   grid.append(rowsList(panel("tv", "Встречи"), mItems, "Встреч пока нет."));
+  const upcoming = rows.schedule.filter(r => { const d = parseDay(r.date); return d && d >= TODAY; })
+    .sort((a, b) => (parseDay(a.date) - parseDay(b.date)) || String(a.time || "").localeCompare(String(b.time || ""))).slice(0, 5)
+    .map(r => ({ main: r.title, small: r.speaker ? "ведёт " + r.speaker : "спикер не назначен", side: [r.date, r.time].filter(Boolean).join(", "), cls: r.speaker ? "" : "warn", fn: () => openIn("schedule", r) }));
+  grid.append(rowsList(panel("calendar", "Ближайшие уроки"), upcoming, rows.schedule.length ? "Ближайших уроков нет." : "Расписание ещё не собрано: раздел «Расписание» → «Собрать сетку»."));
 
   const src = {}; for (const r of C) if (r.source) src[r.source] = (src[r.source] || 0) + 1;
   grid.append(bars(panel("shop", "Откуда приходят клиенты"), Object.entries(src).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, v, ""])));
@@ -824,7 +846,12 @@ function openForm(r) {
   for (const [k, label, type, req] of E.fields) {
     const lab = el("label", ["area", "long", "link"].includes(type) ? "full" : "", label + (req ? " *" : ""));
     let inp;
-    if (type === "people") {
+    if (type === "speaker") {
+      inp = el("select"); inp.append(new Option("—", ""));
+      const opts = []; for (const n of [...rows.speakers.map(x => x.name), ...peopleNames()]) if (n && !opts.includes(n)) opts.push(n);
+      for (const o of opts) inp.append(new Option(o, o));
+      const cur = r && r[k]; if (cur && !opts.includes(cur)) inp.append(new Option(cur, cur));
+    } else if (type === "people") {
       inp = el("select"); inp.append(new Option("—", ""));
       const opts = peopleNames();
       for (const o of opts) inp.append(new Option(o, o));
@@ -907,6 +934,28 @@ function wireApp() {
     finally { $("pSave").disabled = false; }
   };
   $("pClose").onclick = () => $("prof").close();
+  $("genBtn").onclick = () => { $("gMsg").textContent = ""; $("gn").showModal(); };
+  $("gClose").onclick = () => $("gn").close();
+  $("gGo").onclick = async () => {
+    const start = parseDay($("gStart").value), time = $("gTime").value.trim() || "19:00", sat = $("gSat").value.trim() || "11:00";
+    if (!start) { $("gMsg").textContent = "Впишите дату первого вторника, например 12.01.2027."; return; }
+    if (start.getDay() !== 2) { $("gMsg").textContent = "Эта дата не вторник. Впишите дату вторника первой недели."; return; }
+    const weeks = Math.max(1, Math.min(12, Number($("gWeeks").value) || 12));
+    const plan = [];
+    for (let w = 1; w <= weeks; w++) {
+      const pr = weekRow(w) || {}, topic = weekTitle(w) || "Тема недели " + w, spk = pr.speaker || null;
+      const base = new Date(start); base.setDate(start.getDate() + (w - 1) * 7);
+      const d = k => { const x = new Date(base); x.setDate(base.getDate() + k); return fmtDate(x); };
+      plan.push({ week: w, date: d(0), time, format: "Урок", duration: "60 мин + 30 мин вопросы", title: topic, speaker: spk, status: "Идея" });
+      plan.push({ week: w, date: d(2), time, format: "Урок", duration: "60 мин + 30 мин вопросы", title: topic + " (часть 2)", speaker: spk, status: "Идея" });
+      plan.push({ week: w, date: d(4), time: sat, format: "Практика", duration: "90 мин", title: "Практика: " + (pr.assignment || "задание недели"), speaker: null, status: "Идея" });
+    }
+    if (rows.schedule.length && !await ask("В расписании уже есть " + rows.schedule.length + " уроков. Добавить ещё " + plan.length + "?", "Добавить")) return;
+    $("gGo").disabled = true; $("gMsg").textContent = "Создаю " + plan.length + " уроков…";
+    try { for (const row of plan) await api.insert("schedule", row); $("gn").close(); toast("Расписание собрано: " + plan.length + " уроков"); await loadAll(); }
+    catch (e) { $("gMsg").textContent = errText(e); }
+    finally { $("gGo").disabled = false; }
+  };
   $("pReload").onclick = () => boot();
   $("dlgForm").addEventListener("submit", async e => {
     if (e.submitter && e.submitter.value !== "save") return;
