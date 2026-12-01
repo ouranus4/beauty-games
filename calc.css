@@ -289,3 +289,15 @@
   background:rgba(233,198,126,.1);border:1px solid rgba(233,198,126,.35);
   font-size:13.5px;color:var(--gold-1);
 }
+
+/* ---------- калькулятор від мами перманенту ---------- */
+.calc-irina{display:flex;gap:14px;align-items:center;max-width:720px;padding:14px 16px;border-radius:var(--r-md);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.calc-irina img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none;border:2px solid rgba(233,198,126,.6)}
+.calc-irina p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.calc-irina b{color:#fff}
+.calc-tip{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--gold-1,#e9c67e);background:rgba(233,198,126,.07);border-radius:0 10px 10px 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.calc-tip b{color:#fff}
+.r-tile-wide{grid-column:1 / -1}
+.r-tile-warn{background:rgba(255,87,174,.08);border-color:rgba(255,87,174,.4)}
+.r-tile-warn b{color:#FF8CC6}
+@media (max-width:560px){.calc-irina{align-items:flex-start}.calc-irina img{width:56px;height:56px}}

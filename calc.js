@@ -84,6 +84,16 @@
   var compute = function () {
     var P = num('price'), dur = num('durH') + num('durM') / 60, N = Math.round(num('count'));
     var mat = num('mat1') + num('mat2') + num('mat3') + num('mat4') + num('mat5');
+
+    /* Перманент: безкоштовна корекція — другий візит у ту саму ціну.
+       Додаємо її час і витратні до процедури, а «без корекції» лишаємо
+       для порівняння. Не вказані витратні на корекцію — 60% від основних. */
+    var durBase = dur, matBase = mat;
+    var corrOn = state.dir === 'Перманент' && state.corr !== 'no';
+    var corrMin = corrOn ? (num('corrMin') || 90) : 0;
+    var corrMat = corrOn ? (num('corrMat') || Math.round(mat * 0.6 * 10) / 10) : 0;
+    dur += corrMin / 60;
+    mat += corrMat;
     var years = num('years');
     var fixed = num('rent') + num('util') + num('ads') + num('soft') + num('other') +
       num('ex1') + num('ex2') +
@@ -109,7 +119,14 @@
     var vm = P * (1 - k) - mat;                 // скільки дає одна процедура до постійних витрат
     var needN = vm > 0 ? Math.ceil((goal + F) / vm) : null;
 
+    var netNoCorr = revenue - matBase * N - taxM - fixed;
+    var visits = state.dir === 'Косметологія' ? num('visits') : 0;
+
     return {
+      corrOn: corrOn, corrMin: corrMin, corrMat: corrMat, matBase: matBase, durBase: durBase,
+      perHourNoCorr: N > 0 && durBase > 0 ? netNoCorr / N / durBase : null,
+      corrCostPerProc: corrOn ? corrMat : 0,
+      visits: visits,
       P: P, dur: dur, N: N, mat: mat, fixed: fixed, k: k, goal: goal, weeks: weeks,
       mode: mode, taxPct: taxPct, taxFix: taxFix, F: F,
       revenue: revenue, matM: matM, taxM: taxM, net: net, vm: vm,
@@ -315,19 +332,12 @@
   /* напрямок */
   var dirBtns = $$('#calcDirs [data-dir]');
   var hints = {
-    'Броу-майстер': 'Напр., корекція і фарбування брів',
-    'Лашмейкер': 'Напр., нарощування вій 2D',
-    'Нігтьовий сервіс': 'Напр., манікюр з покриттям',
     'Перманент': 'Напр., пудрові брови',
-    'Візажист': 'Напр., вечірній макіяж',
-    'Перукар-стиліст': 'Напр., стрижка і укладка',
-    'Нарощування волосся': 'Напр., корекція нарощування',
-    'Косметологія': 'Напр., чистка обличчя',
-    'Масажист': 'Напр., масаж спини, 60 хв',
-    'Лазерне видалення': 'Напр., лазер, ноги повністю',
-    'Депіляція': 'Напр., шугаринг, бікіні',
-    'Подологія': 'Напр., медичний педикюр'
+    'Косметологія': 'Напр., чистка обличчя'
   };
+  /* Калькулятор тепер тільки для перманенту й косметології: старий
+     збережений напрямок (нігті, вії…) скидаємо, щоб людина обрала заново. */
+  if (state.dir && !hints[state.dir]) { state.dir = ''; state.proc = ''; save(); }
   /* Статті витрат під напрямок: у броу-майстра фарба, у подолога —
      стерилізація. Загальні «основні матеріали» люди пропускали. */
   var costsFor = function (dir) {
@@ -450,13 +460,15 @@
     });
     var svc = $('#cService');
     if (svc && hints[state.dir]) svc.placeholder = hints[state.dir];
+    $$('[data-dir-show]', root).forEach(function (box) { box.hidden = box.getAttribute('data-dir-show') !== state.dir; });
+    paintCorr();
     paintCosts();
     paintProcs();
     paintSums();
   };
   if (!state.dir) {
     var fromMain = (store.get('bg_character') || '').split('|')[0];
-    if (fromMain) state.dir = fromMain;
+    if (fromMain && hints[fromMain]) state.dir = fromMain;
   }
   dirBtns.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -471,6 +483,27 @@
       b.closest('.cf').classList.toggle('err', !state.dir);
       save();
       paintDir();
+    });
+  });
+
+  /* корекція перманенту: входить у ціну чи ні */
+  var corrBtns = $$('#corrModes [data-corr]');
+  function paintCorr() {
+    var mode = state.corr === 'no' ? 'no' : 'yes';
+    corrBtns.forEach(function (b) {
+      var on = b.getAttribute('data-corr') === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('[data-corr-show]', root).forEach(function (box) {
+      box.hidden = state.dir !== 'Перманент' || mode !== 'yes';
+    });
+  }
+  corrBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.corr = b.getAttribute('data-corr');
+      save();
+      paintCorr();
     });
   });
 
@@ -507,7 +540,7 @@
   var name = (store.get('bg_name') || '').trim();
   var hello = $('#calcHello');
   if (name && hello) {
-    hello.textContent = name + ', порахуймо, скільки насправді коштує ваша процедура і скільки з неї лишається вам. Чотири короткі кроки — і ви побачите свої справжні цифри.';
+    hello.textContent = name + ', порахуймо, скільки насправді коштує ваша процедура і скільки з неї лишається вам — з урахуванням корекції, витратних і податків. Чотири короткі кроки.';
   }
   var leadName = $('#lName');
   if (name && leadName && !leadName.value) leadName.value = name;
@@ -574,7 +607,7 @@
       if (c.taxFix > 0) taxParts.push(money(c.taxFix) + ' фіксовано');
       var rows = [
         ['Виручка', money(c.P) + ' × ' + plain(c.N) + ' процедур', money(c.revenue)],
-        ['− Витратні', money(c.mat) + ' × ' + plain(c.N) + ' процедур', money(c.matM)],
+        ['− Витратні', money(c.mat) + ' × ' + plain(c.N) + ' процедур' + (c.corrOn ? ' (разом з корекцією)' : ''), money(c.matM)],
         ['− Податки й комісії', taxParts.join(' + ') || 'не вказані', money(c.taxM)],
         ['− Витрати на місяць', 'оренда, реклама, сервіси, навчання, знос', money(c.fixed)],
         ['= Чистими', '', money(c.net)]
@@ -595,6 +628,29 @@
         li.appendChild(val);
         how.appendChild(li);
       });
+    }
+
+    /* безкоштовна корекція: скільки часу й грошей вона забирає */
+    var corrTile = document.getElementById('rCorrTile');
+    if (corrTile) {
+      corrTile.hidden = !c.corrOn || !c.N;
+      if (!corrTile.hidden) {
+        setText('rCorr', plain(c.corrMin) + ' хв + ' + money(c.corrMat));
+        var cn = 'з кожної процедури: ще один візит і витратні за ту саму ціну.';
+        if (okNum(c.perHourNoCorr) && okNum(c.perHour)) {
+          cn += ' Без корекції ви б заробляли ' + money(c.perHourNoCorr) + '/год, а з нею — ' + money(c.perHour) + '/год.';
+        }
+        setText('rCorrNote', cn);
+      }
+    }
+    /* косметологія: цінність клієнтки, яка повертається */
+    var yearTile = document.getElementById('rYearTile');
+    if (yearTile) {
+      yearTile.hidden = !(c.visits > 0 && okNum(c.perProc));
+      if (!yearTile.hidden) {
+        setText('rYear', money(c.perProc * c.visits));
+        setText('rYearNote', 'чистими за ' + plain(c.visits) + ' візитів на рік. Утримати клієнтку дешевше, ніж знайти нову: кожне повернення — це гроші без витрат на рекламу.');
+      }
     }
 
     var svc = (state.service || '').trim();

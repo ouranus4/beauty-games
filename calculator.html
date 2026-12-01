@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <script src="pixel.js?v=1b0a4353"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Калькулятор майстра — Beauty Games 2026</title>
+<title>Калькулятор від мами перманенту — Beauty Games 2026</title>
 <meta name="description" content="Безкоштовний калькулятор для б'юті-майстрів: скільки насправді коштує ваша процедура, скільки лишається чистими, яка ціна потрібна для вашої мети і що буде, якщо підняти ціну.">
 <script>document.documentElement.setAttribute('data-page','calc');document.documentElement.lang='uk';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="styles.css?v=c0295aa5">
 <link rel="stylesheet" href="squid.css?v=a0040c6d">
-<link rel="stylesheet" href="calc.css?v=3c346e29">
+<link rel="stylesheet" href="calc.css?v=078b821e">
 
 <!-- SPRITE -->
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
@@ -59,9 +59,13 @@
 <!-- ============ ГЕРОЙ ============ -->
 <header class="calc-hero">
   <div class="wrap">
-    <span class="eyebrow">Бонус від Beauty Games</span>
-    <h1 class="h-xl">Калькулятор <span class="glow">майстра</span></h1>
-    <p class="lede" id="calcHello">Скільки насправді коштує ваша процедура і скільки з неї лишається вам. Чотири короткі кроки — і ви побачите свої справжні цифри.</p>
+    <span class="eyebrow">Для майстрів перманенту і косметологів</span>
+    <h1 class="h-xl">Калькулятор від <span class="glow">мами перманенту</span></h1>
+    <div class="calc-irina">
+      <img src="assets/people/verbova.jpg" alt="Ірина Вербова" width="72" height="72">
+      <p><b>Ірина Вербова</b> — засновниця IBV і Beauty Games, понад 24 роки в б’юті-індустрії. За ці роки вона бачила тисячі майстринь, які працюють з ранку до ночі, а заробляють мало. Цей калькулятор — щоб ви побачили свої справжні цифри.</p>
+    </div>
+    <p class="lede" id="calcHello">Скільки насправді коштує ваша процедура і скільки з неї лишається вам — з урахуванням корекції, витратних і податків. Чотири короткі кроки.</p>
   </div>
 </header>
 
@@ -86,24 +90,15 @@
         <span class="quiz-kicker">Крок 1 / 4</span>
         <h2 class="quiz-title">Ваша послуга</h2>
         <p class="quiz-sub">Почніть з напрямку — далі підставимо список ваших процедур. Якщо послуг кілька, порахуйте кожну окремо і порівняйте.</p>
+        <p class="calc-tip"><b>Порада.</b> Рахуйте свою найпопулярнішу процедуру — ту, яку робите найчастіше. На ній видно, скільки ви насправді заробляєте.</p>
       </div>
 
       <div class="cf-grid">
         <div class="cf full">
           <span class="cf-l">У якому напрямку ви працюєте?</span>
           <div class="picker-grid calc-tiles" id="calcDirs" role="group" aria-label="Напрямок">
-            <button class="chr" type="button" data-dir="Броу-майстер"><span class="chr-ph"><svg class="icon" aria-hidden="true"><use href="#i-brow"/></svg></span><span class="chr-nm">Брови</span></button>
-            <button class="chr" type="button" data-dir="Лашмейкер"><span class="chr-ph"><svg class="icon" aria-hidden="true"><use href="#i-lash"/></svg></span><span class="chr-nm">Вії</span></button>
-            <button class="chr" type="button" data-dir="Нігтьовий сервіс"><span class="chr-ph"><svg class="icon" aria-hidden="true"><use href="#i-nails"/></svg></span><span class="chr-nm">Нігті</span></button>
             <button class="chr" type="button" data-dir="Перманент"><span class="chr-ph"><svg class="icon" aria-hidden="true"><use href="#i-pmu"/></svg></span><span class="chr-nm">Перманент</span></button>
-            <button class="chr" type="button" data-dir="Візажист"><span class="chr-ph"><svg class="icon" aria-hidden="true"><use href="#i-makeup"/></svg></span><span class="chr-nm">Макіяж</span></button>
-            <button class="chr" type="button" data-dir="Перукар-стиліст"><span class="chr-ph"><svg class="icon" aria-hidden="true"><use href="#i-hair"/></svg></span><span class="chr-nm">Перукар</span></button>
-            <button class="chr" type="button" data-dir="Нарощування волосся"><span class="chr-ph"><svg class="icon" aria-hidden="true"><use href="#i-extension"/></svg></span><span class="chr-nm">Нарощення</span></button>
             <button class="chr" type="button" data-dir="Косметологія"><span class="chr-ph"><svg class="icon" aria-hidden="true"><use href="#i-skin"/></svg></span><span class="chr-nm">Косметолог</span></button>
-            <button class="chr" type="button" data-dir="Масажист"><span class="chr-ph"><svg class="icon" aria-hidden="true"><use href="#i-massage"/></svg></span><span class="chr-nm">Масаж</span></button>
-            <button class="chr" type="button" data-dir="Лазерне видалення"><span class="chr-ph"><svg class="icon" aria-hidden="true"><use href="#i-laser"/></svg></span><span class="chr-nm">Лазер</span></button>
-            <button class="chr" type="button" data-dir="Депіляція"><span class="chr-ph"><svg class="icon" aria-hidden="true"><use href="#i-wax"/></svg></span><span class="chr-nm">Депіляція</span></button>
-            <button class="chr" type="button" data-dir="Подологія"><span class="chr-ph"><svg class="icon" aria-hidden="true"><use href="#i-podo"/></svg></span><span class="chr-nm">Подологія</span></button>
           </div>
           <span class="cf-msg">Оберіть напрямок — далі підставимо ваші процедури</span>
         </div>
@@ -180,6 +175,44 @@
           </div>
           <span class="cf-msg">Вкажіть, скільки процедур ви робите на місяць</span>
         </div>
+
+        <div class="cf full calc-special" data-dir-show="Перманент" hidden>
+          <span class="cf-l">Корекція входить у ціну?</span>
+          <div class="cf-quick" id="corrModes" role="group" aria-label="Корекція">
+            <button class="expo" type="button" data-corr="yes">Так, корекція безкоштовна</button>
+            <button class="expo" type="button" data-corr="no">Ні, корекція оплачується окремо</button>
+          </div>
+          <span class="cf-h">Безкоштовна корекція — це другий візит: ще час і ще витратні з тієї самої ціни.</span>
+        </div>
+
+        <div class="cf calc-special" data-corr-show hidden>
+          <label class="cf-l" for="cCorrMin">Скільки триває корекція</label>
+          <div class="cf-in cf-in-sm"><input type="text" inputmode="numeric" id="cCorrMin" data-k="corrMin" placeholder="90"><span class="cf-u">хв</span></div>
+          <div class="cf-quick" role="group" aria-label="Тривалість корекції">
+            <button class="expo" type="button" data-set="corrMin" data-val="60">1 год</button>
+            <button class="expo" type="button" data-set="corrMin" data-val="90">1,5 год</button>
+            <button class="expo" type="button" data-set="corrMin" data-val="120">2 год</button>
+          </div>
+        </div>
+
+        <div class="cf calc-special" data-corr-show hidden>
+          <label class="cf-l" for="cCorrMat">Витратні на корекцію</label>
+          <div class="cf-in"><input type="text" inputmode="decimal" id="cCorrMat" data-k="corrMat" placeholder="авто"><span class="cf-u" data-cur>€</span></div>
+          <span class="cf-h">Пігмент, картридж, анестетик. Не знаєте — залиште порожнім: порахуємо як 60% від витратних на процедуру.</span>
+        </div>
+
+        <div class="cf full calc-special" data-dir-show="Косметологія" hidden>
+          <label class="cf-l" for="cVisits">Скільки разів на рік клієнтка повертається до вас</label>
+          <div class="cf-in cf-in-sm"><input type="text" inputmode="numeric" id="cVisits" data-k="visits" placeholder="4"><span class="cf-u">раз</span></div>
+          <div class="cf-quick" role="group" aria-label="Візитів на рік">
+            <button class="expo" type="button" data-set="visits" data-val="1">1</button>
+            <button class="expo" type="button" data-set="visits" data-val="2">2</button>
+            <button class="expo" type="button" data-set="visits" data-val="4">4</button>
+            <button class="expo" type="button" data-set="visits" data-val="6">6</button>
+            <button class="expo" type="button" data-set="visits" data-val="12">12</button>
+          </div>
+          <span class="cf-h">Разом з курсами: курс із 5 процедур — це 5 візитів. Порахуємо, скільки одна клієнтка приносить вам за рік.</span>
+        </div>
       </div>
     </section>
 
@@ -189,6 +222,7 @@
         <span class="quiz-kicker">Крок 2 / 4</span>
         <h2 class="quiz-title">Витратні на одну процедуру</h2>
         <p class="quiz-sub">Список підлаштовується під ваш напрямок. Не знаєте точно — поставте приблизно: чесна оцінка краща за порожнє поле.</p>
+        <p class="calc-tip"><b>Порада.</b> Візьміть чек за останню закупівлю і поділіть на кількість процедур, на які її вистачило. Так ви побачите реальну, а не «приблизну» собівартість.</p>
       </div>
       <p class="cf-note" id="matNote" hidden></p>
       <div class="cf-grid" id="matGrid"></div>
@@ -201,6 +235,7 @@
         <span class="quiz-kicker">Крок 3 / 4</span>
         <h2 class="quiz-title">Витрати на місяць</h2>
         <p class="quiz-sub">Те, що ви платите, навіть якщо клієнток немає. Їх треба покрити раніше, ніж ви заробите хоч щось. <b>Податки сюди не додавайте</b> — для них окреме місце на кроці 4.</p>
+        <p class="calc-tip"><b>Порада.</b> Навчання й обладнання — теж ваші витрати. Майстриня, яка їх не рахує, ставить ціну собі в збиток і не помічає цього.</p>
       </div>
       <div class="cf-grid" id="fixGrid">
         <div class="cf">
@@ -251,6 +286,7 @@
         <span class="quiz-kicker">Крок 4 / 4</span>
         <h2 class="quiz-title">Податки і ваша мета</h2>
         <p class="quiz-sub">Останній крок — і побачите, скільки лишається вам насправді.</p>
+        <p class="calc-tip"><b>Порада.</b> Мету пишіть чесну — ту суму, з якою вам спокійно. Калькулятор покаже, яка для неї потрібна ціна.</p>
       </div>
       <div class="cf-grid">
         <div class="cf full">
@@ -342,6 +378,8 @@
           <div class="r-tile"><span>З однієї процедури</span><b id="rProc">0</b><small id="rShare"></small></div>
           <div class="r-tile"><span>Точка беззбитковості</span><b id="rBep">0</b><small>процедур на місяць, щоб просто покрити витрати</small></div>
           <div class="r-tile"><span>Мінімальна ціна</span><b id="rMin">0</b><small>нижче неї ви працюєте собі в збиток</small></div>
+          <div class="r-tile r-tile-wide r-tile-warn" id="rCorrTile" hidden><span>Скільки коштує вам безкоштовна корекція</span><b id="rCorr">0</b><small id="rCorrNote"></small></div>
+          <div class="r-tile r-tile-wide r-tile-hot" id="rYearTile" hidden><span>Одна клієнтка за рік</span><b id="rYear">0</b><small id="rYearNote"></small></div>
         </div>
       </div>
 
@@ -397,7 +435,7 @@
           <div class="r-lead-head">
             <span class="hello-kicker">Наступний крок</span>
             <h3 class="hello-title">Хочете розбір своїх цифр?</h3>
-            <p class="hello-sub">Залиште контакт — експерти Beauty Games подивляться ваш розрахунок і підкажуть, де губляться гроші та як підняти чек, не втративши клієнток.</p>
+            <p class="hello-sub">Залиште контакт — команда Ірини Вербової і експерти Beauty Games подивляться ваш розрахунок і підкажуть, де губляться гроші та як підняти чек, не втративши клієнток.</p>
           </div>
           <div class="cf-grid">
             <div class="cf" data-lead>
@@ -474,5 +512,5 @@
 </footer>
 
 <script src="leads.js?v=8a2bf63a"></script>
-<script src="calc-costs.js?v=1afea86c"></script>
-<script src="calc.js?v=cc127cf6"></script>
+<script src="calc-costs.js?v=09880ffb"></script>
+<script src="calc.js?v=44fe0093"></script>
