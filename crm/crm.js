@@ -127,16 +127,17 @@ const ENT = {
     ],
   },
   program: {
-    title: "Программа", sub: "12 недель онлайна: уроки, спикеры, статус", icon: "program", one: "урок",
+    title: "Программа", sub: "«От бьюти-мастера до лидера индустрии»: 12 недель онлайна и финал в Тбилиси", icon: "program", one: "неделю или блок",
     status: "status", statuses: L.lesson, nameField: "topic",
-    line: r => [r.day, r.date, r.format, r.duration].filter(Boolean).join(" · "),
-    next: r => r.speaker ? "Спикер: " + r.speaker : "Спикер не назначен",
-    group: r => r.week ? "Неделя " + r.week + (r.month ? " · месяц " + r.month : "") : "Без недели",
-    sort: (a, b) => (a.week || 99) - (b.week || 99) || L.day.indexOf(a.day) - L.day.indexOf(b.day),
+    line: r => r.speaker ? "Ведут: " + r.speaker : "Спикер не назначен",
+    warn: r => r.gap ? "Не хватает: " + r.gap : "",
+    next: r => r.assignment ? "Задание на баллы: " + r.assignment : "",
+    group: r => r.block || (r.week ? "Неделя " + r.week : "Без недели"),
+    sort: (a, b) => (a.week || 99) - (b.week || 99),
     fields: [
-      ["topic", "Тема", "text", 1], ["week", "Неделя", "num"], ["month", "Месяц", "num"], ["day", "День", L.day],
-      ["date", "Дата", "date"], ["format", "Формат", L.format], ["speaker", "Спикер"], ["duration", "Длительность"],
-      ["status", "Статус", L.lesson], ["materials", "Материалы (ссылка)", "link"], ["note", "Комментарий", "area"],
+      ["topic", "Тема недели / дня", "text", 1], ["block", "Месяц / блок"], ["week", "Порядок (неделя)", "num"], ["status", "Статус", L.lesson],
+      ["content", "Что внутри", "long"], ["assignment", "Задание на баллы", "area"], ["speaker", "Кто ведёт", "area"], ["gap", "Кого не хватает"],
+      ["date", "Дата", "date"], ["materials", "Материалы (ссылка)", "link"], ["note", "Комментарий", "area"],
     ],
   },
   partners: {
@@ -595,6 +596,7 @@ function card(r, E, compact) {
   else if (r[E.status] && !compact) top.append(el("span", "st " + tone(r[E.status]), r[E.status]));
   c.append(top);
   const line = E.line(r); if (line) c.append(el("div", "card-sub", line));
+  const wn = E.warn && E.warn(r); if (wn) c.append(el("div", "card-sub gap", wn));
   const nx = E.next(r), who = E.who && r[E.who];
   if (nx || who) {
     const f = el("div", "card-foot");
@@ -666,7 +668,7 @@ function renderDash(list) {
   const tOpen = T.filter(r => !TASK_DONE.includes(r.status));
   const tLate = tOpen.filter(r => overdue(r.due));
   const sOk = S.filter(r => r.status === "Договорились").length;
-  const pSpk = P.filter(r => r.speaker).length;
+  const pSpk = P.filter(r => r.speaker).length, pGap = P.filter(r => r.gap).length;
 
   const tiles = el("div", "tiles");
   tiles.append(
@@ -710,7 +712,7 @@ function renderDash(list) {
 
   const src = {}; for (const r of C) if (r.source) src[r.source] = (src[r.source] || 0) + 1;
   grid.append(bars(panel("shop", "Откуда приходят клиенты"), Object.entries(src).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, v, ""])));
-  grid.append(bars(panel("program", "Программа", pSpk + " из " + P.length + " со спикером"),
+  grid.append(bars(panel("program", "Программа", pGap ? "дыр в спикерах: " + pGap : pSpk + " из " + P.length + " со спикером"),
     L.lesson.map(s => [s, P.filter(r => r.status === s).length, tone(s)]).filter(d => d[1]), s => go("program", s)));
   list.append(grid);
 }

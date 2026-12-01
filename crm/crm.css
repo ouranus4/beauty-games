@@ -295,3 +295,5 @@ img.pi{display:block;object-fit:contain;flex:none;width:22px;height:22px}
 .fin-r.ok b{color:var(--ok)} .fin-r.bad b{color:var(--bad)} .fin-r.warn b{color:var(--warn)}
 .fin-r.total{border-top:1px solid var(--line);padding-top:6px;font-weight:700}
 .fin-r.total b{font-size:16px}
+
+.card-sub.gap{color:var(--warn)}
