@@ -19,13 +19,18 @@ const L = {
   meet: ["Запланирована", "Прошла", "Отменена"],
   owner: ["Ирина", "Ольга", "Татьяна", "Сергей", "Мария", "Валентин", "Олександра", "Все"],
   touch: ["Сообщение", "Звонок", "Созвон", "Встреча", "Оплата", "Другое"],
+  fintype: ["Доход", "Расход"],
+  fincat: ["Оплата участницы", "Бронь", "Реклама и таргет", "Сервисы и подписки", "Гонорары спикерам", "Комиссия куратору", "Призы и подарки", "Съёмка и монтаж", "Поездки", "Другое"],
+  cur: ["EUR", "UAH", "USD", "GEL"],
+  finstatus: ["Оплачено", "Ожидается", "Отменено"],
+  roles: ["Основательница", "Руководитель проекта", "Продажи", "Маркетинг и стратегия", "Контент и SMM", "Техника и сайт", "Ведущий", "Эксперт / спикер", "Куратор", "Финансы", "Видео", "Ассистент"],
 };
 const CAND_OPEN = ["Новая", "Написали", "Ответила", "Созвон назначен", "Думает", "Бронь"];
 const TASK_DONE = ["Готово", "Отменено"];
 const TONE = {
-  ok: ["Договорились", "Оплатила", "Проведено", "Согласовано", "Бронь", "Готово", "Прошла"],
+  ok: ["Доход", "Договорились", "Оплатила", "Проведено", "Согласовано", "Бронь", "Готово", "Прошла"],
   warn: ["В работе", "Запланирована", "В диалоге", "Думает", "Созвон назначен", "Ответила", "Предложено спикеру", "Материалы готовы", "Написали, ждём", "Написали"],
-  bad: ["Отказ", "Отменено", "Отменена"],
+  bad: ["Расход", "Отказ", "Отменено", "Отменена"],
 };
 const tone = s => TONE.ok.includes(s) ? "ok" : TONE.warn.includes(s) ? "warn" : TONE.bad.includes(s) ? "bad" : "";
 const SEASON_START = new Date(2026, 11, 21);
@@ -44,18 +49,44 @@ const overdue = s => { const d = parseDay(s); return !!d && d < TODAY; };
 const isToday = s => { const d = parseDay(s); return !!d && +d === +TODAY; };
 const money = v => { const n = parseFloat(String(v || "").replace(",", ".").replace(/[^\d.]/g, "")); return isNaN(n) ? 0 : n; };
 const eur = n => n.toLocaleString("ru-RU") + " €";
+const CUR_SIGN = { EUR: " €", UAH: " ₴", USD: " $", GEL: " ₾" };
+const fmtMoney = (v, c) => (Number(v) || 0).toLocaleString("ru-RU") + (CUR_SIGN[c || "EUR"] || " " + c);
+function finTotals(list) {
+  const t = {};
+  for (const r of list) {
+    if (r.status === "Отменено") continue;
+    const c = r.currency || "EUR", a = Number(r.amount) || 0;
+    const x = t[c] = t[c] || { inc: 0, exp: 0, wait: 0 };
+    if (r.status === "Ожидается") { if (r.type !== "Расход") x.wait += a; continue; }
+    if (r.type === "Расход") x.exp += a; else x.inc += a;
+  }
+  return t;
+}
 
 /* ---------- Сущности ---------- */
 const ENT = {
+  finance: {
+    title: "Финансы", sub: "Доходы и расходы проекта", icon: "coin", one: "операцию",
+    status: "type", statuses: L.fintype, nameField: "title", who: "person",
+    badge: r => ({ text: (r.type === "Расход" ? "−" : "+") + fmtMoney(r.amount, r.currency), tone: r.status === "Отменено" ? "" : r.type === "Расход" ? "bad" : "ok" }),
+    line: r => [r.category, r.date, r.status && r.status !== "Оплачено" ? r.status : ""].filter(Boolean).join(" · "),
+    next: r => [r.client, r.note].filter(Boolean).join(" — "),
+    sort: (a, b) => (parseDay(b.date) || 0) - (parseDay(a.date) || 0),
+    fields: [
+      ["title", "За что", "text", 1], ["type", "Тип", L.fintype], ["category", "Категория", L.fincat], ["amount", "Сумма", "num"],
+      ["currency", "Валюта", L.cur], ["date", "Дата", "date"], ["status", "Статус", L.finstatus], ["person", "Кто внёс / ответственный", "people"],
+      ["client", "Клиент или кому платили"], ["note", "Комментарий", "area"],
+    ],
+  },
   tasks: {
     title: "Задачи", sub: "Кто что делает и к какому сроку", icon: "calendar", one: "задачу",
     status: "status", statuses: L.task, nameField: "text", who: "owner",
-    line: r => [r.due ? "срок " + r.due : "", r.meeting].filter(Boolean).join(" · "),
+    line: r => [r.due ? "срок " + r.due : "", r.author ? "от: " + r.author : "", r.meeting].filter(Boolean).join(" · "),
     next: r => r.note || "", late: r => !TASK_DONE.includes(r.status) && overdue(r.due),
     sort: (a, b) => (TASK_DONE.includes(a.status) - TASK_DONE.includes(b.status)) || ((parseDay(a.due) || 9e15) - (parseDay(b.due) || 9e15)),
     fields: [
-      ["text", "Задача", "text", 1], ["owner", "Кто делает", L.owner], ["due", "Срок", "date"], ["status", "Статус", L.task],
-      ["meeting", "Откуда задача (встреча)"], ["note", "Комментарий", "area"],
+      ["text", "Задача", "text", 1], ["owner", "Кому (кто делает)", "people"], ["due", "Срок", "date"], ["status", "Статус", L.task],
+      ["author", "Кто поставил", "people"], ["meeting", "Откуда задача (встреча)"], ["note", "Комментарий", "area"],
     ],
   },
   meetings: {
@@ -71,7 +102,7 @@ const ENT = {
     ],
   },
   candidates: {
-    title: "Продажи", sub: "Клиенты по этапам и история касаний", icon: "coin", one: "клиента",
+    title: "Продажи", sub: "Клиенты по этапам и история касаний", icon: "shop", one: "клиента",
     status: "status", statuses: L.cand, board: true, who: "owner",
     line: r => [r.niche, r.location, r.package, r.amount ? r.amount + " €" : ""].filter(Boolean).join(" · "),
     next: r => r.next_step ? (r.next_date ? r.next_date + " — " : "") + r.next_step : "",
@@ -79,7 +110,7 @@ const ENT = {
     fields: [
       ["name", "Имя", "text", 1], ["contact", "Instagram / Telegram"], ["phone", "Телефон"], ["location", "Страна, город"],
       ["niche", "Ниша", L.niche], ["source", "Источник", L.source], ["referrer", "Кто привёл"],
-      ["status", "Этап", L.cand], ["owner", "Ответственный", L.who], ["added_on", "Дата обращения", "date"],
+      ["status", "Этап", L.cand], ["owner", "Ответственный", "people"], ["added_on", "Дата обращения", "date"],
       ["next_step", "Следующий шаг"], ["next_date", "Дата шага", "date"], ["package", "Пакет", L.pack], ["amount", "Сумма, €"],
       ["pain", "Запрос и боль клиента", "area"], ["objection", "Сомнения и возражения", "area"], ["note", "Комментарий", "area"],
     ],
@@ -91,7 +122,7 @@ const ENT = {
     next: r => r.next_step || r.note || "",
     fields: [
       ["name", "Имя", "text", 1], ["role", "Роль", L.role], ["topic", "Тема / экспертиза"], ["week", "Неделя программы"],
-      ["contact", "Instagram / контакт"], ["country", "Страна"], ["lang", "Язык", L.lang], ["writer", "Кто пишет", L.who],
+      ["contact", "Instagram / контакт"], ["country", "Страна"], ["lang", "Язык", L.lang], ["writer", "Кто пишет", "people"],
       ["status", "Статус", L.contact], ["terms", "Условия"], ["next_step", "Следующий шаг"], ["note", "Комментарий", "area"],
     ],
   },
@@ -115,7 +146,7 @@ const ENT = {
     next: r => r.next_step || "",
     fields: [
       ["name", "Имя / компания", "text", 1], ["type", "Тип", L.ptype], ["country", "Страна"], ["audience", "Аудитория"],
-      ["contact", "Контакт"], ["terms", "Условия"], ["owner", "Кто ведёт", L.who], ["status", "Статус", L.contact],
+      ["contact", "Контакт"], ["terms", "Условия"], ["owner", "Кто ведёт", "people"], ["status", "Статус", L.contact],
       ["next_step", "Следующий шаг"], ["note", "Комментарий", "area"],
     ],
   },
@@ -124,8 +155,9 @@ const PAGES = {
   dash: { title: "Дашборд", sub: "Сводка по продажам, задачам и программе", icon: "chart" },
   team: { title: "Команда", sub: "Кто есть кто и у кого есть доступ", icon: "team" },
 };
-const NAV = ["dash", "candidates", "tasks", "meetings", "speakers", "program", "partners", "team"];
+const NAV = ["dash", "candidates", "finance", "tasks", "meetings", "speakers", "program", "partners", "team"];
 const TABLES = [...Object.keys(ENT), "touches", "team"];
+let PEOPLE = [];
 
 /* ---------- Утилиты ---------- */
 const $ = id => document.getElementById(id);
@@ -197,7 +229,7 @@ function supabaseApi() {
       const s = await this.session(); if (!s) return null;
       const p = unwrap(await sb.from("profiles").select("*").eq("id", s.user.id).maybeSingle());
       if (!p) return null;
-      return { id: p.id, name: p.name || p.email, role: p.role === "admin" ? "Админ" : "Команда", owner: p.role === "admin", admin: p.role === "admin", canWrite: true, status: p.approved ? "active" : "pending" };
+      return { id: p.id, name: p.name || p.email, title: p.title || "", role: p.title || (p.role === "admin" ? "Админ" : "Команда"), owner: p.role === "admin", admin: p.role === "admin", canWrite: true, status: p.approved ? "active" : "pending" };
     },
     async list(t) { try { return unwrap(await sb.from(t).select("*").order("id")); } catch { return []; } },
     async insert(t, row) { return unwrap(await sb.from(t).insert(row).select().single()); },
@@ -207,9 +239,15 @@ function supabaseApi() {
       profiles = unwrap(await sb.from("profiles").select("*").order("created_at"));
       return {
         pending: profiles.filter(p => !p.approved).map(p => ({ id: p.id, name: p.name || p.email, role: p.email, at: p.created_at })),
-        members: profiles.filter(p => p.approved).map(p => ({ id: p.id, name: p.name || p.email, role: p.role === "admin" ? "Админ" : "Команда" })),
+        members: profiles.filter(p => p.approved).map(p => ({ id: p.id, name: p.name || p.email, role: p.title || (p.role === "admin" ? "Админ" : "Команда"), admin: p.role === "admin" })),
       };
     },
+    async people() {
+      const p = unwrap(await sb.from("profiles").select("id,name,email,title,approved,role").eq("approved", true));
+      if (!profiles.length) profiles = p;
+      return p.map(x => ({ id: x.id, name: x.name || x.email, title: x.title || "", admin: x.role === "admin" }));
+    },
+    async setMyProfile(name, title) { unwrap(await sb.rpc("set_my_profile", { new_name: name, new_title: title })); },
     async names() { return Object.fromEntries(profiles.map(p => [p.id, p.name || p.email])); },
     async approve(id) { unwrap(await sb.from("profiles").update({ approved: true }).eq("id", id)); },
     async reject(id) { unwrap(await sb.from("profiles").delete().eq("id", id)); },
@@ -269,6 +307,8 @@ async function claudeApi(db, user) {
     async approve(id, req) { await db.doc("members/" + id).set({ name: req.name || "", role: req.role || "", roster: req.roster || null, approved_at: new Date().toISOString(), approved_by: myId }); await db.doc("requests/" + id).delete(); },
     async reject(id) { await db.doc("requests/" + id).delete(); },
     async revoke(id) { await db.doc("members/" + id).delete(); },
+    async people() { const m = await db.collection("members").get(); return m.docs.map(d => ({ id: d.id, name: d.data().name, title: d.data().role || "" })); },
+    async setMyProfile(name, title) { await db.doc("members/" + myId).update({ name, role: title }); },
     watch(fn) { onChange = fn; },
   };
 }
@@ -291,7 +331,8 @@ function demoApi() {
     async session() { return { user: { id: "me" } }; },
     async me() {
       if (params.has("onboard")) return { id: "x", name: "Гость", owner: false, admin: false, canWrite: true, status: "new" };
-      return { id: "me", name: "Вы (демо)", role: "Владелец CRM", owner: true, admin: true, canWrite: true, status: "active" };
+      const m = db.members[0];
+      return { id: "me", name: m.name, title: m.title || "", role: m.title || "Владелец CRM", owner: true, admin: true, canWrite: true, status: "active" };
     },
     async list(t) { return (db[t] || []).map(r => ({ ...r })); },
     async insert(t, row) { const r = { ...row, id: String(db.seq++), ...stamp() }; (db[t] = db[t] || []).push(r); save(db); return r; },
@@ -303,12 +344,14 @@ function demoApi() {
     async approve(id, req) { db.members.push({ id, name: req.name, role: req.role }); db.requests = db.requests.filter(r => r.id !== id); save(db); },
     async reject(id) { db.requests = db.requests.filter(r => r.id !== id); save(db); },
     async revoke(id) { db.members = db.members.filter(r => r.id !== id); save(db); },
+    async people() { return db.members.map(m => ({ id: m.id, name: m.name, title: m.title || m.role || "" })); },
+    async setMyProfile(name, title) { Object.assign(db.members[0], { name, title }); save(db); },
     watch() {},
   };
 }
 
 async function pickBackend() {
-  if (CFG.url && CFG.key && window.supabase) { MODE = "supabase"; return supabaseApi(); }
+  if (CFG.url && CFG.key && window.supabase && !window.BG_DEMO) { MODE = "supabase"; return supabaseApi(); }
   if (window.claude && typeof window.claude.use === "function") {
     const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
     if (db) { MODE = "claude"; return claudeApi(db, user); }
@@ -419,12 +462,36 @@ function renderMe() {
   const c = $("meChip"); c.textContent = "";
   const t = el("span", "me-t"); t.append(el("span", "me-n", ME.name || "Вы"), el("span", "me-r", ME.role || ""));
   c.append(avatar(ME.name, ME.avatar), t);
+  c.title = "Мой профиль: имя и роль";
+  c.onclick = openProfile;
+}
+
+function isMine(name) {
+  if (!name || !ME || !ME.name) return false;
+  const a = String(name).trim().toLowerCase(), b = String(ME.name).trim().toLowerCase();
+  return a === b || b.split(/\s+/)[0] === a || a.split(/\s+/)[0] === b.split(/\s+/)[0] && a.split(/\s+/).length === 1;
+}
+function peopleNames() {
+  const out = [];
+  for (const n of [...PEOPLE.map(p => p.name), ...rows.team.map(r => r.name), ...L.owner]) if (n && !out.includes(n)) out.push(n);
+  return out;
+}
+function openProfile() {
+  $("pName").value = ME.name || "";
+  const sel = $("pRole"); sel.textContent = ""; sel.append(new Option("— выберите —", ""));
+  for (const r of L.roles) sel.append(new Option(r, r));
+  const cur = ME.title || "";
+  if (cur && !L.roles.includes(cur)) sel.append(new Option(cur, cur));
+  sel.value = cur; $("pRoleOther").value = "";
+  $("pMsg").textContent = "";
+  $("prof").showModal();
 }
 
 async function loadAll() {
   const res = await Promise.all(TABLES.map(t => api.list(t)));
   rows = {}; TABLES.forEach((t, i) => rows[t] = res[i]);
   if (ME.owner || ME.admin) { try { ACCESS = await api.access(); } catch { ACCESS = { members: [], pending: [] }; } }
+  try { PEOPLE = await api.people(); } catch { PEOPLE = []; }
   const ids = [...new Set(TABLES.flatMap(t => rows[t].flatMap(r => [r.updated_by, r.by])).filter(Boolean))];
   try { names = await api.names(ids); } catch { names = {}; }
   renderNav(); render();
@@ -432,7 +499,7 @@ async function loadAll() {
 
 function count(k) {
   if (k === "team") return ACCESS.pending.length;
-  if (k === "tasks") return rows.tasks.filter(r => !TASK_DONE.includes(r.status)).length;
+  if (k === "tasks") return rows.tasks.filter(r => !TASK_DONE.includes(r.status) && isMine(r.owner)).length;
   if (k === "candidates") return rows.candidates.filter(r => CAND_OPEN.includes(r.status)).length;
   if (ENT[k]) return rows[k].length;
   return 0;
@@ -482,10 +549,15 @@ function render() {
       c.setAttribute("aria-pressed", filter === val); c.onclick = () => { filter = val; render(); }; chips.append(c);
     };
     mk("all", "Все", all.length);
+    if (tab === "tasks") {
+      const mine = all.filter(r => isMine(r.owner) && !TASK_DONE.includes(r.status)).length;
+      const fromMe = all.filter(r => isMine(r.author)).length;
+      mk("mine", "Мне", mine); if (fromMe) mk("fromme", "От меня", fromMe);
+    }
     if (E.late) { const n = all.filter(E.late).length; if (n) mk("late", "Просрочено", n); }
     for (const s of E.statuses) if (counts[s]) mk(s, s, counts[s]);
   }
-  let shown = all.filter(r => (board || filter === "all" || (filter === "late" ? E.late && E.late(r) : r[E.status] === filter)) &&
+  let shown = all.filter(r => (board || filter === "all" || (filter === "late" ? E.late && E.late(r) : filter === "mine" ? isMine(r.owner) && !TASK_DONE.includes(r.status) : filter === "fromme" ? isMine(r.author) : r[E.status] === filter)) &&
     (!q || Object.values(r).some(v => v != null && String(v).toLowerCase().includes(q))));
   if (E.sort) shown.sort(E.sort);
 
@@ -505,6 +577,7 @@ function render() {
     }
     return;
   }
+  if (tab === "finance") list.append(finSummary(all));
   if (!shown.length) { list.append(el("div", "empty", all.length ? "В этом фильтре ничего нет." : "Пока пусто. Нажмите «Добавить».")); return; }
   let lastG = null;
   for (const r of shown) {
@@ -518,7 +591,8 @@ function card(r, E, compact) {
   const c = el("button", "card" + (late ? " late" : "")); c.type = "button";
   const top = el("div", "card-top");
   top.append(el("div", "card-name", r[E.nameField || "name"] || "Без названия"));
-  if (r[E.status] && !compact) top.append(el("span", "st " + tone(r[E.status]), r[E.status]));
+  if (E.badge) { const b = E.badge(r); top.append(el("span", "st money " + b.tone, b.text)); }
+  else if (r[E.status] && !compact) top.append(el("span", "st " + tone(r[E.status]), r[E.status]));
   c.append(top);
   const line = E.line(r); if (line) c.append(el("div", "card-sub", line));
   const nx = E.next(r), who = E.who && r[E.who];
@@ -599,7 +673,11 @@ function renderDash(list) {
     tile("coin", "Клиенты в работе", String(open.length), "", pipeSum ? "в воронке " + eur(pipeSum) : "всего в базе " + C.length, "", () => go("candidates")),
     tile("trophy", "Оплатили", String(paid.length), "", paidSum ? eur(paidSum) : "оплат пока нет", paid.length ? "good" : "", () => { view = "list"; go("candidates", "Оплатила"); }, true),
     tile("calendar", "Открытые задачи", String(tOpen.length), "", tLate.length ? "просрочено " + tLate.length : "без просрочек", tLate.length ? "bad" : "good", () => go("tasks", tLate.length ? "late" : "all")),
-    tile("star", "Спикеры договорились", String(sOk), "из " + S.length, "уроков со спикером " + pSpk + " из " + P.length, "", () => go("speakers")),
+    (() => {
+      const ft = finTotals(rows.finance), cur = Object.keys(ft)[0] || "EUR", x = ft[cur] || { inc: 0, exp: 0, wait: 0 };
+      const bal = x.inc - x.exp;
+      return tile("coin", "Баланс проекта", fmtMoney(bal, cur), "", "доход " + fmtMoney(x.inc, cur) + " · расход " + fmtMoney(x.exp, cur) + (Object.keys(ft).length > 1 ? " · есть другие валюты" : ""), bal < 0 ? "bad" : bal > 0 ? "good" : "", () => go("finance"), true);
+    })(),
   );
   list.append(tiles);
 
@@ -635,6 +713,22 @@ function renderDash(list) {
   grid.append(bars(panel("program", "Программа", pSpk + " из " + P.length + " со спикером"),
     L.lesson.map(s => [s, P.filter(r => r.status === s).length, tone(s)]).filter(d => d[1]), s => go("program", s)));
   list.append(grid);
+}
+
+function finSummary(all) {
+  const box = el("section", "fin-sum");
+  const ft = finTotals(all);
+  const curs = Object.keys(ft);
+  if (!curs.length) { box.append(el("p", "muted", "Пока нет операций. Нажмите «Добавить», чтобы записать первую оплату или расход.")); return box; }
+  for (const c of curs) {
+    const x = ft[c], card = el("div", "fin-c");
+    card.append(el("div", "fin-cur", c));
+    const row = (l, v, cls) => { const d = el("div", "fin-r " + (cls || "")); d.append(el("span", null, l), el("b", null, fmtMoney(v, c))); card.append(d); };
+    row("Доход", x.inc, "ok"); row("Расход", x.exp, "bad"); row("Итого", x.inc - x.exp, x.inc - x.exp < 0 ? "bad" : "total");
+    if (x.wait) row("Ожидается", x.wait, "warn");
+    box.append(card);
+  }
+  return box;
 }
 
 /* ---------- Команда ---------- */
@@ -674,6 +768,18 @@ function renderTeam(list) {
   }
   const linked = new Map(ACCESS.members.map(m => [m.roster, m]));
   const roster = rows.team.slice().sort((a, b) => (a.order || 99) - (b.order || 99)).filter(r => match(r.name, r.role, r.area));
+  list.append(el("h2", "group-h", "Кто уже в CRM"));
+  for (const p of PEOPLE.filter(x => match(x.name, x.title))) {
+    const c = el("div", "card person"); const top = el("div", "person-top"); const t = el("div", "person-t");
+    t.append(el("div", "card-name", p.name || "Без имени"), el("div", "card-sub", p.title || "роль не выбрана"));
+    top.append(avatar(p.name), t);
+    if (p.admin) top.append(el("span", "st ok", "Админ"));
+    c.append(top);
+    if (p.id === ME.id) { const a = el("div", "person-actions"); const b = el("button", "btn small", "Изменить мою роль"); b.type = "button"; b.onclick = openProfile; a.append(b); c.append(a); }
+    else { const a = el("div", "person-actions"); const b = el("button", "btn small", "Поставить задачу"); b.type = "button"; b.onclick = () => { tab = "tasks"; renderNav(); render(); openForm(null); const o = $("f-owner"); if (o) o.value = p.name; }; a.append(b); c.append(a); }
+    list.append(c);
+  }
+  if (!PEOPLE.length) list.append(el("div", "empty", "Пока никто не вошёл."));
   list.append(el("h2", "group-h", "Команда проекта"));
   for (const r of roster) {
     const m = linked.get(r.id);
@@ -716,7 +822,12 @@ function openForm(r) {
   for (const [k, label, type, req] of E.fields) {
     const lab = el("label", ["area", "long", "link"].includes(type) ? "full" : "", label + (req ? " *" : ""));
     let inp;
-    if (Array.isArray(type)) {
+    if (type === "people") {
+      inp = el("select"); inp.append(new Option("—", ""));
+      const opts = peopleNames();
+      for (const o of opts) inp.append(new Option(o, o));
+      const cur = r && r[k]; if (cur && !opts.includes(cur)) inp.append(new Option(cur, cur));
+    } else if (Array.isArray(type)) {
       inp = el("select"); inp.append(new Option("—", ""));
       for (const o of type) inp.append(new Option(o, o));
       const cur = r && r[k]; if (cur && !type.includes(cur)) inp.append(new Option(cur, cur));
@@ -785,6 +896,15 @@ function wireApp() {
   $("search").oninput = () => render();
   $("viewBtn").onclick = () => { view = view === "board" ? "list" : "board"; try { localStorage.setItem("bg-crm-view", view); } catch {} render(); };
   $("outBtn").onclick = () => api.signOut();
+  $("pSave").onclick = async () => {
+    const name = $("pName").value.trim(), title = $("pRoleOther").value.trim() || $("pRole").value;
+    if (!name) { $("pMsg").textContent = "Впишите имя."; return; }
+    $("pSave").disabled = true;
+    try { await api.setMyProfile(name, title); ME.name = name; ME.title = title; ME.role = title || ME.role; renderMe(); $("prof").close(); toast("Профиль сохранён"); await loadAll(); }
+    catch (e) { $("pMsg").textContent = errText(e); }
+    finally { $("pSave").disabled = false; }
+  };
+  $("pClose").onclick = () => $("prof").close();
   $("pReload").onclick = () => boot();
   $("dlgForm").addEventListener("submit", async e => {
     if (e.submitter && e.submitter.value !== "save") return;
@@ -804,7 +924,12 @@ function wireApp() {
         if (editTab === "candidates" && before !== data.status) {
           await api.insert("touches", { cid: editing.id, type: "Этап", text: (before || "—") + " → " + (data.status || "—"), at: new Date().toISOString(), by: ME.id });
         }
-      } else await api.insert(editTab, data);
+      } else {
+        if (editTab === "tasks" && !data.author) data.author = ME.name;
+        if (editTab === "finance" && !data.person) data.person = ME.name;
+        if (editTab === "finance" && !data.currency) data.currency = "EUR";
+        await api.insert(editTab, data);
+      }
       $("dlg").close(); toast(editing ? "Сохранено" : "Добавлено"); await loadAll();
     } catch (err) { toast(errText(err)); }
     finally { $("dlgSave").disabled = false; }

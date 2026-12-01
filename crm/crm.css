@@ -281,3 +281,17 @@ img.pi{display:block;object-fit:contain;flex:none;width:22px;height:22px}
 .gate-top{display:flex;align-items:center;gap:14px}
 .gate-top .gate-3d{width:56px;height:56px}
 #pending .gate-3d{width:64px;height:64px}
+
+/* профиль, финансы */
+.me{cursor:pointer;border-radius:var(--r-sm);padding:4px;margin:-4px}
+.me:hover{background:var(--surface)}
+.st.money{font-size:12.5px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.st.money::before{display:none}
+.fin-sum{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:6px}
+.fin-c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.fin-cur{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.fin-r{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--text-2)}
+.fin-r b{font-variant-numeric:tabular-nums;color:var(--text)}
+.fin-r.ok b{color:var(--ok)} .fin-r.bad b{color:var(--bad)} .fin-r.warn b{color:var(--warn)}
+.fin-r.total{border-top:1px solid var(--line);padding-top:6px;font-weight:700}
+.fin-r.total b{font-size:16px}
