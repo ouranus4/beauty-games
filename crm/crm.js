@@ -348,7 +348,8 @@ function demoApi() {
     async me() {
       if (params.has("onboard")) return { id: "x", name: "Гость", owner: false, admin: false, canWrite: true, status: "new" };
       const m = db.members[0];
-      return { id: "me", name: m.name, title: m.title || "", role: m.title || "Владелец CRM", owner: true, admin: true, canWrite: true, status: "active" };
+      const adm = !params.has("member");
+      return { id: "me", name: m.name, title: m.title || "", role: m.title || "Владелец CRM", owner: adm, admin: adm, canWrite: true, status: "active" };
     },
     async list(t) { return (db[t] || []).map(r => ({ ...r })); },
     async insert(t, row) { const r = { ...row, id: String(db.seq++), ...stamp() }; (db[t] = db[t] || []).push(r); save(db); return r; },
@@ -584,6 +585,7 @@ function meta(k) { return ENT[k] || PAGES[k]; }
 function renderNav() {
   const box = $("tabs"); box.textContent = "";
   for (const k of NAV) {
+    if (k === "finance" && !canFin()) continue;
     const m = meta(k);
     const b = el("button", "nav-i"); b.type = "button";
     if (k === tab) b.setAttribute("aria-current", "page");
@@ -594,13 +596,16 @@ function renderNav() {
     box.append(b);
   }
 }
+const canFin = () => !!(ME && (ME.owner || ME.admin));
 function go(k, f) {
+  if (k === "finance" && !canFin()) k = "dash";
   tab = k; filter = f || "all"; $("search").value = "";
   try { history.replaceState(null, "", "#" + k); } catch {}
   renderNav(); render(); scrollTo(0, 0);
 }
 
 function render() {
+  if (tab === "finance" && !canFin()) tab = "dash";
   const list = $("list"), chips = $("chips"); list.textContent = ""; chips.textContent = "";
   list.className = "list";
   const m = meta(tab);
@@ -824,16 +829,16 @@ function renderDash(list) {
   const pSpk = P.filter(r => r.speaker).length, pGap = P.filter(r => r.gap).length;
 
   const tiles = el("div", "tiles");
-  tiles.append(
+  tiles.append(...[
     tile("coin", "Клиенты в работе", String(open.length), "", pipeSum ? "в воронке " + eur(pipeSum) : "всего в базе " + C.length, "", () => go("candidates")),
     tile("trophy", "Оплатили", String(paid.length), "", paidSum ? eur(paidSum) : "оплат пока нет", paid.length ? "good" : "", () => { view = "list"; go("candidates", "Оплатила"); }, true),
     tile("calendar", "Открытые задачи", String(tOpen.length), "", tLate.length ? "просрочено " + tLate.length : "без просрочек", tLate.length ? "bad" : "good", () => go("tasks", tLate.length ? "late" : "all")),
-    (() => {
+    canFin() && (() => {
       const ft = finTotals(rows.finance), cur = Object.keys(ft)[0] || "EUR", x = ft[cur] || { inc: 0, exp: 0, wait: 0 };
       const bal = x.inc - x.exp;
       return tile("coin", "Баланс проекта", fmtMoney(bal, cur), "", "доход " + fmtMoney(x.inc, cur) + " · расход " + fmtMoney(x.exp, cur) + (Object.keys(ft).length > 1 ? " · есть другие валюты" : ""), bal < 0 ? "bad" : bal > 0 ? "good" : "", () => go("finance"), true);
     })(),
-  );
+  ].filter(Boolean));
   list.append(tiles);
 
   const grid = el("div", "panels");
