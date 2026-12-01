@@ -170,6 +170,14 @@ function ask(text, okLabel) {
 
 /* ---------- Хранилище: Supabase, Claude или демо ---------- */
 const CFG = window.BG_CRM || {};
+// Ссылка из письма-приглашения: запомнить до того, как Supabase очистит адрес.
+let URL_TYPE = (location.hash.match(/type=([a-z]+)/) || [])[1] || "";
+function askNewPassword(text) {
+  URL_TYPE = "";
+  show("auth"); setMode("new");
+  $("tabIn").parentElement.hidden = true; $("aEmail").closest("label").hidden = true;
+  msg(text, "ok");
+}
 let api, MODE = "demo";
 
 function supabaseApi() {
@@ -349,11 +357,7 @@ function wireAuth() {
     if (!email) return msg("Впишите почту, и мы пришлём ссылку для нового пароля.", "err");
     try { await api.reset(email); msg("Ссылка для нового пароля отправлена на " + email + ".", "ok"); } catch (err) { msg(errText(err), "err"); }
   };
-  api.onRecovery(() => {
-    show("auth"); setMode("new");
-    $("tabIn").parentElement.hidden = true; $("aEmail").closest("label").hidden = true;
-    msg("Придумайте новый пароль.", "ok");
-  });
+  api.onRecovery(() => askNewPassword("Придумайте новый пароль."));
   $("pOut").hidden = false;
   $("pOut").onclick = () => api.signOut();
 }
@@ -396,6 +400,7 @@ async function boot() {
     if (!s) { show("auth"); setMode("in"); return; }
     ME = await api.me();
     if (!ME) { show("auth"); setMode("in"); return; }
+    if (URL_TYPE === "invite" && api.auth) return askNewPassword("Добро пожаловать! Придумайте пароль для входа в CRM.");
     if (ME.status === "new") return showOnboard();
     if (ME.status === "pending") {
       $("pendingText").textContent = ME.noId
