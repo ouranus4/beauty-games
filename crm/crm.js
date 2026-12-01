@@ -168,9 +168,10 @@ const ENT = {
 };
 const PAGES = {
   dash: { title: "Дашборд", sub: "Сводка по продажам, задачам и программе", icon: "chart" },
+  mine: { title: "Мои задачи", sub: "Что сделать сегодня и дальше: задачи и шаги по моим клиентам", icon: "trophy" },
   team: { title: "Команда", sub: "Кто есть кто и у кого есть доступ", icon: "team" },
 };
-const NAV = ["dash", "candidates", "finance", "tasks", "meetings", "speakers", "program", "schedule", "partners", "team"];
+const NAV = ["dash", "mine", "candidates", "finance", "tasks", "meetings", "speakers", "program", "schedule", "partners", "team"];
 const TABLES = [...Object.keys(ENT), "touches", "team"];
 let PEOPLE = [];
 
@@ -515,9 +516,8 @@ function greet(force) {
     b.append(el("span", "h-v", value), el("span", "h-l", label)); if (note) b.append(el("span", "h-n", note));
     b.onclick = () => { $("hello").close(); fn(); }; box.append(b);
   };
-  const mine = rows.tasks.filter(r => isMine(r.owner) && !TASK_DONE.includes(r.status));
-  const late = mine.filter(r => overdue(r.due)).length;
-  stat("мои задачи", String(mine.length), late ? "просрочено " + late : "без просрочек", late ? "bad" : "", () => go("tasks", "mine"));
+  const ag = myAgenda();
+  stat("дел на сегодня", String(ag.today.length + ag.late.length), ag.late.length ? "из них просрочено " + ag.late.length : "без просрочек", ag.late.length ? "bad" : "", () => go("mine"));
   const next = rows.schedule.filter(r => { const d = parseDay(r.date); return d && d >= TODAY; })
     .sort((a, b) => (parseDay(a.date) - parseDay(b.date)) || String(a.time || "").localeCompare(String(b.time || "")))[0];
   stat("ближайший урок", next ? next.date : "—", next ? next.title : "расписания нет", "", () => go("schedule"));
@@ -573,6 +573,7 @@ async function loadAll() {
 
 function count(k) {
   if (k === "team") return ACCESS.pending.length;
+  if (k === "mine") { const m = myAgenda(); return m.late.length + m.today.length; }
   if (k === "tasks") return rows.tasks.filter(r => !TASK_DONE.includes(r.status) && isMine(r.owner)).length;
   if (k === "candidates") return rows.candidates.filter(r => CAND_OPEN.includes(r.status)).length;
   if (ENT[k]) return rows[k].length;
@@ -604,15 +605,16 @@ function render() {
   const m = meta(tab);
   $("pageTitle").textContent = m.title; $("pageSub").textContent = m.sub;
   const q = $("search").value.trim().toLowerCase();
-  const isDash = tab === "dash", isTeam = tab === "team";
+  const isDash = tab === "dash", isTeam = tab === "team", isMineTab = tab === "mine";
   $("searchWrap").hidden = isDash;
-  $("addBtn").hidden = isDash || isTeam || ME.canWrite === false;
+  $("addBtn").hidden = isDash || isTeam || isMineTab || ME.canWrite === false;
   const E = ENT[tab];
   $("viewBtn").hidden = !(E && E.board);
   $("genBtn").hidden = tab !== "schedule" || ME.canWrite === false;
   if (E && E.board) { $("viewBtn").textContent = ""; $("viewBtn").append(icon(view === "board" ? "list" : "board"), el("span", null, view === "board" ? "Списком" : "Доской")); }
   const old = $("pageActions").querySelector(".countdown"); if (old) old.remove();
   if (isDash) return renderDash(list);
+  if (tab === "mine") return renderMine(list, q);
   if (isTeam) return renderTeam(list);
 
   const all = rows[tab];
@@ -682,6 +684,81 @@ function card(r, E, compact) {
   }
   c.onclick = () => openForm(r);
   return c;
+}
+
+/* ---------- Мои задачи ---------- */
+function myAgenda() {
+  const week = new Date(TODAY); week.setDate(TODAY.getDate() + 7);
+  const items = [];
+  for (const r of rows.tasks) {
+    if (!isMine(r.owner) || TASK_DONE.includes(r.status)) continue;
+    items.push({ kind: "task", r, d: parseDay(r.due), title: r.text, sub: [r.author ? "от " + r.author : "", r.meeting, r.note].filter(Boolean).join(" · ") });
+  }
+  for (const r of rows.candidates) {
+    if (!isMine(r.owner) || !CAND_OPEN.includes(r.status) || !(r.next_step || r.next_date)) continue;
+    items.push({ kind: "client", r, d: parseDay(r.next_date), title: (r.next_step || "Следующий шаг") + " — " + r.name, sub: ["клиент", r.status, r.contact].filter(Boolean).join(" · ") });
+  }
+  for (const r of rows.schedule) {
+    if (!r.speaker || !isMine(String(r.speaker).split(/[,(;]/)[0].trim())) continue;
+    const d = parseDay(r.date); if (!d || d < TODAY) continue;
+    items.push({ kind: "lesson", r, d, title: "Урок: " + r.title, sub: [r.time, r.format].filter(Boolean).join(" · ") });
+  }
+  const out = { late: [], today: [], week: [], later: [], nodate: [] };
+  for (const it of items) {
+    if (!it.d) out.nodate.push(it);
+    else if (it.d < TODAY) out.late.push(it);
+    else if (+it.d === +TODAY) out.today.push(it);
+    else if (it.d <= week) out.week.push(it);
+    else out.later.push(it);
+  }
+  for (const k in out) out[k].sort((a, b) => (a.d || 9e15) - (b.d || 9e15));
+  out.fromMe = rows.tasks.filter(r => isMine(r.author) && !isMine(r.owner) && !TASK_DONE.includes(r.status));
+  return out;
+}
+
+function agendaRow(it) {
+  const row = el("div", "ag-row ag-" + it.kind);
+  if (it.kind === "task") {
+    const ck = el("button", "ag-check"); ck.type = "button"; ck.title = "Отметить «Готово»";
+    ck.onclick = async () => { ck.disabled = true; try { await api.update("tasks", it.r.id, { status: "Готово" }); toast("Готово: " + it.r.text); await loadAll(); } catch (e) { toast(errText(e)); ck.disabled = false; } };
+    row.append(ck);
+  } else {
+    const ic = el("span", "ag-ic"); ic.append(icon(it.kind === "client" ? "shop" : it.kind === "given" ? "ticket" : "calendar")); row.append(ic);
+  }
+  const b = el("button", "ag-main"); b.type = "button";
+  b.append(el("span", "ag-t", it.title)); if (it.sub) b.append(el("span", "ag-s", it.sub));
+  b.onclick = () => openIn(it.kind === "task" || it.kind === "given" ? "tasks" : it.kind === "client" ? "candidates" : "schedule", it.r);
+  row.append(b);
+  const dt = it.kind === "task" || it.kind === "given" ? it.r.due : it.kind === "client" ? it.r.next_date : it.r.date;
+  row.append(el("span", "ag-d" + (it.d && it.d < TODAY ? " bad" : it.d && +it.d === +TODAY ? " warn" : ""), dt || "без срока"));
+  return row;
+}
+
+function renderMine(list, q) {
+  list.className = "mine";
+  const a = myAgenda();
+  const match = it => !q || [it.title, it.sub].some(v => v && v.toLowerCase().includes(q));
+  const head = el("div", "ag-head");
+  const total = a.late.length + a.today.length;
+  head.append(el("p", "ag-hi", total ? "На сегодня " + total + " " + (total === 1 ? "дело" : total < 5 ? "дела" : "дел") + (a.late.length ? ", из них просрочено " + a.late.length : "") + "." : "На сегодня всё сделано. Ниже то, что впереди."));
+  const add = el("button", "btn small", "Поставить задачу себе"); add.type = "button";
+  add.onclick = () => { tab = "tasks"; renderNav(); render(); openForm(null); const o = $("f-owner"); if (o) o.value = ME.name; };
+  head.append(add);
+  list.append(head);
+  const block = (title, items, cls, empty) => {
+    const sec = el("section", "ag-sec " + (cls || ""));
+    const h = el("h3", "ag-h"); h.append(el("span", null, title), el("span", "ag-n", String(items.length))); sec.append(h);
+    const its = items.filter(match);
+    if (!its.length) sec.append(el("p", "muted ag-empty", empty));
+    for (const it of its) sec.append(agendaRow(it));
+    list.append(sec);
+  };
+  if (a.late.length) block("Просрочено", a.late, "bad", "");
+  block("Сегодня", a.today, "today", "На сегодня задач со сроком нет.");
+  block("На этой неделе", a.week, "", "На неделю ничего не запланировано.");
+  if (a.later.length) block("Позже", a.later, "", "");
+  if (a.nodate.length) block("Без срока", a.nodate, "", "");
+  if (a.fromMe.length) block("Я поставила другим", a.fromMe.map(r => ({ kind: "given", r, d: parseDay(r.due), title: r.text + " → " + (r.owner || "без исполнителя"), sub: r.status })), "", "");
 }
 
 /* ---------- Дашборд ---------- */

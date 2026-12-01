@@ -316,3 +316,27 @@ img.pi{display:block;object-fit:contain;flex:none;width:22px;height:22px}
 .h-l{font-size:12px;font-weight:700;color:var(--text-2)}
 .h-n{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h-stat.bad .h-n{color:var(--bad)} .h-stat.warn .h-v{color:var(--warn)}
+
+/* мои задачи */
+.mine{display:flex;flex-direction:column;gap:16px;max-width:900px}
+.ag-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ag-hi{margin:0;font-size:15px;font-weight:600;color:var(--text-2)}
+.ag-sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;display:flex;flex-direction:column}
+.ag-sec.bad{border-color:rgba(255,100,100,.4)}
+.ag-sec.today{border-color:var(--pink-b);box-shadow:0 0 0 1px var(--pink-a)}
+.ag-h{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:700}
+.ag-sec.bad .ag-h{color:var(--bad)} .ag-sec.today .ag-h{color:var(--pink-soft)}
+.ag-n{font-size:11px;font-weight:700;color:var(--muted);background:var(--bg);border-radius:999px;padding:1px 8px}
+.ag-empty{padding:6px 0}
+.ag-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ag-h + .ag-row{border-top:0}
+.ag-check{width:22px;height:22px;border-radius:7px;border:2px solid var(--line-2);background:transparent;cursor:pointer;flex:none}
+.ag-check:hover{border-color:var(--ok);background:var(--ok-a)}
+.ag-ic{width:22px;display:grid;place-items:center;color:var(--muted);flex:none}
+.ag-ic img.pi{width:22px;height:22px}
+.ag-main{flex:1;min-width:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--text);display:flex;flex-direction:column;gap:2px;padding:0}
+.ag-main:hover .ag-t{color:var(--pink-soft)}
+.ag-t{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.ag-s{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.ag-d{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ag-d.bad{color:var(--bad)} .ag-d.warn{color:var(--gold-2)}
