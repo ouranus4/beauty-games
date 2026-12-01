@@ -692,7 +692,8 @@ function myAgenda() {
   const items = [];
   for (const r of rows.tasks) {
     if (!isMine(r.owner) || TASK_DONE.includes(r.status)) continue;
-    items.push({ kind: "task", r, d: parseDay(r.due), title: r.text, sub: [r.author ? "от " + r.author : "", r.meeting, r.note].filter(Boolean).join(" · ") });
+    const hasMeet = r.meeting && rows.meetings.some(m => m.title === r.meeting);
+    items.push({ kind: "task", r, d: parseDay(r.due), title: r.text, sub: [r.author ? "от " + r.author : "", r.meeting ? (hasMeet ? "📎 " : "") + r.meeting + (hasMeet ? " — конспект и запись внутри" : "") : "", r.note].filter(Boolean).join(" · ") });
   }
   for (const r of rows.candidates) {
     if (!isMine(r.owner) || !CAND_OPEN.includes(r.status) || !(r.next_step || r.next_date)) continue;
@@ -1006,6 +1007,16 @@ function openForm(r) {
       inp.addEventListener("input", sync); sync(); lab.append(a);
     }
     box.append(lab);
+  }
+  const mt = editTab === "tasks" && r && r.meeting ? rows.meetings.find(m => m.title === r.meeting) : null;
+  if (mt) {
+    const bar = el("div", "full meet-bar");
+    bar.append(el("span", "meet-l", "Задача со встречи «" + mt.title + "»"));
+    const ob = el("button", "btn small", "Конспект встречи"); ob.type = "button";
+    ob.onclick = () => { $("dlg").close(); openIn("meetings", mt); };
+    bar.append(ob);
+    if (/^https:\/\//.test(mt.recording || "")) { const a = el("a", "btn small", "Запись ↗"); a.href = mt.recording; a.target = "_blank"; a.rel = "noopener"; bar.append(a); }
+    box.prepend(bar);
   }
   const hist = $("dlgHist"); hist.hidden = !(editTab === "candidates" && r); hist.textContent = "";
   if (!hist.hidden) renderHistory(hist, r);
