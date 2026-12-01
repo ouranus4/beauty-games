@@ -485,6 +485,7 @@ function renderMe() {
 
 function isMine(name) {
   if (!name || !ME || !ME.name) return false;
+  if (String(name).trim().toLowerCase() === "все") return true;
   const a = String(name).trim().toLowerCase(), b = String(ME.name).trim().toLowerCase();
   return a === b || b.split(/\s+/)[0] === a || a.split(/\s+/)[0] === b.split(/\s+/)[0] && a.split(/\s+/).length === 1;
 }
@@ -1145,6 +1146,11 @@ function wireApp() {
   if (api.auth) wireAuth();
   wireApp();
   let pending = false;
+  setInterval(async () => {
+    if (document.hidden || !ME || ME.status !== "active" || [...document.querySelectorAll("dialog")].some(d => d.open)) return;
+    try { await loadAll(); } catch {}
+  }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && ME && ME.status === "active" && ![...document.querySelectorAll("dialog")].some(d => d.open)) loadAll().catch(() => {}); });
   api.watch(() => {
     if (pending || !ME || ME.status !== "active") return; pending = true;
     setTimeout(async () => { pending = false; if (!$("dlg").open) await loadAll(); }, 400);
