@@ -264,6 +264,7 @@ function supabaseApi() {
       return p.map(x => ({ id: x.id, name: x.name || x.email, title: x.title || "", admin: x.role === "admin" }));
     },
     async setMyProfile(name, title) { unwrap(await sb.rpc("set_my_profile", { new_name: name, new_title: title })); },
+    async updatePerson(id, d) { unwrap(await sb.from("profiles").update({ name: d.name, title: d.title, role: d.admin ? "admin" : "member" }).eq("id", id)); },
     async names() { return Object.fromEntries(profiles.map(p => [p.id, p.name || p.email])); },
     async approve(id) { unwrap(await sb.from("profiles").update({ approved: true }).eq("id", id)); },
     async reject(id) { unwrap(await sb.from("profiles").delete().eq("id", id)); },
@@ -361,7 +362,8 @@ function demoApi() {
     async approve(id, req) { db.members.push({ id, name: req.name, role: req.role }); db.requests = db.requests.filter(r => r.id !== id); save(db); },
     async reject(id) { db.requests = db.requests.filter(r => r.id !== id); save(db); },
     async revoke(id) { db.members = db.members.filter(r => r.id !== id); save(db); },
-    async people() { return db.members.map(m => ({ id: m.id, name: m.name, title: m.title || m.role || "" })); },
+    async people() { return db.members.map(m => ({ id: m.id, name: m.name, title: m.title || m.role || "", admin: !!m.admin })); },
+    async updatePerson(id, d) { Object.assign(db.members.find(m => m.id === id) || {}, { name: d.name, title: d.title, admin: d.admin }); save(db); },
     async setMyProfile(name, title) { Object.assign(db.members[0], { name, title }); save(db); },
     watch() {},
   };
@@ -552,11 +554,17 @@ function greet(force) {
   $("hello").showModal();
 }
 
-function openProfile() {
-  $("pName").value = ME.name || "";
+let PROF_FOR = null;
+function openProfile(person) {
+  PROF_FOR = person && person.id && person.id !== ME.id ? person : null;
+  const who = PROF_FOR || ME;
+  $("pTitle").textContent = PROF_FOR ? "Профиль: " + (PROF_FOR.name || "участник") : "Мой профиль";
+  $("pAdminWrap").hidden = $("pRevoke").hidden = !PROF_FOR;
+  $("pAdmin").checked = !!(PROF_FOR && PROF_FOR.admin);
+  $("pName").value = who.name || "";
   const sel = $("pRole"); sel.textContent = ""; sel.append(new Option("— выберите —", ""));
   for (const r of L.roles) sel.append(new Option(r, r));
-  const cur = ME.title || "";
+  const cur = (PROF_FOR ? PROF_FOR.title : ME.title) || "";
   if (cur && !L.roles.includes(cur)) sel.append(new Option(cur, cur));
   sel.value = cur; $("pRoleOther").value = "";
   $("pMsg").textContent = "";
@@ -940,7 +948,9 @@ function renderTeam(list) {
     if (p.admin) top.append(el("span", "st ok", "Админ"));
     c.append(top);
     if (p.id === ME.id) { const a = el("div", "person-actions"); const b = el("button", "btn small", "Изменить мою роль"); b.type = "button"; b.onclick = openProfile; a.append(b); c.append(a); }
-    else { const a = el("div", "person-actions"); const b = el("button", "btn small", "Поставить задачу"); b.type = "button"; b.onclick = () => { tab = "tasks"; renderNav(); render(); openForm(null); const o = $("f-owner"); if (o) o.value = p.name; }; a.append(b); c.append(a); }
+    else { const a = el("div", "person-actions");
+      if (ME.owner || ME.admin) { const e = el("button", "btn small ghost", "Изменить"); e.type = "button"; e.onclick = () => openProfile(p); a.append(e); }
+      const b = el("button", "btn small", "Поставить задачу"); b.type = "button"; b.onclick = () => { tab = "tasks"; renderNav(); render(); openForm(null); const o = $("f-owner"); if (o) o.value = p.name; }; a.append(b); c.append(a); }
     list.append(c);
   }
   if (!PEOPLE.length) list.append(el("div", "empty", "Пока никто не вошёл."));
@@ -1075,10 +1085,21 @@ function wireApp() {
   $("search").oninput = () => render();
   $("viewBtn").onclick = () => { view = view === "board" ? "list" : "board"; try { localStorage.setItem("bg-crm-view", view); } catch {} render(); };
   $("outBtn").onclick = () => api.signOut();
+  $("pRevoke").onclick = async () => {
+    if (!PROF_FOR) return;
+    if (!await ask("Закрыть доступ для " + (PROF_FOR.name || "") + "? Человек увидит экран «Заявка на подтверждении», пока вы снова его не подтвердите.", "Закрыть")) return;
+    try { await api.revoke(PROF_FOR.id); $("prof").close(); toast("Доступ закрыт"); await loadAll(); } catch (e) { $("pMsg").textContent = errText(e); }
+  };
   $("pSave").onclick = async () => {
     const name = $("pName").value.trim(), title = $("pRoleOther").value.trim() || $("pRole").value;
     if (!name) { $("pMsg").textContent = "Впишите имя."; return; }
     $("pSave").disabled = true;
+    if (PROF_FOR) {
+      try { await api.updatePerson(PROF_FOR.id, { name, title, admin: $("pAdmin").checked }); $("prof").close(); toast("Сохранено: " + name); await loadAll(); }
+      catch (e) { $("pMsg").textContent = errText(e); }
+      finally { $("pSave").disabled = false; }
+      return;
+    }
     try { await api.setMyProfile(name, title); ME.name = name; ME.title = title; ME.role = title || ME.role; renderMe(); $("prof").close(); toast("Профиль сохранён"); await loadAll(); }
     catch (e) { $("pMsg").textContent = errText(e); }
     finally { $("pSave").disabled = false; }

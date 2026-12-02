@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="crm.css?v=20261201235826">
+<link rel="stylesheet" href="crm.css?v=20261202104946">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -275,14 +275,15 @@
 </dialog>
 
 <dialog id="prof" class="ask">
-  <div class="dlg-head"><h2>Мой профиль</h2><button class="x" id="pClose" type="button" aria-label="Закрыть">×</button></div>
+  <div class="dlg-head"><h2 id="pTitle">Мой профиль</h2><button class="x" id="pClose" type="button" aria-label="Закрыть">×</button></div>
   <div class="fields">
     <label class="full">Имя и фамилия<input id="pName" autocomplete="name"></label>
     <label class="full">Моя роль в проекте<select id="pRole"></select></label>
     <label class="full">Или своя роль<input id="pRoleOther" placeholder="если нет в списке"></label>
+    <label class="full check" id="pAdminWrap" hidden><input type="checkbox" id="pAdmin"> Админ: видит финансы, подтверждает людей и меняет роли</label>
     <p class="msg err full" id="pMsg"></p>
   </div>
-  <div class="dlg-foot"><span class="sp"></span><button class="btn primary" id="pSave" type="button">Сохранить</button></div>
+  <div class="dlg-foot"><button class="btn danger" id="pRevoke" type="button" hidden>Закрыть доступ</button><span class="sp"></span><button class="btn primary" id="pSave" type="button">Сохранить</button></div>
 </dialog>
 
 <dialog id="hello" class="hello">
@@ -329,9 +330,9 @@
 
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=20261201235826"></script>
-<script src="painted.js?v=20261201235826"></script>
-<script src="crm.js?v=20261201235826"></script>
+<script src="config.js?v=20261202104946"></script>
+<script src="painted.js?v=20261202104946"></script>
+<script src="crm.js?v=20261202104946"></script>
 </body>
 </html>
 
