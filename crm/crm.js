@@ -93,11 +93,12 @@ const ENT = {
     title: "Встречи", sub: "Планёрки и созвоны: записи, конспекты, расшифровки", icon: "tv", one: "встречу",
     status: "status", statuses: L.meet, nameField: "title",
     line: r => [r.date, r.time].filter(Boolean).join(", "),
-    next: r => [r.recording ? "запись" : "", r.summary ? "конспект" : "", r.transcript ? "расшифровка" : ""].filter(Boolean).join(" · "),
+    next: r => [mediaList(r).some(m => !m.audio) ? "видео" : "", mediaList(r).some(m => m.audio) ? "аудио" : "", r.summary ? "конспект" : "", r.transcript ? "расшифровка" : ""].filter(Boolean).join(" · "),
     sort: (a, b) => (parseDay(b.date) || 0) - (parseDay(a.date) || 0),
     fields: [
       ["title", "Название", "text", 1], ["date", "Дата", "date"], ["time", "Время"], ["status", "Статус", L.meet],
-      ["participants", "Участники", "area"], ["recording", "Ссылка на запись (Google Drive)", "link"],
+      ["participants", "Участники", "area"], ["media", "Видео и аудио: по одному файлу в строке, «Название | ссылка на файл в Google Drive»", "area"],
+      ["recording", "Папка с записями (Google Drive)", "link"],
       ["summary", "Конспект", "long"], ["transcript", "Расшифровка", "long"], ["note", "Комментарий", "area"],
     ],
   },
@@ -915,6 +916,34 @@ function rowsList(box, items, empty) {
   }
   box.append(r); return box;
 }
+/* Видео и аудио встречи: строки «Название | ссылка на файл Google Drive» */
+function driveId(url) {
+  const m = String(url || "").match(/\/file\/d\/([\w-]{10,})/) || String(url || "").match(/[?&]id=([\w-]{10,})/);
+  return m ? m[1] : "";
+}
+function mediaList(r) {
+  return String((r && r.media) || "").split(/\n+/).map(line => {
+    const parts = line.split("|"); const url = (parts.length > 1 ? parts.slice(1).join("|") : parts[0]).trim();
+    const title = parts.length > 1 ? parts[0].trim() : "";
+    const id = driveId(url); if (!id) return null;
+    return { title: title || "Запись", id, url, audio: /аудио|audio|mp3|m4a/i.test(title + " " + url) };
+  }).filter(Boolean);
+}
+function mediaBox(list) {
+  const box = el("div", "full media-box");
+  for (const m of list) {
+    const it = el("figure", "media" + (m.audio ? " audio" : ""));
+    const cap = el("figcaption");
+    cap.append(el("span", null, m.title));
+    const a = el("a", "open-link", "Открыть на Drive ↗"); a.href = "https://drive.google.com/file/d/" + m.id + "/view"; a.target = "_blank"; a.rel = "noopener"; cap.append(a);
+    const f = document.createElement("iframe");
+    f.src = "https://drive.google.com/file/d/" + m.id + "/preview"; f.loading = "lazy"; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true;
+    f.title = m.title;
+    it.append(cap, f); box.append(it);
+  }
+  return box;
+}
+
 function openIn(t, r) { tab = t; renderNav(); render(); openForm(r); }
 
 function renderDash(list) {
@@ -1122,14 +1151,15 @@ function openForm(r) {
     }
     box.append(lab);
   }
+  if (editTab === "meetings" && r) { const ml = mediaList(r); if (ml.length) box.prepend(mediaBox(ml)); }
   const mt = editTab === "tasks" && r && r.meeting ? rows.meetings.find(m => m.title === r.meeting) : null;
   if (mt) {
     const bar = el("div", "full meet-bar");
     bar.append(el("span", "meet-l", "Задача со встречи «" + mt.title + "»"));
-    const ob = el("button", "btn small", "Конспект встречи"); ob.type = "button";
+    const ob = el("button", "btn small", mediaList(mt).length ? "Запись и конспект" : "Конспект встречи"); ob.type = "button";
     ob.onclick = () => { $("dlg").close(); openIn("meetings", mt); };
     bar.append(ob);
-    if (/^https:\/\//.test(mt.recording || "")) { const a = el("a", "btn small", "Запись ↗"); a.href = mt.recording; a.target = "_blank"; a.rel = "noopener"; bar.append(a); }
+    if (/^https:\/\//.test(mt.recording || "")) { const a = el("a", "btn small ghost", "Папка ↗"); a.href = mt.recording; a.target = "_blank"; a.rel = "noopener"; bar.append(a); }
     box.prepend(bar);
   }
   const hist = $("dlgHist"); hist.hidden = !(editTab === "candidates" && r); hist.textContent = "";

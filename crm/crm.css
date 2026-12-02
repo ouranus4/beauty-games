@@ -364,3 +364,11 @@ label.check input { width: 18px; height: 18px; accent-color: var(--accent, #d633
 .ag-check.on::after{content:"";position:absolute;left:50%;top:45%;width:5px;height:9px;border:solid #12261b;border-width:0 2px 2px 0;transform:translate(-50%,-50%) rotate(45deg)}
 .ag-sec.done .ag-t{color:var(--text-2);text-decoration:line-through;text-decoration-color:var(--dim)}
 .ag-d.ok{color:var(--ok)}
+
+/* Видео и аудио встречи */
+.media-box{display:flex;flex-direction:column;gap:14px}
+.media{margin:0;display:flex;flex-direction:column;gap:6px}
+.media figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--text)}
+.media figcaption .open-link{font-weight:600}
+.media iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r-sm);background:#000}
+.media.audio iframe{aspect-ratio:auto;height:150px}
