@@ -169,9 +169,10 @@ const ENT = {
 const PAGES = {
   dash: { title: "Дашборд", sub: "Сводка по продажам, задачам и программе", icon: "chart" },
   mine: { title: "Мои задачи", sub: "Что сделать сегодня и дальше: задачи и шаги по моим клиентам", icon: "trophy" },
+  stats: { title: "Эффективность", sub: "Кто сколько сделал и успевает ли в срок", icon: "crown" },
   team: { title: "Команда", sub: "Кто есть кто и у кого есть доступ", icon: "team" },
 };
-const NAV = ["dash", "mine", "candidates", "finance", "tasks", "meetings", "speakers", "program", "schedule", "partners", "team"];
+const NAV = ["dash", "mine", "candidates", "finance", "tasks", "meetings", "speakers", "program", "schedule", "partners", "stats", "team"];
 const TABLES = [...Object.keys(ENT), "touches", "team"];
 let PEOPLE = [];
 
@@ -621,7 +622,8 @@ function render() {
   const q = $("search").value.trim().toLowerCase();
   const isDash = tab === "dash", isTeam = tab === "team", isMineTab = tab === "mine";
   $("searchWrap").hidden = isDash;
-  $("addBtn").hidden = isDash || isTeam || isMineTab || ME.canWrite === false;
+  $("addBtn").hidden = isDash || isTeam || isMineTab || tab === "stats" || ME.canWrite === false;
+  if (tab === "stats") $("searchWrap").hidden = true;
   const E = ENT[tab];
   $("viewBtn").hidden = !(E && E.board);
   $("genBtn").hidden = tab !== "schedule" || ME.canWrite === false;
@@ -630,6 +632,7 @@ function render() {
   if (isDash) return renderDash(list);
   if (tab === "mine") return renderMine(list, q);
   if (isTeam) return renderTeam(list);
+  if (tab === "stats") return renderStats(list);
 
   const all = rows[tab];
   const counts = {}; for (const r of all) counts[r[E.status] || "—"] = (counts[r[E.status] || "—"] || 0) + 1;
@@ -733,7 +736,11 @@ function myAgenda() {
 
 function agendaRow(it) {
   const row = el("div", "ag-row ag-" + it.kind);
-  if (it.kind === "task") {
+  if (it.kind === "done") {
+    const ck = el("button", "ag-check on"); ck.type = "button"; ck.title = "Вернуть в работу";
+    ck.onclick = async () => { ck.disabled = true; try { await api.update("tasks", it.r.id, { status: "Нужно сделать" }); toast("Вернула в работу: " + it.r.text); await loadAll(); } catch (e) { toast(errText(e)); ck.disabled = false; } };
+    row.append(ck);
+  } else if (it.kind === "task") {
     const ck = el("button", "ag-check"); ck.type = "button"; ck.title = "Отметить «Готово»";
     ck.onclick = async () => { ck.disabled = true; try { await api.update("tasks", it.r.id, { status: "Готово" }); toast("Готово: " + it.r.text); await loadAll(); } catch (e) { toast(errText(e)); ck.disabled = false; } };
     row.append(ck);
@@ -742,12 +749,26 @@ function agendaRow(it) {
   }
   const b = el("button", "ag-main"); b.type = "button";
   b.append(el("span", "ag-t", it.title)); if (it.sub) b.append(el("span", "ag-s", it.sub));
-  b.onclick = () => openIn(it.kind === "task" || it.kind === "given" ? "tasks" : it.kind === "client" ? "candidates" : "schedule", it.r);
+  b.onclick = () => openIn(it.kind === "task" || it.kind === "given" || it.kind === "done" ? "tasks" : it.kind === "client" ? "candidates" : "schedule", it.r);
   row.append(b);
+  if (it.kind === "done") { row.append(el("span", "ag-d ok", "готово")); return row; }
   const dt = it.kind === "task" || it.kind === "given" ? it.r.due : it.kind === "client" ? it.r.next_date : it.r.date;
   row.append(el("span", "ag-d" + (it.d && it.d < TODAY ? " bad" : it.d && +it.d === +TODAY ? " warn" : ""), dt || "без срока"));
   return row;
 }
+
+/* дата, когда задачу закрыли: done_at из базы, иначе последнее изменение */
+function doneDay(r) {
+  if (r.status !== "Готово") return null;
+  const d = new Date(r.done_at || r.updated_at || 0);
+  return isNaN(d) || !+d ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function sameName(a, b) {
+  a = String(a || "").trim().toLowerCase(); b = String(b || "").trim().toLowerCase();
+  if (!a || !b) return false;
+  return a === b || a.split(/\s+/)[0] === b.split(/\s+/)[0] && (a.split(/\s+/).length === 1 || b.split(/\s+/).length === 1);
+}
+function fmtDay(d) { return d ? String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") : ""; }
 
 function renderMine(list, q) {
   list.className = "mine";
@@ -773,7 +794,84 @@ function renderMine(list, q) {
   block("На этой неделе", a.week, "", "На неделю ничего не запланировано.");
   if (a.later.length) block("Позже", a.later, "", "");
   if (a.nodate.length) block("Без срока", a.nodate, "", "");
+  const weekAgo = new Date(TODAY); weekAgo.setDate(TODAY.getDate() - 7);
+  const done = rows.tasks.filter(r => r.status === "Готово" && isMine(r.owner) && (doneDay(r) || 0) >= weekAgo)
+    .sort((x, y) => doneDay(y) - doneDay(x))
+    .map(r => ({ kind: "done", r, d: doneDay(r), title: r.text, sub: ["сделано " + fmtDay(doneDay(r)), parseDay(r.due) ? (doneDay(r) <= parseDay(r.due) ? "в срок" : "срок был " + r.due) : ""].filter(Boolean).join(" · ") }));
+  if (done.length) block("Сделано за 7 дней", done, "done", "");
   if (a.fromMe.length) block("Я поставила другим", a.fromMe.map(r => ({ kind: "given", r, d: parseDay(r.due), title: r.text + " → " + (r.owner || "без исполнителя"), sub: r.status })), "", "");
+}
+
+/* ---------- Эффективность ---------- */
+let statsPeriod = 7;
+function personStats(name, since) {
+  const mine = rows.tasks.filter(r => sameName(r.owner, name));
+  const done = mine.filter(r => { const d = doneDay(r); return d && (!since || d >= since); });
+  const withDue = done.filter(r => parseDay(r.due));
+  const onTime = withDue.filter(r => doneDay(r) <= parseDay(r.due)).length;
+  const open = mine.filter(r => !TASK_DONE.includes(r.status));
+  const late = open.filter(r => overdue(r.due));
+  const given = rows.tasks.filter(r => sameName(r.author, name) && !sameName(r.owner, name)).length;
+  const clients = rows.candidates.filter(r => sameName(r.owner, name));
+  return { name, done: done.length, withDue: withDue.length, onTime, open: open.length, late: late.length, given,
+    clientsOpen: clients.filter(r => CAND_OPEN.includes(r.status)).length, paid: clients.filter(r => r.status === "Оплатила").length,
+    lastDone: done.map(doneDay).sort((a, b) => b - a)[0] || null };
+}
+function renderStats(list) {
+  list.className = "stats";
+  const chips = $("chips");
+  for (const [v, label] of [[7, "7 дней"], [30, "30 дней"], [0, "Всё время"]]) {
+    const c = el("button", "chip", label); c.type = "button"; c.setAttribute("aria-pressed", statsPeriod === v);
+    c.onclick = () => { statsPeriod = v; render(); }; chips.append(c);
+  }
+  const since = statsPeriod ? new Date(TODAY.getTime() - statsPeriod * 864e5) : null;
+  const names = [];
+  const add = n => { if (!n || String(n).trim().toLowerCase() === "все") return; if (!names.some(x => sameName(x, n))) names.push(n); };
+  rows.team.slice().sort((a, b) => (a.order || 99) - (b.order || 99)).forEach(r => add(r.name));
+  PEOPLE.forEach(p => add(p.name));
+  rows.tasks.forEach(r => add(r.owner));
+  const admin = !!(ME.owner || ME.admin);
+  let people = names.map(n => personStats(n, since)).filter(p => p.done || p.open || p.clientsOpen || p.paid);
+  const team = people.reduce((a, p) => ({ done: a.done + p.done, withDue: a.withDue + p.withDue, onTime: a.onTime + p.onTime, open: a.open + p.open, late: a.late + p.late }), { done: 0, withDue: 0, onTime: 0, open: 0, late: 0 });
+  const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "—";
+  const per = statsPeriod ? "за " + statsPeriod + " дней" : "за всё время";
+
+  const tiles = el("div", "tiles");
+  tiles.append(
+    tile("trophy", "Команда сделала", String(team.done), "", "задач " + per, team.done ? "good" : "", () => go("tasks", "Готово"), true),
+    tile("calendar", "Вовремя", pct(team.onTime, team.withDue), "", team.withDue ? team.onTime + " из " + team.withDue + " задач со сроком" : "нет закрытых задач со сроком", "", () => go("tasks", "Готово")),
+    tile("ticket", "В работе", String(team.open), "", "открытых задач у команды", "", () => go("tasks")),
+    tile("star", "Просрочено", String(team.late), "", team.late ? "нужно перенести или закрыть" : "без просрочек", team.late ? "bad" : "good", () => go("tasks", "late")),
+  );
+  list.append(tiles);
+
+  if (!admin) people = people.filter(p => sameName(p.name, ME.name));
+  people.sort((a, b) => b.done - a.done || a.late - b.late || b.open - a.open);
+  const max = Math.max(1, ...people.map(p => p.done));
+  list.append(el("h2", "group-h", admin ? "По людям, " + per : "Мои результаты, " + per));
+  if (!people.length) { list.append(el("div", "empty", "Пока нет задач, по которым можно посчитать.")); return; }
+  const grid = el("div", "eff-grid");
+  for (const p of people) {
+    const c = el("button", "card eff" + (p.late ? " late" : "")); c.type = "button";
+    const top = el("div", "person-top"); const t = el("div", "person-t");
+    const role = (rows.team.find(r => sameName(r.name, p.name)) || {}).role || (PEOPLE.find(x => sameName(x.name, p.name)) || {}).title || "";
+    t.append(el("div", "card-name", p.name), el("div", "card-sub", [role, p.lastDone ? "последняя закрытая " + fmtDay(p.lastDone) : ""].filter(Boolean).join(" · ")));
+    top.append(avatar(p.name), t); c.append(top);
+    const bar = el("div", "eff-bar"); const fill = el("span"); fill.style.width = Math.round(p.done / max * 100) + "%"; bar.append(fill); c.append(bar);
+    const nums = el("div", "eff-nums");
+    const num = (v, l, cls) => { const d = el("div", "eff-n " + (cls || "")); d.append(el("b", null, v), el("span", null, l)); nums.append(d); };
+    num(String(p.done), "сделано", p.done ? "ok" : "");
+    num(pct(p.onTime, p.withDue), "в срок");
+    num(String(p.open), "в работе");
+    num(String(p.late), "просрочено", p.late ? "bad" : "");
+    c.append(nums);
+    const extra = [p.clientsOpen ? "клиентов в работе: " + p.clientsOpen : "", p.paid ? "оплатили: " + p.paid : "", p.given ? "поставил(а) задач другим: " + p.given : ""].filter(Boolean).join(" · ");
+    if (extra) c.append(el("div", "card-sub", extra));
+    c.onclick = () => { tab = "tasks"; filter = "all"; renderNav(); render(); $("search").value = p.name.split(/\s+/)[0]; render(); };
+    grid.append(c);
+  }
+  list.append(grid);
+  list.append(el("p", "muted eff-note", "«В срок» считается по закрытым задачам, у которых был срок. " + (admin ? "Карточки всех людей видят только админы, остальные видят свои цифры и общие по команде." : "")));
 }
 
 /* ---------- Дашборд ---------- */

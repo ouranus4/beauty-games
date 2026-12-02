@@ -347,3 +347,20 @@ a.btn{text-decoration:none}
 /* галочка «Админ» в профиле участника */
 label.check { flex-direction: row; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
 label.check input { width: 18px; height: 18px; accent-color: var(--accent, #d63384); margin: 0; flex: none; }
+
+/* Эффективность */
+.stats{display:flex;flex-direction:column;gap:14px}
+.eff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card.eff{display:flex;flex-direction:column;gap:12px;text-align:left}
+.eff-bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.eff-bar span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--gold-3),var(--gold-1))}
+.eff-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.eff-n{display:flex;flex-direction:column;gap:2px;min-width:0}
+.eff-n b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.eff-n span{font-size:11px;color:var(--muted)}
+.eff-n.ok b{color:var(--ok)} .eff-n.bad b{color:var(--bad)}
+.eff-note{font-size:12px}
+.ag-check.on{background:var(--ok);border-color:var(--ok);position:relative}
+.ag-check.on::after{content:"";position:absolute;left:50%;top:45%;width:5px;height:9px;border:solid #12261b;border-width:0 2px 2px 0;transform:translate(-50%,-50%) rotate(45deg)}
+.ag-sec.done .ag-t{color:var(--text-2);text-decoration:line-through;text-decoration-color:var(--dim)}
+.ag-d.ok{color:var(--ok)}
