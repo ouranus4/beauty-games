@@ -605,6 +605,11 @@ function renderNav() {
     b.onclick = () => go(k);
     box.append(b);
   }
+  // на телефоне меню листается вбок: держим выбранный раздел на виду
+  requestAnimationFrame(() => {
+    const on = box.querySelector("[aria-current]");
+    if (on) box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
+  });
 }
 const canFin = () => !!(ME && (ME.owner || ME.admin));
 function go(k, f) {
