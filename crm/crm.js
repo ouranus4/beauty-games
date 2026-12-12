@@ -266,6 +266,9 @@ function supabaseApi() {
       return p.map(x => ({ id: x.id, name: x.name || x.email, title: x.title || "", admin: x.role === "admin" }));
     },
     async setMyProfile(name, title) { unwrap(await sb.rpc("set_my_profile", { new_name: name, new_title: title })); },
+    async tgStatus() { return unwrap(await sb.rpc("tg_status")); },
+    async tgLink() { return unwrap(await sb.rpc("tg_link")); },
+    async tgUnlink() { unwrap(await sb.rpc("tg_unlink")); },
     async updatePerson(id, d) { unwrap(await sb.from("profiles").update({ name: d.name, title: d.title, role: d.admin ? "admin" : "member" }).eq("id", id)); },
     async names() { return Object.fromEntries(profiles.map(p => [p.id, p.name || p.email])); },
     async approve(id) { unwrap(await sb.from("profiles").update({ approved: true }).eq("id", id)); },
@@ -364,6 +367,9 @@ function demoApi() {
     async approve(id, req) { db.members.push({ id, name: req.name, role: req.role }); db.requests = db.requests.filter(r => r.id !== id); save(db); },
     async reject(id) { db.requests = db.requests.filter(r => r.id !== id); save(db); },
     async revoke(id) { db.members = db.members.filter(r => r.id !== id); save(db); },
+    async tgStatus() { return window.BG_DEMO_TG || null; }, // проверка блока Telegram в демо: BG_DEMO_TG = { ready: true, linked: false }
+    async tgLink() { return "https://t.me/demo?start=demo"; },
+    async tgUnlink() { window.BG_DEMO_TG.linked = false; },
     async people() { return db.members.map(m => ({ id: m.id, name: m.name, title: m.title || m.role || "", admin: !!m.admin })); },
     async updatePerson(id, d) { Object.assign(db.members.find(m => m.id === id) || {}, { name: d.name, title: d.title, admin: d.admin }); save(db); },
     async setMyProfile(name, title) { Object.assign(db.members[0], { name, title }); save(db); },
@@ -571,6 +577,20 @@ function openProfile(person) {
   sel.value = cur; $("pRoleOther").value = "";
   $("pMsg").textContent = "";
   $("prof").showModal();
+  renderTg();
+}
+
+/* Бот CRM в Telegram. Пока он не запущен в базе, блок в профиле скрыт. */
+async function renderTg() {
+  $("tgBox").hidden = true;
+  if (PROF_FOR || !api.tgStatus) return;
+  let st = null, link = "";
+  try { st = await api.tgStatus(); if (st && st.ready && !st.linked) link = await api.tgLink(); } catch { return; }
+  if (!st || !st.ready || PROF_FOR || (!st.linked && !link)) return;
+  $("tgText").textContent = st.linked ? "Подключены: бот пишет вам о новых задачах и сроках." : "Бот напишет, когда вам поставят задачу. Откроется Telegram, нажмите там «Старт».";
+  $("tgOn").hidden = st.linked; $("tgOff").hidden = !st.linked;
+  if (link) $("tgOn").href = link;
+  $("tgBox").hidden = false;
 }
 
 async function loadAll() {
@@ -1238,6 +1258,11 @@ function wireApp() {
     finally { $("pSave").disabled = false; }
   };
   $("pClose").onclick = () => $("prof").close();
+  $("tgOff").onclick = async () => {
+    try { await api.tgUnlink(); toast("Уведомления отключены"); await renderTg(); } catch (e) { $("pMsg").textContent = errText(e); }
+  };
+  // вернулись из Telegram: показываем, что подключилось
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && $("prof").open) renderTg(); });
   $("genBtn").onclick = () => { $("gMsg").textContent = ""; $("gn").showModal(); };
   $("gClose").onclick = () => $("gn").close();
   $("gGo").onclick = async () => {

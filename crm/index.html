@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261212205856">
-<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png?v=20261212205856">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212205856">
-<link rel="manifest" href="crm.webmanifest?v=20261212205856">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261212210608">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png?v=20261212210608">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212210608">
+<link rel="manifest" href="crm.webmanifest?v=20261212210608">
 <meta name="theme-color" content="#0F0C13">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="crm.css?v=20261212205856">
+<link rel="stylesheet" href="crm.css?v=20261212210608">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -290,6 +290,11 @@
     <label class="full">Моя роль в проекте<select id="pRole"></select></label>
     <label class="full">Или своя роль<input id="pRoleOther" placeholder="если нет в списке"></label>
     <label class="full check" id="pAdminWrap" hidden><input type="checkbox" id="pAdmin"> Админ: видит финансы, подтверждает людей и меняет роли</label>
+    <div class="tg full" id="tgBox" hidden>
+      <div><b>Уведомления в Telegram</b><p class="muted" id="tgText"></p></div>
+      <a class="btn" id="tgOn" target="_blank" rel="noopener" hidden>Подключить Telegram</a>
+      <button class="btn" id="tgOff" type="button" hidden>Отключить</button>
+    </div>
     <p class="msg err full" id="pMsg"></p>
   </div>
   <div class="dlg-foot"><button class="btn danger" id="pRevoke" type="button" hidden>Закрыть доступ</button><span class="sp"></span><button class="btn primary" id="pSave" type="button">Сохранить</button></div>
@@ -339,9 +344,9 @@
 
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=20261212205856"></script>
-<script src="painted.js?v=20261212205856"></script>
-<script src="crm.js?v=20261212205856"></script>
+<script src="config.js?v=20261212210608"></script>
+<script src="painted.js?v=20261212210608"></script>
+<script src="crm.js?v=20261212210608"></script>
 </body>
 </html>
 
