@@ -2,7 +2,7 @@
 """
 Російська версія головної сторінки.
 
-Джерело правди — українська index.html і app.js. Переклад лежить
+Джерело правди — українська sezon-1.html (стара головна, з 16.12 головна — заглушка) і app.js. Переклад лежить
 у i18n/ru.json: {"український рядок": "російський рядок"}.
 Скрипт бере кожен текст, атрибут і рядок у JS, підставляє переклад
 і збирає ru.html + app.ru.js.
@@ -20,7 +20,7 @@ import sys
 
 CYR = re.compile("[А-Яа-яІіЇїЄєҐґ]")
 # пари сторінок: українська → російська
-PAGES = (("index.html", "ru.html"), ("avatar.html", "avatar-ru.html"))
+PAGES = (("sezon-1.html", "sezon-1-ru.html"), ("avatar.html", "avatar-ru.html"))
 # атрибути, які не перекладаємо: адреси, id, класи
 SKIP_ATTR = {"href", "src", "id", "class", "for", "name", "type", "role", "rel", "target",
              "width", "height", "loading", "viewBox", "d", "transform", "fill", "stroke"}
