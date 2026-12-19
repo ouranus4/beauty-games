@@ -105,7 +105,7 @@ section{padding:clamp(70px,10vw,130px) 0}
 @media(min-width:860px){.how{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
 .how div{border-top:4px solid var(--m);padding-top:20px}
 .how h3{margin-bottom:10px;font-size:24px}
-.how p{color:#c9c9c9}
+.how p{color:#c9c9c9}.how p+p{margin-top:16px}.how b{color:#fff;font-size:20px}
 
 .scale .sc{display:grid;grid-template-columns:1fr 1fr;gap:34px 20px}
 @media(min-width:900px){.scale .sc{grid-template-columns:.8fr .8fr 1.5fr 1fr}}
@@ -150,14 +150,14 @@ footer img{height:22px;width:auto;margin:0 auto 18px}
 <header class="hero" id="top">
   <div class="top">
     <img src="assets/logo-horizontal.svg" alt="Beauty Games" width="576" height="81">
-    <a class="btn" href="#bron">Записаться на созвон</a>
+    <a class="btn" href="#bron">Забронировать место</a>
   </div>
   <div class="txt">
     <h1>Чемпионат <span>бьюти&#8209;мастеров</span> в&nbsp;Тбилиси</h1>
     <div class="date">8–13 апреля <small>2027, Грузия</small></div>
     <p class="sub">Мастера приезжают командами из своих стран, проходят пять испытаний, учатся у спикеров и попадают в шоу. Организатор — Ирина Вербовая, основатель IBV.</p>
     <div class="row">
-      <a class="btn" href="#bron">Записаться на созвон</a>
+      <a class="btn" href="#bron">Забронировать место</a>
       <a class="btn w" href="#programma">Что будет</a>
     </div>
   </div>
@@ -200,7 +200,7 @@ footer img{height:22px;width:auto;margin:0 auto 18px}
       <div class="fl"><b>IL</b><h3>Израиль</h3><p>собираем команду</p></div>
     </div>
     <span class="nb" style="color:#fff36b">Статусы стран со слов Ирины на планёрке 18.12. Проверить, что из этого можно показывать публично.</span>
-    <p class="lead" style="margin-top:36px">Нет своей команды? Оставьте заявку, познакомим с куратором вашей страны.</p>
+    <p class="lead" style="margin-top:36px">Нет своей команды? После брони познакомим с куратором вашей страны.</p>
   </div>
 </section>
 
@@ -224,14 +224,13 @@ footer img{height:22px;width:auto;margin:0 auto 18px}
   <div class="in">
     <h2>Как можно поехать</h2>
     <div class="how">
-      <div><h3>Выступать</h3><p>В команде своей страны: онлайн-уроки, все этапы, съёмки, гала и борьба за приз.</p></div>
-      <div><h3>Учиться</h3><p>Мастер-майнды со спикерами и ретрит, без соревнований.</p></div>
-      <div><h3>Приехать на день</h3><p>Посмотреть, как всё устроено, и познакомиться.</p></div>
+      <div><h3>Выступать</h3><p>В команде своей страны: онлайн-уроки, все этапы, съёмки, гала и борьба за приз.</p><p><b class="tbd">1600 €</b> до 21 января<br>Предоплата <b>160 €</b></p></div>
+      <div><h3>Учиться</h3><p>Мастер-майнды со спикерами и ретрит, без соревнований.</p><p><b>980 €</b><br>Предоплата <b>98 €</b></p></div>
+      <div><h3>Приехать на день</h3><p>Посмотреть, как всё устроено, и познакомиться.</p><p><b>300 €</b><br>Оплата сразу</p></div>
     </div>
-    <p class="cost">Участие <b>от 300 €</b> за день, место в команде <b class="tbd">1600 €</b> до 21 января. Что подойдёт вам, разберём на созвоне.</p>
     <p style="margin-top:14px;color:#c9c9c9">Перелёт и жильё отдельно.</p>
-    <a class="btn" href="#bron" style="margin-top:30px">Записаться на созвон</a>
-    <span class="nb">Цену VIP ещё подтверждает Ирина. Полная сетка тарифов у менеджера.</span>
+    <a class="btn" href="#bron" style="margin-top:30px">Забронировать место</a>
+    <span class="nb">Цену 1600 € ещё подтверждает Ирина.</span>
   </div>
 </section>
 
@@ -254,8 +253,8 @@ footer img{height:22px;width:auto;margin:0 auto 18px}
   <div class="in">
     <h2>Что дальше</h2>
     <div class="how">
-      <div><h3>Созвон 15 минут</h3><p>Расскажем, как всё пройдёт, ответим на вопросы и подберём участие.</p></div>
-      <div><h3>Бронь <span class="tbd">10 %</span></h3><p>Если решили ехать, бронь держит место и цену. Она не возвращается, но её можно перенести.</p></div>
+      <div><h3>Предоплата <span class="tbd">10 %</span></h3><p>Выбираете, как поедете, и вносите предоплату. Она держит место и цену. Не возвращается, но её можно перенести.</p></div>
+      <div><h3>Созвон с менеджером</h3><p>Звоним после предоплаты: рассказываем программу, знакомим с куратором и отвечаем на вопросы.</p></div>
       <div><h3>Остаток до 8 апреля</h3><p>Можно платить частями.</p></div>
     </div>
     <span class="nb">Бронь 10 % от тарифа: 160 € с VIP за 1600 €, 98 € с Бизнеса. Ирина ещё подтверждает.</span>
@@ -268,7 +267,7 @@ footer img{height:22px;width:auto;margin:0 auto 18px}
     <div>
       <details><summary>Перелёт и жильё входят в цену?</summary><p>Нет, их вы выбираете сами. Когда объявим площадку, подскажем отели рядом.</p></details>
       <details><summary>Я не мастер перманента. Можно?</summary><p>Да. В команде пригодятся косметологи, стилисты, парикмахеры и не только.</p></details>
-      <details><summary>У меня нет команды</summary><p>Оставьте заявку, познакомим с куратором вашей страны. Ещё можно приехать без чемпионата: поучиться или на один день.</p></details>
+      <details><summary>У меня нет команды</summary><p>После брони познакомим с куратором вашей страны. Ещё можно приехать без чемпионата: поучиться или на один день.</p></details>
       <details><summary>Кто судит и как считают баллы?</summary><p>На каждом этапе свои судьи. За портреты и рилсы голосуют ещё и зрители. Больше всего весят портрет, переговоры и рилсы.</p></details>
       <details><summary>Можно платить частями?</summary><p>Да. Сначала бронь, остальное частями до 8 апреля.</p></details>
       <details><summary>Что если я не смогу поехать?</summary><p>Бронь не возвращаем. Её можно перенести на следующий сезон или передать место другому человеку.</p></details>
@@ -279,23 +278,23 @@ footer img{height:22px;width:auto;margin:0 auto 18px}
 
 <section class="mag form" id="bron">
   <div class="in">
-    <h2>Поговорим 15&nbsp;минут?</h2>
-    <p style="margin-top:16px;font-size:18px">Менеджер расскажет про событие и подберёт участие под вас. Если уже всё решили, выберите «бронирую сразу».</p>
+    <h2>Забронируйте место</h2>
+    <p style="margin-top:16px;font-size:18px">Выберите, как хотите поехать. Пришлём реквизиты для предоплаты, а после неё позвонит менеджер.</p>
     <form id="f" novalidate>
       <div class="fields">
         <div class="two">
           <div><label for="f-name">Имя</label><input id="f-name" name="name" required autocomplete="name"></div>
           <div><label for="f-contact">Телефон или Telegram</label><input id="f-contact" name="contact" required placeholder="+48… или @username"></div>
           <div><label for="f-place">Страна</label><input id="f-place" name="place" placeholder="Где живёте сейчас"></div>
-          <div><label for="f-pkg">Что интересно</label><select id="f-pkg" name="package"><option>Пока не знаю, помогите выбрать</option><option>Выступать в команде</option><option>Учиться у спикеров</option><option>Приехать на день</option></select></div>
+          <div><label for="f-pkg">Как хотите поехать</label><select id="f-pkg" name="package"><option>Выступать в команде, 1600 €</option><option>Учиться, 980 €</option><option>Приехать на день, 300 €</option></select></div>
         </div>
-        <label for="f-how">Как удобнее</label><select id="f-how" name="how"><option>Позвоните мне</option><option>Напишите в Telegram</option><option>Бронирую сразу, пришлите реквизиты</option></select>
         <label for="f-cur">Кто из кураторов позвал, если позвал</label><input id="f-cur" name="curator">
         <input class="hp" name="bot" tabindex="-1" autocomplete="off">
-        <button class="btn k" type="submit">Записаться на созвон</button>
+        <p id="sum" aria-live="polite" style="font-size:18px;font-weight:700;margin:20px 0 0">Предоплата сейчас: 160 €</p>
+        <button class="btn k" type="submit">Забронировать место</button>
         <p class="fine">Отправляя заявку, вы соглашаетесь с <a href="oferta.html">офертой</a> и <a href="privacy.html">политикой конфиденциальности</a>.</p>
       </div>
-      <div class="ok"><h3>Заявка у нас</h3><p>Свяжемся в течение дня.</p></div>
+      <div class="ok"><h3>Заявка у нас</h3><p>В течение дня пришлём реквизиты для предоплаты. Когда оплата придёт, место закреплено за вами, и менеджер позвонит.</p></div>
     </form>
   </div>
 </section>
@@ -306,7 +305,7 @@ footer img{height:22px;width:auto;margin:0 auto 18px}
   <a href="tel:+380676311431">+38 (067) 631-14-31</a> · <a href="mailto:beautygames.pro@gmail.com">beautygames.pro@gmail.com</a> · <a href="oferta.html">Оферта</a> · <a href="privacy.html">Конфиденциальность</a>
 </footer>
 
-<div class="fix" id="fix"><a class="btn" href="#bron">Записаться на созвон</a></div>
+<div class="fix" id="fix"><a class="btn" href="#bron">Забронировать место</a></div>
 
 <script src="pixel.js"></script>
 <script src="leads.js"></script>
@@ -324,13 +323,13 @@ footer img{height:22px;width:auto;margin:0 auto 18px}
   }));
 
   const f = document.getElementById('f');
-  f.how.addEventListener('change', () => { f.querySelector('button').textContent = ['Записаться на созвон', 'Жду сообщения', 'Забронировать место'][f.how.selectedIndex]; });
+  f.package.addEventListener('change', () => { document.getElementById('sum').textContent = ['Предоплата сейчас: 160 €', 'Предоплата сейчас: 98 €', 'Оплата сейчас: 300 €, полностью'][f.package.selectedIndex]; });
   f.addEventListener('submit', e => {
     e.preventDefault();
     if (f.bot.value) return;
     if (!f.name.value.trim() || !f.contact.value.trim()) { (f.name.value.trim() ? f.contact : f.name).focus(); return; }
     const b = f.querySelector('button'); const label = b.textContent; b.disabled = true; b.textContent = 'Отправляем…';
-    const data = { name: f.name.value, contact: f.contact.value, place: f.place.value, package: f.package.value + ' · ' + f.how.value,
+    const data = { name: f.name.value, contact: f.contact.value, place: f.place.value, package: f.package.value + ' · бронь, прислать реквизиты',
                    curator: f.curator.value, source: 'Тбилиси 2027, страница события', page: 'tbilisi' };
     const done = () => { f.querySelector('.fields').style.display = 'none'; f.querySelector('.ok').style.display = 'block'; };
     (window.bgSendLead ? window.bgSendLead('participant', data) : Promise.reject()).then(done, () => {
