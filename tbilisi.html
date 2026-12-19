@@ -224,9 +224,9 @@ footer img{height:22px;width:auto;margin:0 auto 18px}
   <div class="in">
     <h2>Как можно поехать</h2>
     <div class="how">
-      <div><h3>Выступать</h3><p>В команде своей страны: онлайн-уроки, все этапы, съёмки, гала и борьба за приз.</p><p><b class="tbd">1600 €</b> до 21 января<br>Предоплата <b>160 €</b></p></div>
-      <div><h3>Учиться</h3><p>Мастер-майнды со спикерами и ретрит, без соревнований.</p><p><b>980 €</b><br>Предоплата <b>98 €</b></p></div>
-      <div><h3>Приехать на день</h3><p>Посмотреть, как всё устроено, и познакомиться.</p><p><b>300 €</b><br>Оплата сразу</p></div>
+      <div><h3>Выступать</h3><p>В команде своей страны: онлайн-уроки, все этапы, съёмки, гала и борьба за приз.</p><p><b class="tbd">1600 €</b> до 21 января<br>Предоплата <b>100 €</b></p></div>
+      <div><h3>Учиться</h3><p>Мастер-майнды со спикерами и ретрит, без соревнований.</p><p><b>980 €</b><br>Предоплата <b>100 €</b></p></div>
+      <div><h3>Приехать на день</h3><p>Посмотреть, как всё устроено, и познакомиться.</p><p><b>300 €</b><br>Предоплата <b>100 €</b></p></div>
     </div>
     <p style="margin-top:14px;color:#c9c9c9">Перелёт и жильё отдельно.</p>
     <a class="btn" href="#bron" style="margin-top:30px">Забронировать место</a>
@@ -253,11 +253,10 @@ footer img{height:22px;width:auto;margin:0 auto 18px}
   <div class="in">
     <h2>Что дальше</h2>
     <div class="how">
-      <div><h3>Предоплата <span class="tbd">10 %</span></h3><p>Выбираете, как поедете, и вносите предоплату. Она держит место и цену. Не возвращается, но её можно перенести.</p></div>
+      <div><h3>Предоплата 100 €</h3><p>Выбираете, как поедете, и вносите предоплату. Она держит место и цену. Не возвращается, но её можно перенести.</p></div>
       <div><h3>Созвон с менеджером</h3><p>Звоним после предоплаты: рассказываем программу, знакомим с куратором и отвечаем на вопросы.</p></div>
       <div><h3>Остаток до 8 апреля</h3><p>Можно платить частями.</p></div>
     </div>
-    <span class="nb">Бронь 10 % от тарифа: 160 € с VIP за 1600 €, 98 € с Бизнеса. Ирина ещё подтверждает.</span>
   </div>
 </section>
 
@@ -290,7 +289,7 @@ footer img{height:22px;width:auto;margin:0 auto 18px}
         </div>
         <label for="f-cur">Кто из кураторов позвал, если позвал</label><input id="f-cur" name="curator">
         <input class="hp" name="bot" tabindex="-1" autocomplete="off">
-        <p id="sum" aria-live="polite" style="font-size:18px;font-weight:700;margin:20px 0 0">Предоплата сейчас: 160 €</p>
+        <p style="font-size:18px;font-weight:700;margin:20px 0 0">Предоплата сейчас: 100 €</p>
         <button class="btn k" type="submit">Забронировать место</button>
         <p class="fine">Отправляя заявку, вы соглашаетесь с <a href="oferta.html">офертой</a> и <a href="privacy.html">политикой конфиденциальности</a>.</p>
       </div>
@@ -323,13 +322,12 @@ footer img{height:22px;width:auto;margin:0 auto 18px}
   }));
 
   const f = document.getElementById('f');
-  f.package.addEventListener('change', () => { document.getElementById('sum').textContent = ['Предоплата сейчас: 160 €', 'Предоплата сейчас: 98 €', 'Оплата сейчас: 300 €, полностью'][f.package.selectedIndex]; });
   f.addEventListener('submit', e => {
     e.preventDefault();
     if (f.bot.value) return;
     if (!f.name.value.trim() || !f.contact.value.trim()) { (f.name.value.trim() ? f.contact : f.name).focus(); return; }
     const b = f.querySelector('button'); const label = b.textContent; b.disabled = true; b.textContent = 'Отправляем…';
-    const data = { name: f.name.value, contact: f.contact.value, place: f.place.value, package: f.package.value + ' · бронь, прислать реквизиты',
+    const data = { name: f.name.value, contact: f.contact.value, place: f.place.value, package: f.package.value + ' · предоплата 100 €, прислать реквизиты',
                    curator: f.curator.value, source: 'Тбилиси 2027, страница события', page: 'tbilisi' };
     const done = () => { f.querySelector('.fields').style.display = 'none'; f.querySelector('.ok').style.display = 'block'; };
     (window.bgSendLead ? window.bgSendLead('participant', data) : Promise.reject()).then(done, () => {
