@@ -3,267 +3,239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beauty Games by Verbova Iryna в Тбилиси, 8–13 апреля 2027</title>
+<title>Международное бьюти-реалити Beauty Games by Verbova Iryna. Тбилиси, 8–13 апреля 2027</title>
+<link rel="preload" as="image" href="assets/tb/hero-m.webp" media="(max-width:899px)">
 <meta name="description" content="Beauty Games by Verbova Iryna. Командный чемпионат и шоу для бьюти-мастеров. Тбилиси, 8–13 апреля 2027. Команды из Польши, Германии, Италии, Румынии, Украины и других стран. Организатор — Ирина Вербовая, IBV.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Чемпионат бьюти-мастеров в Тбилиси, 8–13 апреля 2027">
-<meta property="og:description" content="Команды стран соревнуются, а мы снимаем шоу. Организатор — Ирина Вербовая, IBV.">
+<meta property="og:title" content="Международное бьюти-реалити. Тбилиси, 8–13 апреля 2027">
+<meta property="og:description" content="Битва команд из разных стран. Beauty Games by Verbova Iryna, IBV.">
 <meta property="og:url" content="https://beauty-games.pro/tbilisi">
-<meta property="og:image" content="https://beauty-games.pro/assets/video/bg-hero.jpg">
+<meta property="og:image" content="https://beauty-games.pro/assets/tb/og.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/logo-emblem.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Montserrat:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
 <style>
-:root{--k:#000;--w:#fff;--m:#e6007e;--m2:#ff3ea5;--g:#8d8d8d;--l:#262626;--tbd:#ffe600;--d:Unbounded,'Arial Black',sans-serif;--t:Montserrat,Arial,sans-serif}
+:root{--k:#0a0509;--w:#fff;--m:#ff1f8f;--s:#c9bfc6;--c:#1b1018;--t:Montserrat,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--k);color:var(--w);font:16px/1.6 var(--t);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,video{display:block;max-width:100%}
-a{color:inherit}
-p{margin:0}
-h1,h2,h3{font-family:var(--d);font-weight:800;margin:0;line-height:1.04;letter-spacing:-.02em}
-h2{font-size:clamp(30px,5.2vw,66px)}
-h3{font-size:20px;line-height:1.2;letter-spacing:-.01em}
-.in{max-width:1240px;margin:0 auto;padding:0 20px}
-section{padding:clamp(70px,10vw,130px) 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:var(--m);color:var(--w);font:600 15px var(--d);text-decoration:none;border:0;cursor:pointer;border-radius:999px}
-.btn:hover{background:var(--m2)}
-.btn.w{background:var(--w);color:var(--k)}
-.btn.k{background:var(--k);color:var(--w)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.vid:focus-visible{outline:3px solid var(--tbd);outline-offset:3px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--k);color:var(--w);font:500 17px/1.5 var(--t);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}a{color:inherit}p{margin:0}
+h1,h2,h3{font-weight:900;margin:0;line-height:1;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5.4vw,68px);text-transform:uppercase;text-wrap:balance}
+h3{font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.in{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;background:var(--m);color:#16000b;font:800 18px/1.1 var(--t);text-align:center;text-decoration:none;border:0;border-radius:14px;cursor:pointer;transition:background .15s}
+.btn:hover{background:#ff5cae}.btn:active{transform:scale(.985)}
+.btn.w{background:#fff;color:#16000b}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.vid:focus-visible{outline:3px solid #ffe600;outline-offset:3px}
 
-.tbd{box-shadow:0 0 0 2px var(--tbd);border-radius:6px}
-.nb{display:block;margin-top:12px;font:500 13px/1.45 var(--t);color:var(--tbd)}
-.on-w .nb{color:#8a6d00}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background:#000;overflow:hidden}
+.hero .pic{position:absolute;inset:0 0 auto;height:calc(100svh - 215px)}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero .pic:after{content:"";position:absolute;inset:-2px;background:linear-gradient(#0009,#0000 20%,#0000 58%,#000 97%)}
+.top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.top img{width:auto;height:27px}.top img+img{height:25px}
+.hero .txt{position:relative;z-index:2;padding:0 20px 20px;width:100%}
+.hero h1{font-size:min(8.55vw,62px);line-height:.98;text-transform:uppercase;color:var(--m)}
+.date{font-weight:800;font-size:min(6.35vw,38px);line-height:1.1;margin:10px 0 18px;letter-spacing:-.01em;white-space:nowrap}
 
-.hero{position:relative;display:grid;min-height:100svh;padding:0}
-@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr}}
-.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px}
-@media(min-width:900px){.top{padding:28px 48px}}
-.top img{height:42px;width:auto}
-.hero .txt{display:flex;flex-direction:column;justify-content:flex-end;padding:30px 20px 48px}
-@media(min-width:900px){.hero .txt{padding:130px 48px 64px}}
-.hero h1{font-size:clamp(31px,4.5vw,74px)}
-.hero h1 span{color:var(--m)}
-.date{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:26px 0 24px;font:800 clamp(24px,3vw,42px)/1 var(--d)}
-.date small{font:500 16px var(--t);color:var(--g)}
-.hero .sub{font-size:18px;max-width:520px;color:#d6d6d6}
-.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.hero .pic{position:relative;min-height:52svh;overflow:hidden;order:-1}
-@media(min-width:900px){.hero .pic{order:0;min-height:100%}}
-.hero video{position:absolute;inset:0;width:100%;background:#000;height:100%;object-fit:cover}
-.hero .pic:after{content:"";position:absolute;inset:-1px;background:linear-gradient(0deg,#000 0,transparent 35%)}
-@media(min-width:900px){.hero .pic:after{background:linear-gradient(90deg,#000 0,transparent 25%)}}
-.hero .cap{position:absolute;z-index:2;right:16px;bottom:14px;font:500 13px var(--t);color:#cfcfcf}
+.call h2{color:var(--w)}
+.lead{font-size:19px;color:var(--s);margin-top:18px;max-width:640px}
+.flags{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 12px;margin-top:32px}
+.flags div{text-align:center;font-weight:700;font-size:13px}
+.flags img{width:100%;height:auto;aspect-ratio:6/5;margin-bottom:4px}
 
-.mag{background:var(--m)}
-.mag .lead{font-size:clamp(18px,2vw,22px);max-width:760px;margin-top:24px}
-.flags{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-top:50px}
-.fl{background:var(--k);padding:20px 22px;border-radius:16px;min-height:170px;display:flex;flex-direction:column}
-.fl b{font:800 60px/1 var(--d);color:#3a3a3a}
-.fl.on b{color:var(--m)}
-.fl h3{margin-top:auto;padding-top:18px}
-.fl.you{grid-column:1/-1;background:var(--w);color:var(--k);text-decoration:none}.fl.you b{color:var(--m)}.fl.you p{color:#3c3c3c}
-.fl p{color:#a9a9a9;font-size:14px;margin-top:4px}
+.city{position:relative;padding:0;background:#000}
+.city picture img{width:100%;height:auto}
+.city .in{position:relative;margin-top:-40vw;padding-bottom:0}
+.city:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(#0a0509,#0000 14%,#0000 40%,#0a0509 82%);pointer-events:none}
+.city picture{position:relative;z-index:-1;display:block}.city{isolation:isolate}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;margin-top:28px}
+.facts b{display:block;font-weight:900;font-size:46px;line-height:1;letter-spacing:-.03em;color:var(--m)}
+.facts span{display:block;font-size:15px;line-height:1.35;margin-top:4px}
 
-.on-w{background:var(--w);color:var(--k)}
-.on-w p{color:#3c3c3c}
-.big{font-size:18px;max-width:700px;margin-top:22px}
-.days{margin-top:50px;border-top:2px solid var(--k)}
-.day{display:grid;grid-template-columns:96px 1fr;gap:6px 20px;padding:28px 0;border-bottom:1px solid #d9d9d9}
-@media(min-width:900px){.day{grid-template-columns:190px 1fr 1.2fr}}
-.dt{font:800 clamp(28px,3.8vw,50px)/1 var(--d)}
-.dt small{display:block;font:500 14px var(--t);color:#777;margin-top:8px}
-.day h3{font-size:clamp(20px,2.2vw,28px)}
-.day p{grid-column:2}
-@media(min-width:900px){.day p{grid-column:auto}}
+.day{display:grid;grid-template-columns:64px 1fr;gap:0 14px;padding:20px 0;border-top:1px solid #3a2733}
+.days{margin-top:30px}
+.dt{font-weight:900;font-size:44px;line-height:.9;letter-spacing:-.04em;color:var(--m)}
+.day p{color:var(--s);font-size:16px;margin-top:6px}
 
-.fund{margin-top:50px;background:var(--m);border-radius:16px;padding:30px 26px}.fund b{font:800 clamp(24px,3.6vw,46px)/1.15 var(--d);color:var(--w)}.fund p{color:var(--w);margin-top:12px;font-size:18px}
-.judges{display:grid;gap:12px;margin-top:64px}
-@media(min-width:760px){.judges{grid-template-columns:1.4fr 1fr}}
-.vid{position:relative;border-radius:16px;overflow:hidden;background:#111;aspect-ratio:16/9;cursor:pointer;border:0;padding:0;color:var(--w);text-align:left;font:inherit;width:100%}
-@media(min-width:760px){.vid:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}}
-.vid img.ph,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vid .lab{position:absolute;left:0;right:0;bottom:0;padding:50px 18px 16px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent)}
-.vid .lab b{display:block;font:800 18px var(--d)}
-.vid .lab span{font-size:14px;color:#d6d6d6}
-.vid .tri{position:absolute;top:16px;left:16px;width:44px;height:auto;filter:invert(1)}
-.vid.playing .tri,.vid.playing .lab{display:none}
+.prize{background:var(--m);color:#16000b}
+.prize .in{display:grid;gap:26px}
+.prize h2{font-size:clamp(38px,5.4vw,72px)}
+.prize p{font-size:19px;font-weight:600;margin-top:14px}
+.gift{background:#000;color:#fff;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:128px 1fr;align-items:center}
+.gift img{width:100%;height:100%;object-fit:cover}
+.gift div{padding:22px 18px 22px 10px;font-weight:800;font-size:20px;line-height:1.2}
+.gift b{display:block;font-weight:900;font-size:42px;line-height:1.05;color:var(--m);white-space:nowrap}
 
+.pr{display:grid;gap:12px;margin-top:30px}
+.p{background:var(--c);border-radius:20px;padding:22px 20px 20px;display:flex;flex-direction:column}
+.p .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.p .r b{font-weight:900;font-size:32px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.p p{color:var(--s);font-size:16px;margin:12px 0 18px}
+.p .btn{margin-top:auto;min-height:52px;font-size:16px}
+.p .btn:not(.main){background:#ffffff1a;color:#fff}.p .btn:not(.main):hover{background:#ffffff30}
+.p.on{background:#fff;color:#16000b}.p.on .r b{color:#c4005f;font-size:44px}.p.on h3{font-size:26px}
+.p ul{margin:16px 0 20px;padding:0;list-style:none;font-weight:600;font-size:16px}
+.p li{padding:7px 0 7px 28px;position:relative}
+.p li:before{content:"";position:absolute;left:3px;top:12px;width:12px;height:7px;border:solid #e6007e;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.note{color:var(--s);font-size:16px;margin-top:18px}
 
-.irina{display:grid;gap:36px;align-items:center}
-@media(min-width:900px){.irina{grid-template-columns:460px 1fr;gap:70px}}
-.irina img{width:100%;border-radius:16px;aspect-ratio:4/5;object-fit:cover}
-.irina p{font-size:18px;margin-top:22px;max-width:560px}
-.nums{display:flex;flex-wrap:wrap;gap:16px 42px;margin-top:34px}
-.nums b{display:block;font:800 44px/1 var(--d);color:var(--m)}
-.nums span{font-size:14px;color:#555}
+.vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+.vids::-webkit-scrollbar{display:none}
+.vid{flex:0 0 84%;scroll-snap-align:center;position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;cursor:pointer;border:0;padding:0}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid i{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:50%;background:var(--m)}
+.vid i:after{content:"";position:absolute;left:18px;top:14px;border:solid transparent;border-width:9px 0 9px 14px;border-left-color:#16000b}
+.vid.playing i{display:none}
 
-.how{display:grid;gap:34px;margin-top:46px}
-@media(min-width:860px){.how{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
-@media(min-width:860px){.how.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.how div{border-top:4px solid var(--m);padding-top:20px}
-.how h3{margin-bottom:10px;font-size:24px}
-.how p{color:#c9c9c9}.how p+p{margin-top:16px}.how b{color:#fff;font-size:20px}
+.irina .in{display:grid;gap:26px}
+.irina img{width:100%;height:auto;border-radius:18px;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:899px){.irina{padding-top:0}.irina .in{grid-template-columns:124px 1fr;gap:18px;align-items:center}.irina h2{font-size:25px}.irina .lead{font-size:16px;margin-top:10px}}
 
-.scale .sc{display:grid;grid-template-columns:1fr 1fr;gap:34px 20px}
-@media(min-width:900px){.scale .sc{grid-template-columns:.8fr .8fr 1.5fr 1fr}}
-.sc b{display:block;font:800 clamp(42px,6vw,84px)/1 var(--d);letter-spacing:-.04em;white-space:nowrap;color:var(--m)}
-.sc span{display:block;margin-top:10px;color:#c9c9c9}
-.cost{margin-top:54px;font:600 clamp(20px,2.4vw,30px)/1.4 var(--t);max-width:820px}
-.cost b{white-space:nowrap}
+.how{counter-reset:n;margin-top:26px;display:grid;gap:22px}
+.how div{counter-increment:n;display:grid;grid-template-columns:44px 1fr;column-gap:12px}
+.how div:before{content:counter(n);font-weight:900;font-size:44px;line-height:.85;color:var(--m);grid-row:span 2}
+.how p{color:var(--s);font-size:16px;margin-top:6px}
 
-.faq{display:grid;gap:30px}
-@media(min-width:900px){.faq{grid-template-columns:1fr 1.5fr}}
-details{border-bottom:1px solid var(--l)}
-summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;position:relative;font:700 18px/1.35 var(--t)}
+details{border-top:1px solid #3a2733}.fq{margin-top:24px}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;font-weight:700;font-size:18px;line-height:1.3}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";position:absolute;right:4px;top:16px;font:800 26px var(--d);color:var(--m)}
+summary:after{content:"+";position:absolute;right:4px;top:12px;font-weight:800;font-size:30px;color:var(--m)}
 details[open] summary:after{content:"−"}
-details p{padding:0 0 22px;color:#c9c9c9}
+details p{padding:0 0 20px;color:var(--s);font-size:16px}
 
-.form .in{max-width:760px}
-form{margin-top:36px}
-.two{display:grid;gap:0 16px}
-@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
-label{display:block;font:700 14px var(--t);margin:18px 0 6px}
-input,select{width:100%;min-height:56px;padding:0 18px;border:0;border-radius:12px;background:var(--k);color:var(--w);font:16px var(--t);-webkit-appearance:none;appearance:none}
-input::placeholder{color:#8d8d8d}
-select{background:var(--k) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") right 18px center no-repeat}
-form .btn{width:100%;margin-top:26px;min-height:62px}
-.fine{font-size:14px;margin-top:14px}
-.ok{display:none;padding:30px 0}
-.ok h3{font-size:34px;margin-bottom:10px}
+.form{background:var(--m);color:#16000b}.form .in{max-width:760px}
+form{margin-top:22px}.two{display:grid;gap:0 16px}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input,select{width:100%;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:#16000b;font:600 17px var(--t);-webkit-appearance:none;appearance:none}
+input::placeholder{color:#75636d;font-weight:500}
+select{padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") right 16px center no-repeat}
+form .btn{width:100%;margin-top:22px;background:#000;color:#fff}form .btn:hover{background:#2a0a1b}
+.fine{font-size:14px;margin-top:14px}.ok{display:none;padding:20px 0}.ok h3{font-size:34px;margin-bottom:10px}
 .hp{position:absolute;left:-9999px}
-footer{padding:40px 20px 100px;text-align:center;font-size:13px;color:var(--g);line-height:1.8}
-footer img{height:40px;width:auto;margin:0 auto 18px}
-.fix{position:fixed;left:12px;right:12px;bottom:12px;z-index:80;display:none}
-.fix .btn{width:100%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-@media(max-width:899px){.fix.show{display:block}.hero .top{top:0}.top .btn{display:none}}
+footer{padding:36px 20px 40px;text-align:center;font-size:13px;color:#a798a2;line-height:1.8}
+footer img{height:34px;width:auto;margin:0 auto 16px}
+.fix{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;display:none}
+.fix .btn{min-height:54px;box-shadow:0 8px 28px #000a}.fix.show{display:block}
+
+@media(min-width:900px){
+section{padding:110px 0}.fix.show{display:none}
+.top{padding:28px 48px}.top img{height:44px}.top img+img{height:42px}
+.hero{justify-content:center}.hero .pic{left:40%;height:100%}.hero .pic img{object-position:50% 20%}
+.hero .pic:after{background:linear-gradient(90deg,#000,#0000 32%),linear-gradient(#0000 75%,#000)}
+.hero .txt{padding:90px 48px 40px}.hero h1{font-size:min(4.1vw,78px)}.date{font-size:min(2.7vw,50px);margin:20px 0 34px}
+.hero .btn{width:360px}
+.flags{grid-template-columns:repeat(8,1fr);gap:20px}.flags div{font-size:16px}
+.city .in{margin-top:-24vw;padding-bottom:110px}.facts{grid-template-columns:repeat(4,1fr)}.facts b{font-size:80px}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}.day{grid-template-columns:100px 1fr;padding:28px 0}.dt{font-size:68px}.day h3{font-size:25px}
+.prize .in{grid-template-columns:1fr 1fr;align-items:center}.gift{grid-template-columns:220px 1fr}.gift div{font-size:24px}.gift b{font-size:60px}
+.pr{grid-template-columns:repeat(3,1fr)}.p{padding:28px}.p.on{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr;column-gap:50px;align-items:center}.p.on ul{grid-column:2;grid-row:1/3;columns:2}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);margin:40px 0 0;padding:0}
+.irina .in{grid-template-columns:420px 1fr;gap:70px;align-items:center}
+.how{grid-template-columns:repeat(3,1fr);gap:40px}
+.faq .in{display:grid;grid-template-columns:1fr 1.6fr;gap:40px}.fq{margin-top:0}
+.two{grid-template-columns:1fr 1fr}
+}
+@media(max-width:350px){.top img{height:21px}.top img+img{height:20px}.gift{grid-template-columns:96px 1fr}.gift div{font-size:17px}.gift b{font-size:34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-
 <header class="hero" id="top">
-  <div class="top">
-    <img src="assets/logo-horizontal.svg" alt="Beauty Games by Verbova Iryna" width="576" height="81">
-    <a class="btn" href="#bron">Забронировать место</a>
-  </div>
+  <div class="top"><img src="assets/logo-horizontal.svg" alt="Beauty Games by Verbova Iryna" width="576" height="81"><img src="assets/tb/ibv.webp" alt="IBV, International Beauty Voyage" width="520" height="114"></div>
+  <div class="pic"><picture><source media="(max-width:899px)" srcset="assets/tb/hero-m.webp"><img src="assets/tb/hero.webp" alt="Ирина Вербовая на фоне флагов стран-участниц" fetchpriority="high"></picture></div>
   <div class="txt">
-    <h1>Чемпионат <span>бьюти&#8209;мастеров</span> в&nbsp;Тбилиси</h1>
-    <div class="date">8–13 апреля <small>2027, Грузия</small></div>
-    <p class="sub">Мастера приезжают командами из своих стран, проходят пять этапов чемпионата, учатся у спикеров и попадают в шоу. Организатор — Ирина Вербовая, основатель IBV.</p>
-    <div class="row">
-      <a class="btn" href="#bron">Забронировать место</a>
-      <a class="btn w" href="#programma">Что будет</a>
-    </div>
-  </div>
-  <div class="pic">
-    <video src="assets/video/bg-hero.mp4" poster="assets/video/bg-hero.jpg" muted loop playsinline autoplay></video>
-    <span class="cap">Чемпионат IBV, архив</span>
+    <h1>Международное<br>бьюти&#8209;реалити</h1>
+    <div class="date">Тбилиси, 8–13 апреля 2027</div>
+    <a class="btn" href="#bron">Занять место в команде</a>
   </div>
 </header>
 
-<section class="scale" id="masshtab">
+<section class="call" id="komandy">
   <div class="in">
-    <div class="sc">
-      <div><b>6</b><span>дней в Тбилиси</span></div>
+    <h2>Готова выйти под флагом своей страны?</h2>
+    <p class="lead">Битва команд из разных стран. Нужны мастера перманента, косметологи, стилисты, парикмахеры и не только.</p>
+    <div class="flags"><div><img src="assets/tb/ua.webp" alt="" width="240" height="200">Украина</div><div><img src="assets/tb/pl.webp" alt="" width="240" height="200">Польша</div><div><img src="assets/tb/de.webp" alt="" width="240" height="200">Германия</div><div><img src="assets/tb/cz.webp" alt="" width="240" height="200">Чехия</div><div><img src="assets/tb/it.webp" alt="" width="240" height="200">Италия</div><div><img src="assets/tb/ro.webp" alt="" width="240" height="200">Румыния</div><div><img src="assets/tb/il.webp" alt="" width="240" height="200">Израиль</div><div><img src="assets/tb/bg.webp" alt="" width="240" height="200">Болгария</div></div>
+    <p class="lead">Нет команды или вашей страны? Оставьте заявку, познакомим с куратором.</p>
+  </div>
+</section>
+
+<section class="city" id="masshtab">
+  <picture><source media="(max-width:899px)" srcset="assets/tb/city-m.webp"><img src="assets/tb/city.webp" alt="Вечерний Тбилиси, мост Мира" loading="lazy" width="1800" height="1200"></picture>
+  <div class="in">
+    <h2>Шесть дней в Тбилиси</h2>
+    <div class="facts">
       <div><b>5</b><span>этапов чемпионата</span></div>
+      <div><b>8</b><span>стран в отборе</span></div>
       <div><b>до 10</b><span>человек в команде</span></div>
       <div><b>40</b><span>стран уже приезжали на события IBV</span></div>
     </div>
-    <p class="big" style="color:#c9c9c9">Мастера из разных стран живут одним событием почти неделю: соревнуются, учатся у спикеров, готовят ужин, ведут переговоры и выходят на гала. Команды всё это время снимают для шоу.</p>
-    <div class="judges">
-      <button class="vid" type="button" data-src="assets/video/arch-reel.mp4"><img class="ph" src="assets/video/arch-reel.jpg" alt="" loading="lazy"><img class="tri" src="assets/logo-emblem.svg" alt="" width="40" height="40"><span class="lab"><b>Зал чемпионата</b><span>IBV, прошлые сезоны</span></span></button>
-      <button class="vid" type="button" data-src="assets/video/arch-loginova.mp4" aria-label="Видео: Ольга Логинова, судья и спикер IBV"><img class="ph" src="assets/video/arch-loginova.jpg" alt="" loading="lazy"><img class="tri" src="assets/logo-emblem.svg" alt="" width="40" height="40"></button>
-      <button class="vid" type="button" data-src="assets/video/arch-polivanova.mp4" aria-label="Видео: Татьяна Поливанова, судья чемпионата IBV"><img class="ph" src="assets/video/arch-polivanova.jpg" alt="" loading="lazy"><img class="tri" src="assets/logo-emblem.svg" alt="" width="40" height="40"></button>
-    </div>
-    <p style="margin-top:18px;color:#c9c9c9">На видео судьи прошлых чемпионатов IBV. Судей Тбилиси объявляем на этой странице поэтапно. Среди них будут и коучи, которые ведут обучение.</p>
   </div>
 </section>
 
-<section class="mag" id="komandy">
+<section id="programma">
   <div class="in">
-    <h2>Команды под флагами стран</h2>
-    <p class="lead">В команде до 10 человек, собирает её куратор из вашей страны. Нужны не только мастера перманента: стилисты, косметологи, парикмахеры, те, кто хорошо готовит или умеет договариваться. На этапах пригодятся все.</p>
-    <div class="flags">
-      <div class="fl on"><b>PL</b><h3>Польша</h3></div>
-      <div class="fl on"><b>UA</b><h3>Украина</h3></div>
-      <div class="fl on"><b>DE</b><h3>Германия</h3></div>
-      <div class="fl on"><b>IT</b><h3>Италия</h3></div>
-      <div class="fl on"><b>RO</b><h3>Румыния</h3></div>
-      <div class="fl on"><b>BG</b><h3>Болгария</h3></div>
-      <div class="fl on"><b>CZ</b><h3>Чехия</h3></div>
-      <div class="fl on"><b>IL</b><h3>Израиль</h3></div>
-      <a class="fl you" href="#bron"><b>+</b><h3>Готовы представить свою страну?</h3><p>Тогда велком, оставьте заявку</p></a>
-    </div>
-    <p class="lead" style="margin-top:36px">Нет своей команды? После брони познакомим с куратором вашей страны.</p>
+    <h2>Программа 8–13&nbsp;апреля</h2>
+    <p class="lead">Никто не вылетает. До финала доходит вся команда.</p>
+    <div class="days"><div class="day"><div class="dt">8</div><div><h3>Квест и квиз</h3><p>Команды знакомятся с городом и друг с другом. Вечером квиз.</p></div></div><div class="day"><div class="dt">9</div><div><h3>PMU Art Battle</h3><p>Арт-битва в технике перманента. Мастер-майнд по рилсам.</p></div></div><div class="day"><div class="dt">10</div><div><h3>Битва гостеприимства</h3><p>Проверка на предпринимательскую жилку. Что предстоит, команды узнают на месте.</p></div></div><div class="day"><div class="dt">11</div><div><h3>Рилсы и Beauty Talks</h3><p>Сдаём рилсы и открываем голосование зрителей. Учимся слышать клиента и работать с возражениями. Вечером команды защищают свой проект.</p></div></div><div class="day"><div class="dt">12</div><div><h3>Ретрит</h3><p>Отдыхаем, по желанию едем на экскурсию. Судьи считают баллы.</p></div></div><div class="day"><div class="dt">13</div><div><h3>Награждение и гала-ужин</h3><p>Объявляем победителей и празднуем.</p></div></div></div>
   </div>
 </section>
 
-<section class="on-w" id="programma">
+<section class="prize">
   <div class="in">
-    <h2>Что будет</h2>
-    <p class="big">Никто не вылетает. До финала доходит вся команда.</p>
-    <div class="days">
-      <div class="day"><div class="dt">8.04</div><h3>Квест и квиз</h3><p>Команды знакомятся с городом и друг с другом. Вечером квиз.</p></div>
-      <div class="day"><div class="dt">9.04</div><h3>PMU Art Battle</h3><p>Арт-битва в технике перманента. В этот же день мастер-майнд по рилсам.</p></div>
-      <div class="day"><div class="dt">10.04</div><h3>Битва гостеприимства</h3><p>Расширяем свои бизнес-возможности: этап проверки на предпринимательскую жилку. Что предстоит, команды узнают на месте.</p></div>
-      <div class="day"><div class="dt">11.04</div><h3>Рилсы и Beauty Talks</h3><p>Команды сдают рилсы, вечером открываем общее голосование. Beauty Talks: «Красота начинается с диалога». Здесь важно услышать клиента, экологично отработать возражения и выстроить доверие. Две лиги: мастера и руководители. Вечером Beauty Pitch, защита проекта команды.</p></div>
-      <div class="day"><div class="dt">12.04</div><h3>Ретрит и свободный день</h3><p>Отдыхаем, по желанию едем на экскурсию. Судьи считают баллы.</p></div>
-      <div class="day"><div class="dt">13.04</div><h3>Награждение и гала</h3><p>Церемония награждения и гала-ужин.</p></div>
-    </div>
-    <div class="fund"><b>Призовой фонд €€€</b><p>Кубки, деньги, подарки и работа победителей с коучами.</p></div>
+    <div><h2>Призовой <span style="white-space:nowrap">фонд €€€</span></h2><p>Кубки, деньги, подарки и работа победителей с коучами.</p></div>
+    <div class="gift"><img src="assets/tb/gift.webp" alt="" loading="lazy" width="800" height="800"><div>Дарим бизнес-обучение стоимостью <b>3000 €</b></div></div>
   </div>
 </section>
 
 <section id="uchastie">
   <div class="in">
-    <h2>Как можно поехать</h2>
-    <div class="how four">
-      <div><h3>Выступать</h3><p>В команде своей страны, все 6 дней. Входит: 5 этапов чемпионата, съёмки шоу, мастер-майнды, ретрит, онлайн-библиотека уроков, гала-ужин и борьба за призовой фонд.</p><p><b>1680 €</b><br>Предоплата <b>100 €</b></p></div>
-      <div><h3>Учиться</h3><p>Мастер-майнды со спикерами и ретрит, без соревнований.</p><p><b>980 €</b><br>Предоплата <b>100 €</b><br>Гала-ужин по желанию, +250 €</p></div>
-      <div><h3>VIP-гость</h3><p>Любой день на выбор: 9, 10 или 11 апреля. Мастер-майнды этого дня и знакомства.</p><p><b>300 €</b><br>Предоплата <b>100 €</b><br>Гала-ужин по желанию, +250 €</p></div>
-      <div><h3>Один этап чемпионата</h3><p>Любой день из этапов, чтобы прокачать себя и свои навыки. За главный приз борются те, кто проходит все этапы.</p><p><b>Цену подскажет менеджер</b><br>Гала-ужин по желанию, +250 €</p></div>
+    <h2>Как поехать</h2>
+    <div class="pr">
+      <div class="p on"><div class="r"><h3>В команде страны</h3><b>1680 €</b></div>
+        <ul><li>5 этапов чемпионата</li><li>Съёмки в реалити</li><li>Мастер-майнды</li><li>Ретрит</li><li>Гала-ужин</li><li>Онлайн-библиотека уроков</li><li>Борьба за призовой фонд</li></ul>
+        <a class="btn main" href="#bron" data-p="0">Хочу в команду</a></div>
+      <div class="p"><div class="r"><h3>Учиться</h3><b>980 €</b></div><p>Мастер-майнды со спикерами и ретрит, без соревнований.</p><a class="btn" href="#bron" data-p="1">Хочу учиться</a></div>
+      <div class="p"><div class="r"><h3>VIP-гость на день</h3><b>300 €</b></div><p>9, 10 или 11 апреля. Мастер-майнды этого дня и знакомства.</p><a class="btn" href="#bron" data-p="2">Приехать на день</a></div>
+      <div class="p"><div class="r"><h3>Один этап</h3></div><p>Любой этап чемпионата, без борьбы за главный приз. Цену подскажет менеджер.</p><a class="btn" href="#bron" data-p="3">Узнать цену</a></div>
     </div>
-    <p style="margin-top:14px;color:#c9c9c9">Перелёт и жильё отдельно.</p>
-    <a class="btn" href="#bron" style="margin-top:30px">Забронировать место</a>
+    <p class="note">Предоплата 100 €. Перелёт и жильё отдельно. Гала-ужин для гостей и тех, кто учится: +250 €.</p>
   </div>
 </section>
 
-<section class="on-w" id="irina">
-  <div class="in irina">
-    <img src="assets/people/verbova.jpg" alt="Ирина Вербовая" width="900" height="1125" loading="lazy">
-    <div>
-      <h2>Ирина Вербовая</h2>
-      <p>Основала IBV, International Beauty Voyage. 24 года проводит чемпионаты и конгрессы для бьюти-мастеров, от Греции до Дубая. Beauty Games её новый проект.</p>
-      <div class="nums">
-        <div><b>2015</b><span>первый конгресс IBV</span></div>
-        <div><b>15</b><span>стран, где прошли события</span></div>
-        <div><b>40</b><span>стран, откуда ехали участницы</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="kak">
+<section class="irina" id="irina">
   <div class="in">
-    <h2>Что дальше</h2>
+    <img src="assets/people/verbova.jpg" alt="Ирина Вербовая" width="900" height="1125" loading="lazy">
+    <div><h2>Ирина Вербовая</h2><p class="lead">Основательница IBV, International Beauty Voyage. 24 года проводит чемпионаты и конгрессы для бьюти-мастеров, от Греции до Дубая.</p></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="in">
+    <h2>Как это было на IBV</h2>
+    <div class="vids"><button class="vid" type="button" data-src="assets/video/arch-reel.mp4" aria-label="Видео: зал чемпионата IBV"><img src="assets/video/arch-reel.jpg" alt="" loading="lazy"><i></i></button><button class="vid" type="button" data-src="assets/video/arch-loginova.mp4" aria-label="Видео: Ольга Логинова, судья и спикер IBV"><img src="assets/video/arch-loginova.jpg" alt="" loading="lazy"><i></i></button><button class="vid" type="button" data-src="assets/video/arch-polivanova.mp4" aria-label="Видео: Татьяна Поливанова, судья чемпионата IBV"><img src="assets/video/arch-polivanova.jpg" alt="" loading="lazy"><i></i></button></div>
+    <p class="note">Прошлые чемпионаты. Судей Тбилиси объявим на этой странице.</p>
+  </div>
+</section>
+
+<section id="kak" style="padding-top:0">
+  <div class="in">
+    <h2>Как занять место</h2>
     <div class="how">
-      <div><h3>Предоплата 100 €</h3><p>Выбираете, как поедете, и вносите предоплату. Она держит место и цену. Не возвращается, но её можно перенести.</p></div>
-      <div><h3>Созвон с менеджером</h3><p>Звоним после предоплаты: рассказываем программу, знакомим с куратором и отвечаем на вопросы.</p></div>
+      <div><h3>Заявка и 100 €</h3><p>Предоплата держит место и цену. Не возвращается, но её можно перенести.</p></div>
+      <div><h3>Созвон</h3><p>Расскажем программу и познакомим с куратором.</p></div>
       <div><h3>Остаток до 8 апреля</h3><p>Можно платить частями.</p></div>
     </div>
   </div>
 </section>
 
-<section id="faq" style="padding-top:0">
-  <div class="in faq">
-    <h2>Вопросы</h2>
-    <div>
+<section id="faq" class="faq" style="padding-top:0">
+  <div class="in"><h2>Вопросы</h2><div class="fq">
       <details><summary>Перелёт и жильё входят в цену?</summary><p>Нет, их вы выбираете сами. Когда объявим площадку, подскажем отели рядом.</p></details>
       <details><summary>Я не мастер перманента. Можно?</summary><p>Да. В команде пригодятся косметологи, стилисты, парикмахеры и не только.</p></details>
       <details><summary>У меня нет команды</summary><p>После брони познакомим с куратором вашей страны. Ещё можно приехать поучиться, гостем на один день или на один этап чемпионата.</p></details>
@@ -271,14 +243,13 @@ footer img{height:40px;width:auto;margin:0 auto 18px}
       <details><summary>Можно платить частями?</summary><p>Да. Сначала бронь, остальное частями до 8 апреля.</p></details>
       <details><summary>Что если я не смогу поехать?</summary><p>Бронь не возвращаем. Её можно перенести на следующий сезон или передать место другому человеку.</p></details>
       <details><summary>А если событие отменят?</summary><p>Если отменим мы, вернём деньги или перенесём участие, как вам удобнее.</p></details>
-    </div>
-  </div>
+  </div></div>
 </section>
 
-<section class="mag form" id="bron">
+<section class="form" id="bron">
   <div class="in">
-    <h2>Забронируйте место</h2>
-    <p style="margin-top:16px;font-size:18px">Выберите, как хотите поехать. Пришлём реквизиты для предоплаты, а после неё позвонит менеджер.</p>
+    <h2>Занять место</h2>
+    <p style="margin-top:14px;font-weight:600">Оставьте заявку. Пришлём реквизиты для предоплаты, а после неё позвонит менеджер.</p>
     <form id="f" novalidate>
       <div class="fields">
         <div class="two">
@@ -287,10 +258,10 @@ footer img{height:40px;width:auto;margin:0 auto 18px}
           <div><label for="f-place">Страна</label><input id="f-place" name="place" placeholder="Где живёте сейчас"></div>
           <div><label for="f-pkg">Как хотите поехать</label><select id="f-pkg" name="package"><option>Выступать в команде, 1680 €</option><option>Учиться, 980 €</option><option>VIP-гость на день, 300 €</option><option>Один этап чемпионата</option><option>Хочу собрать команду своей страны</option></select></div>
         </div>
-        <label for="f-cur">Кто из кураторов позвал, если позвал</label><input id="f-cur" name="curator">
+        <label for="f-cur">Кто пригласил (если есть)</label><input id="f-cur" name="curator">
         <input class="hp" name="bot" tabindex="-1" autocomplete="off">
-        <p style="font-size:18px;font-weight:700;margin:20px 0 0">Предоплата сейчас: 100 €</p>
-        <button class="btn k" type="submit">Забронировать место</button>
+        <p style="font-size:18px;font-weight:700;margin:20px 0 0">Предоплата после заявки: 100 €</p>
+        <button class="btn" type="submit">Занять место</button>
         <p class="fine">Отправляя заявку, вы соглашаетесь с <a href="oferta.html">офертой</a> и <a href="privacy.html">политикой конфиденциальности</a>.</p>
       </div>
       <div class="ok"><h3>Заявка у нас</h3><p>В течение дня пришлём реквизиты для предоплаты. Когда оплата придёт, место закреплено за вами, и менеджер позвонит.</p></div>
@@ -304,15 +275,17 @@ footer img{height:40px;width:auto;margin:0 auto 18px}
   <a href="tel:+380676311431">+38 (067) 631-14-31</a> · <a href="mailto:beautygames.pro@gmail.com">beautygames.pro@gmail.com</a> · <a href="oferta.html">Оферта</a> · <a href="privacy.html">Конфиденциальность</a>
 </footer>
 
-<div class="fix" id="fix"><a class="btn" href="#bron">Забронировать место</a></div>
+<div class="fix" id="fix"><a class="btn" href="#bron">Занять место</a></div>
 
 <script src="pixel.js"></script>
 <script src="leads.js"></script>
 <script>
 {
-  const fix = document.getElementById('fix'), bron = document.getElementById('bron');
-  const onScroll = () => { const r = bron.getBoundingClientRect(); fix.classList.toggle('show', scrollY > innerHeight * .9 && r.top > innerHeight); };
+  const fix = document.getElementById('fix'), bron = document.getElementById('bron'), pr = document.querySelector('.pr');
+  const onScroll = () => { const r = bron.getBoundingClientRect(), p = pr.getBoundingClientRect(); fix.classList.toggle('show', scrollY > innerHeight * .9 && r.top > innerHeight && !(p.top < innerHeight && p.bottom > innerHeight * .4)); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  document.querySelectorAll('[data-p]').forEach(a => a.addEventListener('click', () => { document.getElementById('f-pkg').selectedIndex = +a.dataset.p; }));
 
   document.querySelectorAll('.vid').forEach(b => b.addEventListener('click', () => {
     if (b.classList.contains('playing')) return;
