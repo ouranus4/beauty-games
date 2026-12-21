@@ -35,7 +35,6 @@ section{padding:clamp(70px,10vw,130px) 0}
 .btn.k{background:var(--k);color:var(--w)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.vid:focus-visible{outline:3px solid var(--tbd);outline-offset:3px}
 
-.draft{position:fixed;right:10px;bottom:10px;z-index:90;background:var(--tbd);color:#000;font:700 12px/1.35 var(--t);padding:8px 11px;max-width:250px;border-radius:8px}
 .tbd{box-shadow:0 0 0 2px var(--tbd);border-radius:6px}
 .nb{display:block;margin-top:12px;font:500 13px/1.45 var(--t);color:var(--tbd)}
 .on-w .nb{color:#8a6d00}
@@ -143,12 +142,11 @@ footer{padding:40px 20px 100px;text-align:center;font-size:13px;color:var(--g);l
 footer img{height:40px;width:auto;margin:0 auto 18px}
 .fix{position:fixed;left:12px;right:12px;bottom:12px;z-index:80;display:none}
 .fix .btn{width:100%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-@media(max-width:899px){.fix.show{display:block}.draft{position:static;max-width:none;border-radius:0;text-align:center}.hero .top{top:0}.top .btn{display:none}}
+@media(max-width:899px){.fix.show{display:block}.hero .top{top:0}.top .btn{display:none}}
 </style>
 </head>
 <body>
 
-<div class="draft">Черновик. Жёлтым отмечено то, что ещё не утверждено.</div>
 
 <header class="hero" id="top">
   <div class="top">
@@ -219,9 +217,7 @@ footer img{height:40px;width:auto;margin:0 auto 18px}
       <div class="day"><div class="dt">12.04</div><h3>Ретрит и свободный день</h3><p>Отдыхаем, по желанию едем на экскурсию. Судьи считают баллы.</p></div>
       <div class="day"><div class="dt">13.04</div><h3>Награждение и гала</h3><p>Церемония награждения и гала-ужин.</p></div>
     </div>
-    <span class="nb">Ирина ещё думает, переносить ли награждение на 13.04, и выбирает название этапа 10.04: «Битва гостеприимства», «Званый ужин с нуля», «Ужин на миллион» или «Гастроавантюра».</span>
     <div class="fund"><b>Призовой фонд €€€</b><p>Кубки, деньги, подарки и работа победителей с коучами.</p></div>
-    <span class="nb">Сумму назвала Ирина. До публикации нужна валюта.</span>
   </div>
 </section>
 
@@ -232,11 +228,10 @@ footer img{height:40px;width:auto;margin:0 auto 18px}
       <div><h3>Выступать</h3><p>В команде своей страны, все 6 дней. Входит: 5 этапов чемпионата, съёмки шоу, мастер-майнды, ретрит, онлайн-библиотека уроков, гала-ужин и борьба за призовой фонд.</p><p><b>1680 €</b><br>Предоплата <b>100 €</b></p></div>
       <div><h3>Учиться</h3><p>Мастер-майнды со спикерами и ретрит, без соревнований.</p><p><b>980 €</b><br>Предоплата <b>100 €</b><br>Гала-ужин по желанию, +250 €</p></div>
       <div><h3>VIP-гость</h3><p>Любой день на выбор: 9, 10 или 11 апреля. Мастер-майнды этого дня и знакомства.</p><p><b>300 €</b><br>Предоплата <b>100 €</b><br>Гала-ужин по желанию, +250 €</p></div>
-      <div><h3>Один этап чемпионата</h3><p>Любой день из этапов, чтобы прокачать себя и свои навыки. За главный приз борются те, кто проходит все этапы.</p><p><b class="tbd">цена уточняется</b><br>Гала-ужин по желанию, +250 €</p></div>
+      <div><h3>Один этап чемпионата</h3><p>Любой день из этапов, чтобы прокачать себя и свои навыки. За главный приз борются те, кто проходит все этапы.</p><p><b>Цену подскажет менеджер</b><br>Гала-ужин по желанию, +250 €</p></div>
     </div>
     <p style="margin-top:14px;color:#c9c9c9">Перелёт и жильё отдельно.</p>
     <a class="btn" href="#bron" style="margin-top:30px">Забронировать место</a>
-    <span class="nb">Ирина хочет продавать этапы по дням, но цену дня не назвала.</span>
   </div>
 </section>
 
