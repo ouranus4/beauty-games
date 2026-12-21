@@ -91,6 +91,7 @@ section{padding:64px 0}
 .p ul{margin:16px 0 20px;padding:0;list-style:none;font-weight:600;font-size:16px}
 .p li{padding:7px 0 7px 28px;position:relative}
 .p li:before{content:"";position:absolute;left:3px;top:12px;width:12px;height:7px;border:solid #e6007e;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.dl{display:inline-block;background:#16000b!important;color:#fff!important;font-weight:800!important;font-size:16px!important;line-height:1.25;border-radius:10px;padding:10px 14px;margin:14px 0 0!important;justify-self:start;align-self:start}
 .note{color:var(--s);font-size:16px;margin-top:18px}
 
 .vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -20px 0;padding:0 20px 6px;scrollbar-width:none}
@@ -144,7 +145,7 @@ section{padding:110px 0}.fix.show{display:none}
 .city .in{margin-top:-24vw;padding-bottom:110px}.facts{grid-template-columns:repeat(4,1fr)}.facts b{font-size:80px}
 .days{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}.day{grid-template-columns:100px 1fr;padding:28px 0}.dt{font-size:68px}.day h3{font-size:25px}
 .prize .in{grid-template-columns:1fr 1fr;align-items:center}.gift{grid-template-columns:220px 1fr}.gift div{font-size:24px}.gift b{font-size:60px}
-.pr{grid-template-columns:repeat(3,1fr)}.p{padding:28px}.p.on{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr;column-gap:50px;align-items:center}.p.on ul{grid-column:2;grid-row:1/3;columns:2}
+.pr{grid-template-columns:repeat(3,1fr)}.p{padding:28px}.p.on{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr;column-gap:50px;align-items:center}.p.on ul{grid-column:2;grid-row:1/4;columns:2}
 .vids{display:grid;grid-template-columns:repeat(3,1fr);margin:40px 0 0;padding:0}
 .irina .in{grid-template-columns:420px 1fr;gap:70px;align-items:center}
 .how{grid-template-columns:repeat(3,1fr);gap:40px}
@@ -196,7 +197,7 @@ section{padding:110px 0}.fix.show{display:none}
     <div class="how">
       <div><h3>Заполни короткую анкету</h3><p>Две минуты: страна, профессия, опыт и твоя сильная сторона.</p></div>
       <div><h3>Жди личного ответа</h3><p>Анкету смотрит Ирина или куратор твоей страны.</p></div>
-      <div><h3>«Ты в сборной!»</h3><p>После этих слов вносишь предоплату 100 €, и место твоё.</p></div>
+      <div><h3>«Ты в сборной!»</h3><p>После этих слов вносишь предоплату 100 €. Она закрепляет место<span class="w1"> и цену 1680 €, если успеть до 21 января</span>.</p></div>
     </div>
     <a class="btn" href="#bron" data-p="0">Пройти отбор</a>
   </div>
@@ -231,6 +232,7 @@ section{padding:110px 0}.fix.show{display:none}
     <p class="lead">Не готова соревноваться? Приезжай учиться или гостьей на один день.</p>
     <div class="pr">
       <div class="p on"><div class="r"><h3>В команде страны</h3><b>1680 €</b></div>
+        <p class="dl w1">Цена до 21 января. Потом дороже</p>
         <ul><li>5 этапов чемпионата</li><li>Съёмки в реалити</li><li>Мастер-майнды</li><li>Ретрит</li><li>Гала-ужин</li><li>Онлайн-библиотека уроков</li><li>Борьба за призовой фонд</li><li>Подарок: бизнес-обучение стоимостью 3000&nbsp;€</li></ul>
         <a class="btn main" href="#bron" data-p="0">Пройти отбор в команду</a></div>
       <div class="p"><div class="r"><h3>Учиться</h3><b>980 €</b></div><p>Мастер-майнды со спикерами и ретрит, без соревнований.</p><a class="btn" href="#bron" data-p="1">Хочу учиться</a></div>
@@ -264,6 +266,7 @@ section{padding:110px 0}.fix.show{display:none}
       <details><summary>У меня нет команды</summary><p>Она и не нужна: пройдёшь отбор, и куратор познакомит тебя со сборной. Ещё можно приехать поучиться, гостем на один день или на один этап чемпионата.</p></details>
       <details><summary>А если меня не возьмут в сборную?</summary><p>Предоплату до ответа не берём, поэтому ты ничего не теряешь. Можно приехать учиться, гостьей на день или на один этап.</p></details>
       <details><summary>Кто судит и как считают баллы?</summary><p>На каждом этапе свои судьи, их имена объявляем на этой странице поэтапно. За рилсы голосуют ещё и зрители.</p></details>
+      <details class="w1"><summary>До какого числа цена 1680 €?</summary><p>До 21 января 2027 включительно. Пройди отбор и внеси предоплату 100 € до этой даты, и цена останется твоей, даже если остальное платишь частями позже.</p></details>
       <details><summary>Можно платить частями?</summary><p>Да. Сначала бронь, остальное частями до 8 апреля.</p></details>
       <details><summary>Что если я не смогу поехать?</summary><p>Бронь не возвращаем. Её можно перенести на следующий сезон или передать место другому человеку.</p></details>
       <details><summary>А если событие отменят?</summary><p>Если отменим мы, вернём деньги или перенесём участие, как тебе удобнее.</p></details>
@@ -273,6 +276,7 @@ section{padding:110px 0}.fix.show{display:none}
 <section class="form" id="bron">
   <div class="in">
     <h2 id="f-h">Анкета в сборную</h2>
+    <p class="dl w1 tm">1680 € до 21 января. Потом дороже</p>
     <p id="f-t" class="ft">Две минуты. Ответит лично Ирина или куратор твоей страны.</p>
     <form id="f" novalidate>
       <div class="fields">
@@ -323,6 +327,9 @@ section{padding:110px 0}.fix.show{display:none}
   const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); upd(); });
   document.querySelectorAll('section .btn, .hero .btn, #bron, footer').forEach(e => io.observe(e));
   addEventListener('scroll', upd, { passive: true });
+
+  // Первая волна цен: до 21.01.2027 включительно (Киев). Потом плашки уходят, новую цену ставим вручную
+  if (Date.now() > Date.parse('2027-01-21T23:59:59+02:00')) document.querySelectorAll('.w1').forEach(e => e.remove());
 
   const hv = document.getElementById('hv');
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) { hv.removeAttribute('autoplay'); hv.pause(); }
