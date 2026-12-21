@@ -3,68 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beauty Games — пересобираем первый сезон</title>
-<meta name="description" content="Beauty Games by Verbova Iryna перезбирає перший сезон. Нові умови — зовсім скоро.">
-<link rel="alternate" hreflang="uk" href="https://beauty-games.pro/">
-<link rel="alternate" hreflang="ru" href="https://beauty-games.pro/ru.html">
+<title>Beauty Games by Verbova Iryna в Тбилиси, 8–13 апреля 2027</title>
+<meta name="description" content="Международное бьюти-реалити и чемпионат команд стран. Тбилиси, 8–13 апреля 2027.">
+<link rel="canonical" href="https://beauty-games.pro/tbilisi">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Чемпионат бьюти-мастеров в Тбилиси, 8–13 апреля 2027">
+<meta property="og:description" content="Команды стран соревнуются, а мы снимаем шоу. Организатор — Ирина Вербовая, IBV.">
+<meta property="og:url" content="https://beauty-games.pro/tbilisi">
+<meta property="og:image" content="https://beauty-games.pro/assets/video/bg-hero.jpg">
 <link rel="icon" href="assets/logo-emblem.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Manrope:wght@400;600;700&display=swap">
-<style>
-  :root{--ink:#050409;--text:#EDEAF3;--muted:#A29BB2;--magenta:#E6007E;--magenta-lt:#FF57AE;--line:rgba(255,255,255,.12)}
-  *{box-sizing:border-box}
-  html,body{margin:0;min-height:100%}
-  body{background:var(--ink);color:var(--text);font:16px/1.55 Manrope,system-ui,sans-serif;
-    background-image:radial-gradient(60% 45% at 50% 0%,rgba(230,0,126,.28),transparent 70%);
-    min-height:100vh;display:flex;flex-direction:column;align-items:center}
-  .lang{align-self:flex-end;margin:18px 20px 0;display:flex;gap:4px}
-  .lang button{background:none;border:1px solid var(--line);color:var(--muted);font:600 13px Manrope;padding:6px 10px;border-radius:8px;cursor:pointer}
-  .lang button.on{color:#fff;border-color:var(--magenta)}
-  main{width:100%;max-width:560px;padding:24px 22px 48px;text-align:center;margin:auto 0}
-  .logo{width:min(380px,86%);height:auto;margin:12px auto 0;display:block}
-  .mask{width:150px;height:auto;margin:26px auto 4px;display:block;filter:drop-shadow(0 0 30px rgba(230,0,126,.45))}
-  .kick{display:inline-block;margin-top:14px;font:700 12px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta-lt)}
-  h1{font:900 clamp(30px,7.5vw,46px)/1.08 Montserrat,sans-serif;margin:10px 0 16px;color:#fff;text-transform:uppercase}
-  p{margin:0 0 12px;color:var(--text)}
-  .muted{color:var(--muted)}
-  form{margin:28px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);text-align:left}
-  form h2{font:800 18px Montserrat;margin:0 0 14px;color:#fff;text-align:center}
-  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
-  input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0e0c14;color:#fff;font:16px Manrope}
-  input:focus{outline:none;border-color:var(--magenta)}
-  .btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:999px;background:var(--magenta);color:#fff;font:800 15px Montserrat;cursor:pointer;text-decoration:none;text-align:center}
-  .btn:disabled{opacity:.6}
-  .ok{display:none;text-align:center;padding:8px 0}
-  .ok b{display:block;font:800 20px Montserrat;color:#fff;margin-bottom:6px}
-  .links{margin-top:26px;display:flex;flex-direction:column;gap:8px;font-size:15px}
-  .links a{color:var(--magenta-lt)}
-  .hp{position:absolute;left:-9999px}
-  [data-l="ru"]{display:none}
-  body.ru [data-l="uk"]{display:none}
-  body.ru [data-l="ru"]{display:revert}
-</style>
+<!-- Метки рекламы (?utm…) сохраняются при переходе -->
+<script>location.replace('/tbilisi' + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=/tbilisi"></noscript>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000}a{color:#fff;font:700 20px/1.4 Montserrat,Arial,sans-serif}</style>
 </head>
-<body>
-<div class="lang"><button type="button" data-set="uk" class="on">UA</button><button type="button" data-set="ru">RU</button></div>
-<main>
-  <img class="logo" src="assets/logo-horizontal.svg" alt="Beauty Games by Verbova Iryna" width="576" height="81">
-  <img class="mask" src="assets/home/mask.webp" alt="" width="300" height="300">
-
-  <h1><span data-l="uk">Перезбираємо перший сезон</span><span data-l="ru">Пересобираем первый сезон</span></h1>
-  <p class="muted" data-l="uk">Нові умови оголосимо зовсім скоро.</p>
-  <p class="muted" data-l="ru">Новые условия объявим совсем скоро.</p>
-</main>
-<script>
-(function () {
-  var saved = ''; try { saved = localStorage.getItem('bg_lang'); } catch (e) {}
-  var l = saved !== 'uk' ? 'ru' : 'uk';
-  function set(x) { l = x; document.body.classList.toggle('ru', x === 'ru'); document.documentElement.lang = x;
-    document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.set === x); });
-    try { localStorage.setItem('bg_lang', x); } catch (e) {} }
-  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { set(b.dataset.set); }; });
-  set(l);
-})();
-</script>
-</body>
+<body><a href="/tbilisi">Beauty Games в Тбилиси, 8–13 апреля 2027</a></body>
 </html>
