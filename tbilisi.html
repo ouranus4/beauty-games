@@ -91,7 +91,7 @@ h1 .i{font-size:.4em;letter-spacing:.565em;line-height:1.15;margin-bottom:.14em;
 .intro,.dd{padding:0 var(--pad);margin:0;list-style:none}.dd li{padding:24px 0}
 .dd .n{display:block;font:700 132px/.8 var(--h);letter-spacing:-.03em;color:var(--gold)}.ap{display:block;margin:10px 0 14px;font:700 24px/1 var(--h);text-transform:uppercase;color:var(--gold)}
 .dd h3{font-size:42px;line-height:.95;max-width:9.5em}.dd p{margin-top:10px;color:#ded4c8;max-width:26em}.dn{display:none}
-.js .six{height:470svh}.js .pin{position:sticky;top:0;height:100svh;min-height:500px;overflow:hidden}
+.js .six{height:560svh}.js .pin{position:sticky;top:0;height:100svh;min-height:500px;overflow:hidden}
 .js .scene{position:absolute;inset:0 0 auto;height:66%;max-height:none;transform:scale(calc(1 + .09*var(--p,0)));transform-origin:50% 40%}
 .js .scene picture{opacity:0;transition:opacity 1.1s ease-in-out}.js .scene picture:first-child,.js .scene .on{opacity:1}
 .js .pin:after{content:"";position:absolute;inset:0;background:linear-gradient(#0c0a0d73,#0c0a0d00 14%,#0c0a0d00 40%,#0c0a0dd9 58%,#0c0a0d 67%)}
@@ -176,7 +176,7 @@ h1{--f1:min((min(53.7vw,72vw - 32.5vh) - 3.5vw)/4.42,23.6vh);top:max(94px,12.5vh
 @media(max-aspect-ratio:1/1) and (max-height:700px){.js .scene{height:58%}.js .pin:after{background:linear-gradient(#0c0a0d73,#0c0a0d00 14%,#0c0a0d00 32%,#0c0a0dd9 50%,#0c0a0d 59%)}.js :is(.intro,.dd li){bottom:134px}.js .dn{bottom:76px}.dd h3{font-size:34px}.dd p{font-size:15px;margin-top:6px}}
 @media(max-aspect-ratio:1/1) and (min-width:600px){.js .scene :is(img,.br){object-position:50% 12%}.dd .n{font-size:150px}.dd h3{font-size:60px}}
 /* Широкий экран: портрет сдвинут вправо, слева место для дня */
-@media(min-aspect-ratio:1/1){.js .scene{inset:0 0 0 17%;height:100%;width:auto}.js .scene :is(img,.br){object-position:50% 30%}
+@media(min-aspect-ratio:1/1){.js .six{height:470svh}.js .scene{inset:0 0 0 17%;height:100%;width:auto}.js .scene :is(img,.br){object-position:50% 30%}
 .js .pin:after{background:linear-gradient(90deg,#0c0a0d 17%,#0c0a0dc7 27%,#0c0a0d00 48%),linear-gradient(#0c0a0d66,#0c0a0d00 16%,#0c0a0d00 74%,#0c0a0dd9)}
 .js :is(.intro,.dd li){right:auto;width:min(36vw,560px);bottom:19vh}.intro h2{font-size:min(8.4vw,20vh,140px)}.dd .n{font-size:min(17vw,36vh,290px)}.ap{font-size:34px;margin:14px 0 20px}.dd h3{font-size:min(4.4vw,8.4vh,64px)}
 .js .dn{right:auto;width:min(36vw,520px);bottom:6vh}}
@@ -329,9 +329,9 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
 {
   // Живой фон: картинка видна сразу, ролик проявляется поверх, когда реально пошёл
   const hv = document.getElementById('hv');
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData) {
+  if (!navigator.connection?.saveData) {
     hv.addEventListener('playing', () => hv.classList.add('on'), { once: true });
-    const go = () => { hv.src = matchMedia('(max-aspect-ratio:1/1)').matches ? 'assets/video/face-m.mp4' : 'assets/video/face.mp4'; hv.play().catch(() => {}); };
+    const go = () => { hv.src = matchMedia('(max-aspect-ratio:1/1)').matches ? 'assets/video/face-m.mp4' : 'assets/video/face.mp4'; hv.play().catch(() => addEventListener('touchend', () => hv.play().catch(() => {}), { once: true, passive: true })); };
     document.readyState === 'complete' ? go() : addEventListener('load', go);
   }
   // Блоки выезжают при прокрутке
@@ -342,22 +342,30 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
   const six = document.getElementById('programma'), pics = six.querySelectorAll('picture'), steps = [six.querySelector('.intro'), ...six.querySelectorAll('.dd li')], dn = [...six.querySelectorAll('.dn button')];
   let cur = -1;
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, scene = six.querySelector('.scene');
-  // Кисть: новая стадия портрета ложится мазками, пока человек листает
+  // Кисть: при смене дня новая стадия портрета сама ложится мазками. По времени, а не по прокрутке: на телефоне один жест пролистывает целый день
   const br = six.querySelector('.br'), bx = br.getContext('2d'), mask = document.createElement('canvas'), mx = mask.getContext('2d'), tip = document.createElement('canvas');
   tip.width = 700; tip.height = 160;
   { const t = tip.getContext('2d'); t.lineCap = 'round'; t.strokeStyle = '#000';
     for (let k = 0; k < 90; k++) { const y = 6 + k * 1.65, mid = 1 - Math.abs(y - 80) / 80, a = Math.random() * (90 - 60 * mid);
       t.globalAlpha = Math.min(1, .35 + mid * 1.4); t.lineWidth = 2 + mid * 4; t.beginPath(); t.moveTo(8 + a, y); t.lineTo(692 - Math.random() * (230 - 120 * mid), y + Math.random() * 3 - 1.5); t.stroke(); } }
-  if (!calm) scene.classList.add('brush');
-  let was = '';
-  const paint = (i, f) => {
-    if (calm) return;
-    const im = i > 1 && pics[i - 1].querySelector('img'), ok = im && im.complete && im.naturalWidth, done = i < 2 || !ok || f >= 1, key = i + (done ? 'd' : f.toFixed(3));
-    if (key === was) return;
-    was = key;
-    pics.forEach((e, k) => e.classList.toggle('on', k < (done ? i : i - 1)));
-    br.style.visibility = done ? 'hidden' : 'visible';
-    if (done) return;
+  scene.classList.add('brush');
+  let goal = 0, raf = 0;
+  const settle = () => { cancelAnimationFrame(raf); raf = 0; pics.forEach((e, k) => e.classList.toggle('on', k <= goal)); br.style.visibility = 'hidden'; };
+  const paint = k => {
+    if (k === goal) return;
+    settle(); goal = k;
+    const im = pics[k].querySelector('img');
+    if (!im.complete) { im.loading = 'eager'; im.addEventListener('load', () => goal === k && start(im), { once: true }); } else im.naturalWidth ? start(im) : settle();
+  };
+  const start = im => {
+    const t0 = performance.now(), step = now => {
+      const f = Math.max(0, (now - t0) / 1700);
+      if (f >= 1) return settle();
+      stroke(im, f); br.style.visibility = 'visible'; raf = requestAnimationFrame(step);
+    };
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(step);
+  };
+  const stroke = (im, f) => {
     const W = im.naturalWidth, H = im.naturalHeight, w = mask.width = W >> 2, h = mask.height = H >> 2, n = 15, st = (h + w * .34) / (n - 3);
     if (br.width !== W || br.height !== H) { br.width = W; br.height = H; }
     for (let k = 0; k < n; k++) {
@@ -386,11 +394,10 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
     const r = six.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
     six.style.setProperty('--p', p.toFixed(3));
     const i = Math.min(6, Math.floor(p * 7));
-    paint(i, Math.min(1, (p * 7 - i) / .62));
     if (i === cur) return;
     cur = i;
     steps.forEach((e, k) => e.classList.toggle('on', k === i));
-    if (calm) pics.forEach((e, k) => e.classList.toggle('on', k < i));
+    paint(Math.max(0, i - 1));
     gold(i === 6);
     dn.forEach((e, k) => { e.classList.toggle('past', k < i); e.classList.toggle('on', k === i - 1); });
   };
