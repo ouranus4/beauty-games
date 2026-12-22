@@ -45,9 +45,9 @@ section{padding:84px 0;position:relative}
 .lt .btn.gh:hover{background:var(--ink);color:#f3e9da}
 :is(a,button,input,textarea,select,summary):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
-/* Каменные блоки: на них иконки ложатся через multiply вместе с тенями */
+/* Каменные блоки: иконки с прозрачным фоном, только на светлом */
 .lt{background:#ece1d0;color:var(--ink);--w:#1a1213;--s:#5d5048;--gold:#8a1836;--line:#1a121333}
-.ic{display:block;width:100%;height:auto;aspect-ratio:1;mix-blend-mode:multiply}
+.ic{display:block;width:100%;height:auto;aspect-ratio:1}
 .md{display:block;flex:none;width:84px;height:84px;background:#ece1d0;overflow:hidden;padding:8px;isolation:isolate}
 
 /* Первый экран: название стоит между небом и лицом. Маска .ttl и картинка лежат в одной рамке .stage, поэтому совпадают при любом размере */
@@ -194,7 +194,7 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
   <div class="tx">
     <h2 class="rv">От мастера <span class="gl">к&nbsp;владельцу своего бизнеса</span></h2>
     <p class="lead rv">Тебя знают клиенты. А знает ли тебя индустрия? Выйди из кабинета на международную сцену.</p>
-    <ul class="fmt rv"><li>Чемпионат<img class="ic" src="assets/tb/ic/cup.webp" alt="" width="600" height="600" loading="lazy"></li><li>Реалити-шоу<img class="ic" src="assets/tb/ic/cam.webp" alt="" width="600" height="600" loading="lazy"></li><li>Мастер-майнд<img class="ic" src="assets/tb/ic/book.webp" alt="" width="600" height="600" loading="lazy"></li><li>Гала-ужин<img class="ic" src="assets/tb/ic/crown.webp" alt="" width="600" height="600" loading="lazy"></li></ul>
+    <ul class="fmt rv"><li>Чемпионат<img class="ic" src="assets/tb/ic/cup.webp?2" alt="" width="600" height="600" loading="lazy"></li><li>Реалити-шоу<img class="ic" src="assets/tb/ic/cam.webp?2" alt="" width="600" height="600" loading="lazy"></li><li>Мастер-майнд<img class="ic" src="assets/tb/ic/book.webp?2" alt="" width="600" height="600" loading="lazy"></li><li>Гала-ужин<img class="ic" src="assets/tb/ic/crown.webp?2" alt="" width="600" height="600" loading="lazy"></li></ul>
   </div>
 </section>
 
@@ -212,8 +212,8 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
   <div class="in">
     <div class="hd2"><h2 class="rv">Призовой фонд</h2><p class="lead rv">Кубки, деньги, подарки и работа с коучами.</p></div>
     <div class="big rv">€€€</div>
-    <div class="trio"><img class="ic" src="assets/tb/ic/coins.webp" alt="" width="600" height="600" loading="lazy"><img class="ic" src="assets/tb/ic/cup.webp" alt="" width="600" height="600" loading="lazy"><img class="ic" src="assets/tb/ic/crown.webp" alt="" width="600" height="600" loading="lazy"></div>
-    <div class="gift rv"><img class="ic" src="assets/tb/ic/gift.webp" alt="" width="600" height="600" loading="lazy"><div><h3>Подарок каждой в сборной</h3><p>Столько стоит бизнес-обучение, которое мы дарим.</p></div><span class="num">3000 €</span></div>
+    <div class="trio"><img class="ic" src="assets/tb/ic/coins.webp?2" alt="" width="600" height="600" loading="lazy"><img class="ic" src="assets/tb/ic/cup.webp?2" alt="" width="600" height="600" loading="lazy"><img class="ic" src="assets/tb/ic/crown.webp?2" alt="" width="600" height="600" loading="lazy"></div>
+    <div class="gift rv"><img class="ic" src="assets/tb/ic/gift.webp?2" alt="" width="600" height="600" loading="lazy"><div><h3>Подарок каждой в сборной</h3><p>Столько стоит бизнес-обучение, которое мы дарим.</p></div><span class="num">3000 €</span></div>
   </div>
 </section>
 
@@ -225,12 +225,12 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
 <section class="days lt">
   <div class="in">
     <ul class="rows">
-      <li class="rv"><span class="dt"><b>8</b>апреля</span><div><h3>Квест и квиз</h3><p>Битва национальных команд</p></div><img class="ic" src="assets/tb/ic/flag.webp" alt="" width="600" height="600" loading="lazy"></li>
-      <li class="rv"><span class="dt"><b>9</b>апреля</span><div><h3>PMU Art Battle</h3><p>Битва мастерства. И мастер-майнд по рилсам</p></div><img class="ic" src="assets/tb/ic/pen.webp" alt="" width="600" height="600" loading="lazy"></li>
-      <li class="rv"><span class="dt"><b>10</b>апреля</span><div><h3>Битва гостеприимства</h3><p>Проверка на предпринимательскую жилку</p></div><img class="ic" src="assets/tb/ic/steps.webp" alt="" width="600" height="600" loading="lazy"></li>
-      <li class="rv"><span class="dt"><b>11</b>апреля</span><div><h3>Рилсы, Beauty Talks, Beauty Pitch</h3><p>Битва за влияние, диалог с клиентом и вечерняя защита проекта. Лига мастеров и лига руководителей</p></div><img class="ic" src="assets/tb/ic/mic.webp" alt="" width="600" height="600" loading="lazy"></li>
-      <li class="rv"><span class="dt"><b>12</b>апреля</span><div><h3>День отдыха</h3><p>По желанию экскурсия. Судьи считают баллы</p></div><img class="ic" src="assets/tb/ic/globe.webp" alt="" width="600" height="600" loading="lazy"></li>
-      <li class="rv"><span class="dt"><b>13</b>апреля</span><div><h3>Награждение и <span style="white-space:nowrap">гала-ужин</span></h3><p>Называем страну-победителя</p></div><img class="ic" src="assets/tb/ic/star.webp" alt="" width="600" height="600" loading="lazy"></li>
+      <li class="rv"><span class="dt"><b>8</b>апреля</span><div><h3>Квест и квиз</h3><p>Битва национальных команд</p></div><img class="ic" src="assets/tb/ic/flag.webp?2" alt="" width="600" height="600" loading="lazy"></li>
+      <li class="rv"><span class="dt"><b>9</b>апреля</span><div><h3>PMU Art Battle</h3><p>Битва мастерства. И мастер-майнд по рилсам</p></div><img class="ic" src="assets/tb/ic/pen.webp?2" alt="" width="600" height="600" loading="lazy"></li>
+      <li class="rv"><span class="dt"><b>10</b>апреля</span><div><h3>Битва гостеприимства</h3><p>Проверка на предпринимательскую жилку</p></div><img class="ic" src="assets/tb/ic/steps.webp?2" alt="" width="600" height="600" loading="lazy"></li>
+      <li class="rv"><span class="dt"><b>11</b>апреля</span><div><h3>Рилсы, Beauty Talks, Beauty Pitch</h3><p>Битва за влияние, диалог с клиентом и вечерняя защита проекта. Лига мастеров и лига руководителей</p></div><img class="ic" src="assets/tb/ic/mic.webp?2" alt="" width="600" height="600" loading="lazy"></li>
+      <li class="rv"><span class="dt"><b>12</b>апреля</span><div><h3>День отдыха</h3><p>По желанию экскурсия. Судьи считают баллы</p></div><img class="ic" src="assets/tb/ic/globe.webp?2" alt="" width="600" height="600" loading="lazy"></li>
+      <li class="rv"><span class="dt"><b>13</b>апреля</span><div><h3>Награждение и <span style="white-space:nowrap">гала-ужин</span></h3><p>Называем страну-победителя</p></div><img class="ic" src="assets/tb/ic/star.webp?2" alt="" width="600" height="600" loading="lazy"></li>
     </ul>
   </div>
 </section>
@@ -270,9 +270,9 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
 <section class="form" id="bron">
   <div class="in">
     <div class="lh"><h2 class="sl rv">Твоя профессия.<br>Твоя команда.<br><span class="gl">Твоя игра.</span></h2>
-    <ol class="st tm"><li><span class="md"><img class="ic" src="assets/tb/ic/note.webp" alt="" width="600" height="600" loading="lazy"></span>Заполни анкету за 2 минуты</li><li><span class="md"><img class="ic" src="assets/tb/ic/flag.webp" alt="" width="600" height="600" loading="lazy"></span>Дождись ответа «Ты в сборной!»</li><li><span class="md"><img class="ic" src="assets/tb/ic/ticket.webp" alt="" width="600" height="600" loading="lazy"></span>Внеси 100 € и закрепи место</li></ol></div>
+    <ol class="st tm"><li><span class="md"><img class="ic" src="assets/tb/ic/note.webp?2" alt="" width="600" height="600" loading="lazy"></span>Заполни анкету за 2 минуты</li><li><span class="md"><img class="ic" src="assets/tb/ic/flag.webp?2" alt="" width="600" height="600" loading="lazy"></span>Дождись ответа «Ты в сборной!»</li><li><span class="md"><img class="ic" src="assets/tb/ic/ticket.webp?2" alt="" width="600" height="600" loading="lazy"></span>Внеси 100 € и закрепи место</li></ol></div>
     <div class="card lt"><div class="hd"><div><h3 class="ch" id="f-h">Анкета в сборную</h3>
-    <p id="f-t" class="ft">Две минуты. Ответит команда Beauty Games.</p></div><img class="ic" src="assets/tb/ic/note.webp" alt="" width="600" height="600" loading="lazy"></div>
+    <p id="f-t" class="ft">Две минуты. Ответит команда Beauty Games.</p></div><img class="ic" src="assets/tb/ic/note.webp?2" alt="" width="600" height="600" loading="lazy"></div>
     <form id="f" novalidate>
       <div class="fields">
         <label for="f-pkg">Как хочешь поехать</label><select id="f-pkg" name="package"><option>Выступать в команде, 1680 €</option><option>VIP-гость на день, 300 €</option><option>Один этап чемпионата</option><option>Хочу собрать команду своей страны</option></select>
