@@ -86,10 +86,14 @@ h1 .i{font-size:.4em;letter-spacing:.565em;line-height:1.15;margin-bottom:.14em;
 
 .num{display:block;font:700 92px/.95 var(--h);white-space:nowrap;color:var(--gold)}
 
-/* Шесть дней: обычный список. Портрет рядом дописывается сам, когда попал на экран */
+/* Шесть дней: обычный список. Портрет рядом посетительница дописывает сама */
 .six{background:#0c0a0d;padding-top:0}
-.scene{position:relative;aspect-ratio:3/4;overflow:hidden;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}.scene picture,.br{position:absolute;inset:0}.scene :is(img,.br){width:100%;height:100%;object-fit:cover;object-position:50% 0}.br{visibility:hidden}
-.js .scene picture{opacity:0}.js .scene picture:first-child,.js .scene .on{opacity:1}
+.scene{position:relative;aspect-ratio:3/4;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:#0000}.scene:after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(#0c0a0d00,#0c0a0d);pointer-events:none}
+.scene picture,.br,.cf{position:absolute;inset:0;pointer-events:none}.scene :is(img,.br){width:100%;height:100%;object-fit:cover;object-position:50% 0}.cf{width:100%;height:100%}
+.js .scene:not(.fin){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none'%3E%3Ccircle cx='22' cy='22' r='19' stroke='%23000' stroke-opacity='.5' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='19' stroke='%23f3e9da' stroke-width='1.5'/%3E%3C/svg%3E") 22 22,crosshair}
+.hint{display:none}.js .hint{display:block;position:absolute;z-index:2;left:50%;bottom:7%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:11px 18px 13px;background:#0c0a0dd9;color:var(--w);font-size:15px;line-height:1.35;text-align:center;pointer-events:none}
+.hint:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--gold);transform:scaleX(var(--d,0));transform-origin:0 50%;transition:transform .3s}
+.js .scene picture{opacity:0}.js .scene picture:first-child,.js .scene .on{opacity:1}.js .scene .on{transition:opacity 1.1s}
 .dd{list-style:none;margin:34px 0 0;padding:0}.dd li{display:grid;grid-template-columns:62px 1fr;gap:0 16px;padding:20px 0;border-top:1px solid var(--line)}
 .dd .n{grid-row:1/4;font:700 58px/.9 var(--h);color:var(--gold)}.ap{font-size:var(--f5);line-height:1.3;color:var(--gold)}
 .dd li:nth-child(n+3) .n{margin-left:-3px}.dd h3{margin-top:5px;font-size:27px}.dd p{grid-column:2;margin-top:6px;font-size:16px;color:var(--s)}
@@ -219,7 +223,7 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
 </section>
 
 <section class="six" id="programma">
-    <div class="scene" role="img" aria-label="Команда мастеров шесть дней пишет огромный портрет в золотой раме, за окнами Тбилиси"><picture><img src="assets/tb/day8-m.webp" alt="" loading="lazy"></picture><picture><img src="assets/tb/day9-m.webp" alt="" loading="lazy"></picture><picture><img src="assets/tb/day10-m.webp" alt="" loading="lazy"></picture><picture><img src="assets/tb/day11-m.webp" alt="" loading="lazy"></picture><picture><img src="assets/tb/day12-m.webp" alt="" loading="lazy"></picture><picture><img src="assets/tb/day13-m.webp" alt="" loading="lazy"></picture><canvas class="br"></canvas></div>
+    <div class="scene" role="img" aria-label="Огромный портрет в золотой раме, за окнами Тбилиси. Команда мастеров превращает набросок в готовую картину"><picture><img src="assets/tb/day8-m.webp" alt="" width="900" height="1208" loading="lazy" draggable="false"></picture><canvas class="br"></canvas><picture><img src="assets/tb/day11-m.webp" alt="" width="900" height="1208" loading="lazy" draggable="false"></picture><picture><img src="assets/tb/day13-m.webp" alt="" width="900" height="1208" loading="lazy" draggable="false"></picture><canvas class="cf"></canvas><p class="hint" aria-hidden="true"></p></div>
     <div class="in"><h2 class="rv">Шесть дней <span class="gl">в&nbsp;Тбилиси</span></h2><p class="lead">Никто не вылетает. До финала доходит вся команда.</p>
     <ol class="dd">
       <li><b class="n">8</b><span class="ap">апреля, этап 1</span><h3>Квест и квиз</h3><p>Команды знакомятся и сразу вступают в игру</p></li>
@@ -343,39 +347,69 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rv').forEach(e => rv.observe(e));
 
-  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, scene = document.querySelector('.scene'), pics = [...scene.querySelectorAll('picture')];
-  // Кисть: новая стадия портрета ложится мазками, шесть стадий подряд, один раз. Прокрутку не трогаем
-  const br = scene.querySelector('.br'), bx = br.getContext('2d'), mask = document.createElement('canvas'), mx = mask.getContext('2d'), tip = document.createElement('canvas');
-  tip.width = 700; tip.height = 160;
-  { const t = tip.getContext('2d'); t.lineCap = 'round'; t.strokeStyle = '#000';
-    for (let k = 0; k < 90; k++) { const y = 6 + k * 1.65, mid = 1 - Math.abs(y - 80) / 80, a = Math.random() * (90 - 60 * mid);
-      t.globalAlpha = Math.min(1, .35 + mid * 1.4); t.lineWidth = 2 + mid * 4; t.beginPath(); t.moveTo(8 + a, y); t.lineTo(692 - Math.random() * (230 - 120 * mid), y + Math.random() * 3 - 1.5); t.stroke(); } }
-  const paint = async k => {
-    if (k > 5) return;
-    const im = pics[k].querySelector('img'), done = () => { pics[k].classList.add('on'); br.style.visibility = 'hidden'; setTimeout(paint, k ? 450 : 700, k + 1); };
-    im.loading = 'eager'; if (pics[k + 1]) pics[k + 1].querySelector('img').loading = 'eager';
-    try { await im.decode(); } catch { return done(); }
-    if (!k) return done();
-    const t0 = performance.now(), step = now => {
-      const f = Math.max(0, (now - t0) / 1300);
-      if (f >= 1) return done();
-      stroke(im, f); br.style.visibility = 'visible'; requestAnimationFrame(step);
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Портрет: под набросок спрятана готовая картина, палец или мышка проявляют её мазками.
+  // Вертикальный жест по-прежнему листает страницу (touch-action: pan-y)
+  {
+    const scene = document.querySelector('.scene'), [, full, gala] = scene.querySelectorAll('picture'), im = full.firstChild, hint = scene.querySelector('.hint');
+    const br = scene.querySelector('.br'), bx = br.getContext('2d'), mask = document.createElement('canvas'), mx = mask.getContext('2d'), tiny = document.createElement('canvas'), tx = tiny.getContext('2d', { willReadFrequently: true });
+    const W = br.width = 900, H = br.height = 1208, touch = matchMedia('(pointer:coarse)').matches, R = touch ? 105 : 88;
+    mask.width = W / 2; mask.height = H / 2; mx.scale(.5, .5); mx.lineCap = 'round'; tiny.width = 30; tiny.height = 40;
+    const hair = Array.from({ length: 34 }, (_, k) => { const o = k / 16.5 - 1; return { o: o * R, w: 5 + Math.random() * 9 * (1.2 - Math.abs(o)), a: Math.min(1, 1.25 - Math.abs(o) * .8 * Math.random()), l: Math.random() * R * .45 }; });
+    let ready = false, last = null, dirty = false, fin = false, own = false, seen = false, n = 0;
+    hint.textContent = touch ? 'Проведи пальцем: допиши портрет' : 'Проведи мышкой: допиши портрет';
+    const show = () => {
+      dirty = false; if (fin) return;
+      bx.globalCompositeOperation = 'copy'; bx.drawImage(mask, 0, 0, W, H);
+      bx.globalCompositeOperation = 'source-in'; bx.drawImage(im, 0, 0, W, H);
+      if (++n % 3) return;
+      tx.clearRect(0, 0, 30, 40); tx.drawImage(mask, 0, 0, 30, 40);
+      const d = tx.getImageData(5, 5, 20, 26).data; let s = 0; for (let k = 3; k < d.length; k += 4) s += d[k] > 110;
+      const q = Math.min(1, s / 520 / .62); hint.style.setProperty('--d', q);
+      if (own && q > .04) hint.textContent = q < .5 ? 'Красиво! Продолжай' : 'Ещё немного';
+      if (q >= 1) finish();
     };
-    requestAnimationFrame(step);
-  };
-  const stroke = (im, f) => {
-    const W = im.naturalWidth, H = im.naturalHeight, w = mask.width = W >> 2, h = mask.height = H >> 2, n = 15, st = (h + w * .34) / (n - 3); if (!w || !h) return;
-    if (br.width !== W || br.height !== H) { br.width = W; br.height = H; }
-    for (let k = 0; k < n; k++) {
-      const t = Math.min(1, Math.max(0, f * (n + 2) / 3 - k / 3)); if (!t) continue;
-      mx.save(); mx.translate(w / 2, h / 2 + (k - (n - 1) / 2) * st); mx.rotate(-.36 + (k * 7 % 5) * .035); if (k % 2) mx.scale(-1, 1);
-      mx.drawImage(tip, 0, 0, 700 * t, 160, -w * .78, -st * 1.35, w * 1.7 * t, st * 2.7); mx.restore();
-    }
-    bx.globalCompositeOperation = 'copy'; bx.drawImage(mask, 0, 0, W, H);
-    bx.globalCompositeOperation = 'source-in'; bx.drawImage(im, 0, 0, W, H);
-  };
-  if (calm) pics.forEach(e => e.classList.add('on'));
-  else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); paint(0); } }, { threshold: .35 }).observe(scene);
+    const line = (a, b) => {
+      const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+      for (const h of hair) { mx.globalAlpha = h.a; mx.lineWidth = h.w; mx.beginPath(); mx.moveTo(a.x - uy * h.o - ux * h.l, a.y + ux * h.o - uy * h.l); mx.lineTo(b.x - uy * h.o + ux * h.l, b.y + ux * h.o + uy * h.l); mx.stroke(); }
+      if (!dirty) { dirty = true; requestAnimationFrame(show); }
+    };
+    const at = e => { const r = scene.getBoundingClientRect(), k = Math.max(r.width / W, r.height / H); return { x: (e.clientX - r.left - (r.width - W * k) / 2) / k, y: (e.clientY - r.top) / k }; };
+    const move = e => {
+      if (!ready || fin) return;
+      own = true;
+      for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { const p = at(q); if (!last) last = p; else if (Math.hypot(p.x - last.x, p.y - last.y) > 7) { line(last, p); last = p; } }
+    };
+    scene.addEventListener('pointerdown', e => { last = null; move(e); if (last && !fin) line({ x: last.x - 45, y: last.y + 14 }, { x: last.x + 45, y: last.y - 14 }); });
+    scene.addEventListener('pointermove', move);
+    for (const v of ['pointerup', 'pointerleave', 'pointercancel']) scene.addEventListener(v, () => { last = null; });
+    const finish = () => {
+      if (fin) return;
+      fin = true; scene.classList.add('fin'); full.classList.add('on');
+      hint.textContent = 'Портрет готов! Ждём в Тбилиси'; hint.style.setProperty('--d', 1);
+      setTimeout(() => { gala.classList.add('on'); if (!calm) gold(); }, 1200);
+    };
+    const gold = () => {
+      const cf = scene.querySelector('.cf'), x = cf.getContext('2d'), w = cf.width = cf.clientWidth, h = cf.height = cf.clientHeight, t0 = performance.now();
+      const bits = Array.from({ length: 110 }, () => ({ x: Math.random() * w, y: -Math.random() * h * .9, v: (.2 + Math.random() * .22) * h / 1000, r: 2 + Math.random() * 3.5, a: Math.random() * 6, c: ['#f4d58d', '#dcb878', '#a9762f', '#fff1c9'][Math.random() * 4 | 0] }));
+      const fall = now => {
+        const s = now - t0; x.clearRect(0, 0, w, h);
+        for (const b of bits) { const a = b.a + s / 380; x.save(); x.translate(b.x + Math.sin(a) * 9, b.y + b.v * s); x.rotate(a * .7); x.scale(1, Math.cos(a * 1.7)); x.fillStyle = b.c; x.fillRect(-b.r, -b.r * .6, b.r * 2, b.r * 1.2); x.restore(); }
+        s < 9000 ? requestAnimationFrame(fall) : x.clearRect(0, 0, w, h);
+      };
+      requestAnimationFrame(fall);
+    };
+    // Первый мазок кисть кладёт сама: сразу видно, что картину можно писать
+    const demo = () => {
+      if (own) return;
+      if (calm) return line({ x: 250, y: 440 }, { x: 640, y: 380 });
+      const t0 = performance.now(); let p = null;
+      const go = now => { if (own) return; const f = Math.min(1, Math.max(0, (now - t0) / 1300)), e = f * f * (3 - 2 * f), q = { x: 230 + 440 * e, y: 440 - 60 * Math.sin(e * 3) }; if (p && q.x - p.x > 3) line(p, q); if (!p || q.x - p.x > 3) p = q; if (f < 1) requestAnimationFrame(go); };
+      requestAnimationFrame(go);
+    };
+    new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); im.loading = gala.firstChild.loading = 'eager'; im.decode().then(() => { ready = true; if (seen) setTimeout(demo, 500); }, finish); }, { rootMargin: '600px' }).observe(scene);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); seen = true; if (ready) setTimeout(demo, 500); } }, { threshold: .35 }).observe(scene);
+  }
   // Прожектор над призами
   const lamp = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
