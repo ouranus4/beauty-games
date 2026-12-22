@@ -166,6 +166,9 @@ h3,.p.on h3,.how h3,.rows h3,.arch,.pick,.you b,summary,.gift div,.ok h3{font-si
 .what{font-weight:700;line-height:1.2}.dl{font-weight:700;line-height:1.3}.st{font-weight:600}
 @media(max-width:899px){.what{font-size:min(3.75vw,15px)}.flags button{font-size:12.5px}.hero .date{font-size:min(6vw,24px)}}
 @media(max-width:350px){:root{--f2:24px;--num:38px}.rows p{font-size:14px;overflow-wrap:anywhere;hyphens:auto}.flags button{font-size:10.5px}}
+/* Первый экран телефона: квадратное фото IBV, под логотипами */
+@media(max-width:899px){.hero .pic img{inset:50px 0 auto;height:min(100% - 50px,118vw);object-position:54% 0}
+.hero .pic:after{background:linear-gradient(#000 50px,#0000 82px,#0000 55%,#000 min(97%,118vw + 46px))}}
 </style>
 </head>
 <body>
@@ -173,7 +176,7 @@ h3,.p.on h3,.how h3,.rows h3,.arch,.pick,.you b,summary,.gift div,.ok h3{font-si
 <header class="hero" id="top">
   <div class="top"><img src="assets/logo-horizontal.svg" alt="Beauty Games by Verbova Iryna" width="576" height="81"><nav><a href="#komandy">О чемпионате</a><a href="#programma">Программа</a><a href="#uchastie">Цена</a><a href="#faq">Вопросы</a></nav><img class="ibv" src="assets/tb/ibv.webp" alt="IBV, International Beauty Voyage" width="520" height="114"></div>
   <!-- Телефон: статичный кадр IBV. Компьютер: видео из архива IBV, грузится скриптом внизу. Новый ролик: заменить bg-hero.mp4/.jpg -->
-  <div class="pic"><picture><source media="(max-width:899px)" srcset="assets/tb/hero-ibv-m.webp"><img src="assets/video/bg-hero.jpg" alt="Победительницы чемпионата IBV с наградами" fetchpriority="high"></picture><video id="hv" muted loop playsinline aria-hidden="true"></video></div>
+  <div class="pic"><picture><source media="(max-width:899px)" srcset="assets/tb/hero-ibv-foto.webp"><img src="assets/video/bg-hero.jpg" alt="Чемпионат IBV" fetchpriority="high"></picture><video id="hv" muted loop playsinline aria-hidden="true"></video></div>
   <div class="txt">
     <h1>Международное<br><span class="gl">бьюти&#8209;реалити</span></h1>
     <div class="date">Тбилиси, 8–13 апреля 2027</div>
