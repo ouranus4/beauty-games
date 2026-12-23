@@ -6,10 +6,10 @@
 <title>International Beauty Championship. Tbilisi, April 8–13, 2027 | Beauty Games by Verbova Iryna</title>
 <link rel="preload" as="image" href="assets/tb/face-m.webp" media="(max-aspect-ratio:1/1)"><link rel="preload" as="image" href="assets/tb/face.webp" media="(min-aspect-ratio:1/1)">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bebas-bold.woff2" crossorigin>
-<meta name="description" content="Международный чемпионат команд и реалити-шоу для мастеров перманента и косметологов. Тбилиси, 8–13 апреля 2027. Beauty Games by Verbova Iryna.">
+<meta name="description" content="Международный чемпионат по перманенту и бизнесу в формате реалити-шоу для мастеров перманента и косметологов. Тбилиси, 8–13 апреля 2027. Beauty Games by Verbova Iryna.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="International Beauty Championship. Tbilisi, April 8–13, 2027">
-<meta property="og:description" content="Чемпионат команд и реалити-шоу для мастеров перманента и косметологов. Открыт отбор. Beauty Games by Verbova Iryna">
+<meta property="og:description" content="Чемпионат по перманенту и бизнесу в формате реалити-шоу для мастеров перманента и косметологов. Beauty Games by Verbova Iryna">
 <meta property="og:url" content="https://beauty-games.pro/tbilisi">
 <meta property="og:image" content="https://beauty-games.pro/assets/tb/og-2212d.jpg">
 <meta name="theme-color" content="#0c0a0d">
@@ -21,7 +21,7 @@
 /* Камень, бордо, ночь. Заголовки Bebas Neue, текст Onest. Прямые углы, без градиентов на буквах.
    --f1 название, --f2 заголовок блока, --f3 подзаголовок, --f4 текст, --f5 мелкое */
 @font-face{font-family:Bebas;src:url(assets/fonts/bebas-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--k:#0c0a0d;--w:#f3e9da;--s:#b9afa6;--gold:#dcb878;--wine:#8a1836;--ink:#1a1213;--line:#f3e9da2e;
+:root{--k:#0c0a0d;--w:#f3e9da;--s:#b9afa6;--gold:#dcb878;--wine:#8a1836;--fx:#e6007e;--ink:#1a1213;--line:#f3e9da2e;
 --h:Bebas,"Arial Narrow",Impact,sans-serif;--t:Onest,Arial,sans-serif;
 --f1:18.9vw;--f2:min(13.6vw,62px);--f3:27px;--f4:17px;--f5:14px;--pad:20px}
 @media(min-width:900px){:root{--f2:min(6.6vw,104px);--f3:32px;--f4:18px;--f5:15px;--pad:max(48px,(100vw - 1500px)/2)}}
@@ -40,7 +40,7 @@ section{padding:84px 0;position:relative}
 
 .btn{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:56px;padding:14px 22px;border:0;border-radius:0;cursor:pointer;background:var(--wine);color:#fff4e6;font:500 16px/1.25 var(--t);letter-spacing:.015em;text-align:left;text-decoration:none;transition:background .25s,color .25s}
 .btn:after{content:"";flex:none;width:26px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12' fill='none' stroke='%23000' stroke-width='1.3'%3E%3Cpath d='M0 6h25M20 1l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12' fill='none' stroke='%23000' stroke-width='1.3'%3E%3Cpath d='M0 6h25M20 1l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s}
-.btn:hover{background:#a51f43}.btn:hover:after{transform:translateX(6px)}
+.btn:not(.gh){box-shadow:inset 0 -2px 0 var(--fx)}.btn:hover{background:#a51f43}.btn:hover:after{transform:translateX(6px)}
 .btn.gh{background:none;color:var(--w);box-shadow:inset 0 0 0 1px currentColor}.btn.gh:hover{background:var(--w);color:var(--k)}
 .lt .btn.gh:hover{background:var(--ink);color:#f3e9da}
 :is(a,button,input,textarea,select,summary):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -151,7 +151,7 @@ form .btn{width:100%;font-family:var(--t);margin-top:24px}.err{font-weight:600;m
 .fine{font-size:var(--f5);margin-top:16px;color:var(--s)}.ok{display:none;padding:20px 0}.ok h3{font-size:56px;margin-bottom:12px}.hp{position:absolute;left:-9999px}
 
 footer{padding:44px var(--pad) 110px;font-size:13px;color:#9b9189;line-height:1.8}footer .lg2{display:flex;align-items:center;gap:26px;margin-bottom:20px}footer img{height:28px;width:auto}
-.fix{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none}.fix{padding:0 12px calc(12px + env(safe-area-inset-bottom))}.fix .btn{box-shadow:0 8px 30px #0008}.fix.show{display:block}
+.fix{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none}.fix{padding:0 12px calc(12px + env(safe-area-inset-bottom))}.fix .btn{box-shadow:inset 0 -2px 0 var(--fx),0 8px 30px #0008}.fix.show{display:block}
 
 @media(max-width:350px){.fmt h3{font-size:22px}.top img{width:200px}}
 @media(max-height:760px) and (max-aspect-ratio:1/1){.stage{bottom:-22%}h1{--f1:min(18.9vw,(max(27.8svh,40.5vw) - 62px)/1.72);top:62px}.who{margin:6px 0 12px;font-size:15px}.date{font-size:26px}}
@@ -160,7 +160,7 @@ section{padding:120px 0}.fix.show{display:none}footer{padding-bottom:50px}
 .top{padding-top:30px}.top img{width:290px}.top nav{display:flex;gap:34px;font-size:var(--f5);font-weight:500;color:#fff}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .date{font-size:46px}.who{font-size:20px;margin:10px 0 26px}.txt .btn{width:380px}
 .real{padding-bottom:120px}.hall{height:min(66vw,92vh);object-fit:cover;object-position:50% 45%;-webkit-mask:linear-gradient(#0000,#000 14%,#000 50%,#0000 94%);mask:linear-gradient(#0000,#000 14%,#000 50%,#0000 94%)}.real .in{margin-top:-90px}.fact{grid-template-columns:auto auto;justify-content:start;gap:70px;margin-top:40px}.fact dt{font-size:84px}.fact dd{font-size:17px}
-.mos{grid-template-columns:repeat(4,1fr);gap:12px;margin:60px 0 0}.m1{grid-area:1/1/3/2}.m4{grid-area:1/2/3/4}.m2{grid-area:1/4}.m3{grid-area:2/4}.m7{grid-area:3/1/4/3;height:0!important;min-height:100%;object-position:50% 38%!important}.m4,.m1{height:0!important;min-height:100%}.m1{object-position:50% 100%}
+.mos{grid-template-columns:repeat(4,1fr);gap:12px;margin:60px 0 0}.m1{grid-area:1/1/3/2}.m4{grid-area:1/2/3/4}.m2{grid-area:1/4}.m3{grid-area:2/4}.m7{grid-area:3/1/5/3;height:0!important;min-height:100%;object-position:50% 38%!important}.m4,.m1{height:0!important;min-height:100%}.m1{object-position:50% 100%}
 .irina .who2{display:grid;grid-template-columns:43vw 1fr;align-items:center}.art .tx{padding:110px var(--pad)}.art h2{max-width:9em}.fmt{grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}.fmt h3{font-size:32px;margin-top:20px}.fmt p{font-size:16px}
 .six{padding:120px var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}.six .in{padding:0;order:-1}.scene{position:sticky;top:40px;max-height:calc(100vh - 80px);width:100%}.scene{-webkit-mask:none;mask:none}.dd li{grid-template-columns:90px 1fr}.dd .n{font-size:76px}.dd h3{font-size:32px}
 .teams{padding:190px 0;min-height:min(62vw,940px);display:flex;align-items:center}.teams .in{width:100%;position:relative;z-index:1}.teams .in>*{max-width:48%}.tp{position:absolute;right:0;top:0;width:50%;height:100%;margin:0;object-fit:cover;object-position:50% 60%;-webkit-mask:linear-gradient(90deg,#0000,#000 32%);mask:linear-gradient(90deg,#0000,#000 32%)}.haze{filter:blur(46px) saturate(.6);opacity:.42}
@@ -176,7 +176,8 @@ section{padding:120px 0}.fix.show{display:none}footer{padding-bottom:50px}
 @media(min-aspect-ratio:1/1){
 /* край лица: 53.7% ширины, а если экран уже 16:9, то 72vw - 32.5vh */
 .hero{--pad:3.5vw;--m:url(assets/tb/face-mask.webp);--x:72%;--y:22%}.stage{inset:0}h1 .i{letter-spacing:.44em}
-h1{--f1:min((min(53.7vw,72vw - 32.5vh) - 3.5vw)/4.42,23.6vh);top:max(94px,12.5vh)}
+/* последнее значение: чтобы название не налезало на дату в невысоком окне */
+h1{--f1:min((min(53.7vw,72vw - 32.5vh) - 3.5vw)/4.42,23.6vh,(max(100vh,520px) - 6.5vh - max(94px,12.5vh) - 250px)/2.24);top:max(94px,12.5vh)}
 .stage:after{background:linear-gradient(#0c0a0d99,#0c0a0d00 16%),linear-gradient(75deg,#0c0a0de6 4%,#0c0a0d8c 24%,#0c0a0d00 46%),linear-gradient(#0c0a0d00 82%,#0c0a0d)}
 .txt{bottom:6.5vh;right:auto}}
 @media(prefers-reduced-motion:no-preference){
@@ -199,8 +200,8 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
   <div class="top"><img src="assets/logo-horizontal.svg" alt="Beauty Games by Verbova Iryna" width="576" height="81"><nav><a href="#ibv">Фото</a><a href="#programma">Программа</a><a href="#uchastie">Цена</a><a href="#irina">Организатор</a><a href="#faq">Вопросы</a></nav></div>
   <div class="txt">
     <div class="date">Tbilisi, April 8–13, 2027<img class="ge" src="assets/tb/ge.svg" alt="Грузия" width="27" height="18"></div>
-    <p class="who">Чемпионат команд и реалити-шоу для мастеров перманента и косметологов</p>
-    <a class="btn" href="#bron" data-p="0">Пройти отбор</a>
+    <p class="who">Чемпионат по перманенту и бизнесу в формате реалити-шоу для мастеров перманента и косметологов</p>
+    <a class="btn" href="#bron" data-p="0">Участвовать</a>
   </div>
 </header>
 
@@ -217,6 +218,8 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
       <img class="m4" src="assets/tb/ibv-work.webp" alt="Мастер делает перманент бровей на чемпионате" width="1200" height="799" loading="lazy">
       <img class="m5" src="assets/tb/ibv-roses.webp" alt="Участницы с белыми розами на сцене" width="900" height="599" loading="lazy">
       <img class="m6" src="assets/tb/ibv-cups.webp" alt="Кубки чемпионата IBV" width="900" height="460" loading="lazy">
+      <img class="m5" src="assets/tb/ibv-desk.webp" alt="Участница чемпионата IBV в зале у своего рабочего места" width="900" height="598" loading="lazy">
+      <img class="m6" src="assets/tb/ibv-lips.webp" alt="Мастер делает перманент губ на чемпионате IBV" width="900" height="598" loading="lazy">
       <img class="m7" src="assets/tb/ibv-stage.webp" alt="Участницы чемпионата IBV в белой форме на сцене" width="1259" height="706" loading="lazy">
     </div>
     <p class="note">Настоящие фото с чемпионатов IBV прошлых лет.</p>
@@ -225,13 +228,13 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
 
 <section class="art lt">
   <div class="tx">
-    <h2 class="rv">От мастера <span class="gl">к&nbsp;владельцу своего бизнеса</span></h2>
-    <p class="lead rv">Тебя знают клиенты. А знает ли тебя индустрия? Выйди из кабинета на международную сцену.</p>
+    <h2 class="rv">Тебя знают клиенты. <span class="gl">А&nbsp;знает ли тебя индустрия?</span></h2>
+    <p class="lead rv">Выйди из кабинета на международную сцену и расширь свои возможности: зарабатывать больше, открыть своё дело, обучать других.</p>
     <ul class="fmt">
-      <li><img src="assets/tb/f-cup.webp?3" alt="Команда из четырёх мастеров пишет большой портрет на латексе, рядом оператор с камерой" width="900" height="1125" loading="lazy"><h3>Чемпионат</h3><p>Команда пишет портрет на латексе. Это один из 5 этапов.</p></li>
-      <li><img src="assets/tb/f-cam.webp?2" alt="Участница даёт интервью на съёмке" width="900" height="1125" loading="lazy"><h3>Реалити-шоу</h3><p>Камеры снимают все этапы и всё, что между ними.</p></li>
-      <li><img src="assets/tb/f-mind.webp?2" alt="Владелицы студий обсуждают бизнес за столом" width="900" height="1125" loading="lazy"><h3>Мастер-майнд</h3><p>Разбираем бизнес за одним столом с теми, кто уже вырос.</p></li>
-      <li><img src="assets/tb/f-gala.webp?2" alt="Команда-победитель с кубком на гала-ужине" width="900" height="1125" loading="lazy"><h3>Гала-ужин</h3><p>13 апреля. Награждаем и празднуем.</p></li>
+      <li><img src="assets/tb/f-cup.webp?3" alt="Команда из четырёх мастеров пишет большой портрет на латексе, рядом оператор с камерой" width="900" height="1125" loading="lazy"><h3>Championship</h3><p>5 этапов. На одном из них команда вместе пишет портрет на латексе.</p></li>
+      <li><img src="assets/tb/f-cam.webp?2" alt="Участница даёт интервью на съёмке" width="900" height="1125" loading="lazy"><h3>Reality Show</h3><p>Камеры снимают все этапы и всё, что между ними.</p></li>
+      <li><img src="assets/tb/f-mind.webp?2" alt="Владелицы студий обсуждают бизнес за столом" width="900" height="1125" loading="lazy"><h3>Mastermind</h3><p>Учимся строить бизнес и руководить им. Вживую отрабатываем со спикерами то, что было в онлайн-уроках.</p></li>
+      <li><img src="assets/tb/f-gala.webp?2" alt="Команда-победитель с кубком на Gala Dinner" width="900" height="1125" loading="lazy"><h3>Gala Dinner</h3><p>Большой праздничный вечер 13 апреля: банкет, сцена и награждение чемпионов.</p></li>
     </ul>
   </div>
 </section>
@@ -240,28 +243,28 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
   <div class="haze" aria-hidden="true"><img src="assets/tb/ua.webp" alt=""><img src="assets/tb/it.webp" alt=""><img src="assets/tb/pl.webp" alt=""><img src="assets/tb/ge.svg" alt=""><img src="assets/tb/ro.webp" alt=""><img src="assets/tb/de.webp" alt=""><img src="assets/tb/bg.webp" alt=""><img src="assets/tb/il.webp" alt=""><img src="assets/tb/cz.webp" alt=""></div>
   <img class="tp" src="assets/tb/team.webp" alt="Команда мастеров пишет портрет на террасе над Тбилиси, вокруг съёмочная группа" width="1080" height="1350" loading="lazy">
   <div class="in">
-    <h2 class="rv">Команды со всего мира<br><span class="gl">Победит одна</span></h2>
-    <p class="lead">Проходишь отбор и попадаешь в команду. В ней до 10 мастеров, 5 этапов, всё снимаем как реалити.</p>
-    <a class="btn gh" href="#bron" data-p="0">Попасть в команду</a>
+    <h2 class="rv">Одна команда<br><span class="gl">Разные таланты</span></h2>
+    <p class="lead">В команде до 10 специалистов, и у каждого своя сильная сторона. Вместе вы проходите 5 этапов, а мы снимаем это как реалити.</p>
+    <a class="btn gh" href="#bron" data-p="0">Вступить в команду</a>
     <a class="own" href="#bron" data-p="3">Готова собрать свою команду? Велком!</a>
   </div>
 </section>
 
 <section class="prize beam" id="fond">
   <picture><source media="(max-width:899px)" srcset="assets/tb/prize-m.webp"><img src="assets/tb/prize.webp" alt="Золотой кубок, корона и монеты Beauty Games в луче света" loading="lazy"></picture>
-  <div class="in"><h2 class="rv">Призовой фонд</h2><div class="big rv">€€€</div><p class="lead rv">Кубки, деньги, подарки и работа с коучами.</p></div>
+  <div class="in"><h2 class="rv">Призовой фонд</h2><div class="big rv">€€€</div><p class="lead rv">Гран-при команде-победителю: деньги и работа с коучами над своим бизнесом, которую мы тоже снимаем. Плюс кубки и подарки от спикеров и спонсоров.</p></div>
 </section>
 
 <section class="six" id="programma">
     <div class="scene" role="img" aria-label="Огромный портрет в золотой раме, за окнами Тбилиси. Команда мастеров превращает набросок в готовую картину"><picture><img src="assets/tb/day8-m.webp" alt="" width="900" height="1208" loading="lazy" draggable="false"></picture><canvas class="br"></canvas><picture><img src="assets/tb/day11-m.webp" alt="" width="900" height="1208" loading="lazy" draggable="false"></picture><picture><img src="assets/tb/day13-m.webp" alt="" width="900" height="1208" loading="lazy" draggable="false"></picture><canvas class="cf"></canvas><p class="hint" aria-hidden="true"></p></div>
-    <div class="in"><h2 class="rv">Шесть дней <span class="gl">в&nbsp;Тбилиси</span></h2><p class="lead">Никто не вылетает. До финала доходит вся команда.</p>
+    <div class="in"><h2 class="rv">Шесть дней <span class="gl">в&nbsp;Тбилиси</span></h2><p class="lead">5 этапов чемпионата.</p>
     <ol class="dd">
-      <li><b class="n">8</b><span class="ap">апреля, этап 1</span><h3>Квест и квиз</h3><p>Команды знакомятся и сразу вступают в игру</p></li>
-      <li><b class="n">9</b><span class="ap">апреля, этап 2</span><h3>PMU Art Battle</h3><p>Команда создаёт портрет на латексе. Плюс мастер-майнд по рилсам</p></li>
-      <li><b class="n">10</b><span class="ap">апреля, этап 3</span><h3>Битва гостеприимства</h3><p>Проверка на предпринимательскую жилку. Плюс мастер-майнд</p></li>
-      <li><b class="n">11</b><span class="ap">апреля, этапы 4 и 5</span><h3>Рилсы, Beauty Talks, Beauty Pitch</h3><p>Видео, переговоры и вечером защита проекта. Лига мастеров и лига руководителей. Плюс мастер-майнд</p></li>
-      <li><b class="n">12</b><span class="ap">апреля</span><h3>День отдыха</h3><p>По желанию экскурсия. Судьи считают баллы</p></li>
-      <li><b class="n">13</b><span class="ap">апреля</span><h3>Награждение и <span style="white-space:nowrap">гала-ужин</span></h3><p>Называем команду-победителя</p></li>
+      <li><b class="n">8</b><span class="ap">апреля, этап чемпионата 1</span><h3>Квест и квиз</h3><p>Команды знакомятся и сразу вступают в игру</p></li>
+      <li><b class="n">9</b><span class="ap">апреля, этап чемпионата 2</span><h3>PMU Art Battle</h3><p>Команда создаёт портрет на латексе. Плюс Mastermind 1: Reels</p></li>
+      <li><b class="n">10</b><span class="ap">апреля, этап чемпионата 3</span><h3>Званый ужин</h3><p>Проверка на предпринимательскую жилку. Плюс Mastermind 2</p></li>
+      <li><b class="n">11</b><span class="ap">апреля, этапы чемпионата 4 и 5</span><h3>Reels, Beauty Talks, Beauty Pitch</h3><p>Чемпионат рилсов, переговоры и вечером защита проекта. Лига мастеров и лига руководителей. Плюс Mastermind 3</p></li>
+      <li><b class="n">12</b><span class="ap">апреля</span><h3>Ретрит</h3><p>По желанию экскурсия</p></li>
+      <li><b class="n">13</b><span class="ap">апреля</span><h3>Gala Dinner</h3><p>Вечером награждение чемпионов</p></li>
     </ol>
     </div>
 </section>
@@ -270,16 +273,17 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
   <div class="in">
     <h2 class="rv">Сколько <span class="gl">стоит</span></h2>
     <div class="pr">
-      <div class="tk mn rv"><div class="tb"><h3>В команде</h3><b class="num">1680 €</b>
-        <p class="dl w1">До 21 января включительно. Потом дороже</p>
-        <ul><li>5 этапов чемпионата и съёмки в реалити</li><li>Мастер-майнды 9, 10 и 11 апреля</li><li>День отдыха и гала-ужин</li><li>Онлайн-библиотека уроков</li><li>Подарок: бизнес-обучение за 3000&nbsp;€</li></ul></div>
-        <div class="ts"><p class="wh"><span>Tbilisi</span><span>8–13.04.2027</span></p><a class="btn main" href="#bron" data-p="0">Пройти отбор</a></div></div>
-      <div class="tk rv"><div class="tb"><h3>VIP-гость на день</h3><b class="num">300 €</b><p>9, 10 или 11 апреля: мастер-майнды этого дня и знакомства.</p></div>
+      <div class="tk mn rv"><div class="tb"><h3>Участие в команде</h3><b class="num">1680 €</b>
+        <p>Стоимость одного участника в командных соревнованиях</p>
+        <p class="dl w1">Действует до 21 января включительно</p>
+        <ul><li>5 этапов чемпионата и съёмки в реалити</li><li>Mastermind 9, 10 и 11 апреля</li><li>Ретрит и Gala Dinner</li><li>Онлайн-библиотека уроков</li><li>В подарок онлайн бизнес-обучение</li></ul></div>
+        <div class="ts"><p class="wh"><span>Tbilisi</span><span>8–13.04.2027</span></p><a class="btn main" href="#bron" data-p="0">Участвовать</a></div></div>
+      <div class="tk rv"><div class="tb"><h3>VIP-гость, один день</h3><b class="num">300 €</b><p>9, 10 или 11 апреля на выбор: Mastermind этого дня и знакомства.</p></div>
         <div class="ts"><a class="btn gh" href="#bron" data-p="1">Приехать на день</a></div></div>
-      <div class="tk rv"><div class="tb"><h3>Один этап</h3><p>Любой этап чемпионата, без борьбы за главный приз.</p></div>
+      <div class="tk rv"><div class="tb"><h3>Отдельные этапы</h3><p>Один или несколько этапов чемпионата на выбор, кроме званого ужина. За них свои награды, за Гран-при борются только команды.</p></div>
         <div class="ts"><a class="btn gh" href="#bron" data-p="2">Узнать цену</a></div></div>
     </div>
-    <p class="note">Предоплата 100 €, остальное частями до 8 апреля. Гала-ужин для гостей +250 €.<br><b>Не входит в цену:</b> перелёт, страховка, жильё, питание, трансфер и экскурсия.</p>
+    <p class="note">Бронь 100 €, остальное тремя платежами до 8 апреля. Gala Dinner отдельно: 250 €.<br><b>Не входит в цену:</b> перелёт, страховка, жильё, питание, трансфер и экскурсия.</p>
   </div>
 </section>
 
@@ -293,16 +297,16 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
 <section id="faq" class="faq">
   <div class="in"><h2 class="rv">Вопросы</h2><div class="fq">
       <h3>Участие</h3>
-      <details><summary>Кто может попасть в команду?</summary><p>Мастера перманентного макияжа и косметологи. Если у тебя своя студия или школа в этих направлениях, тоже подавай анкету.</p></details>
-      <details><summary>Я косметолог. Что мне делать на чемпионате?</summary><p>Четыре этапа из пяти не про перманент: квест и квиз, гостеприимство, рилсы, переговоры. Портрет на латексе команда сдаёт вместе, одной работой.</p></details>
-      <details><summary>У меня нет команды. Можно?</summary><p>Да. Пройдёшь отбор, и мы познакомим тебя с командой.</p></details>
-      <details><summary>А если меня не возьмут?</summary><p>Ты ничего не теряешь: предоплату берём только после ответа «Ты в команде!». Можно приехать гостьей на день или на один этап.</p></details>
+      <details><summary>Кто может попасть в команду?</summary><p>Мастера перманентного макияжа и косметологи. Если у тебя своя студия или школа в этих направлениях, тоже подавай заявку.</p></details>
+      <details><summary>Я косметолог. Что мне делать на чемпионате?</summary><p>Для косметологов есть онлайн-чемпионат по губам с индивидуальным зачётом: делаешь работу у себя и присылаешь фото. Какие нужны ракурсы, подскажем после заявки.</p></details>
+      <details><summary>У меня нет команды. Можно?</summary><p>Да. Оставь заявку, и мы познакомим тебя с командой.</p></details>
+      <details><summary>Можно участвовать без команды?</summary><p>Да, в отдельных этапах: портрет, рилсы, переговоры. За них есть свои награды, но Гран-при получает только команда. Стоимость пришлём после заявки.</p></details>
       <details><summary>Кто судит?</summary><p>Коучи, которые ведут обучение, и приглашённые судьи. Имена объявляем на этой странице поэтапно. За рилсы голосуют ещё и зрители.</p></details>
       <details><summary>Меня будут снимать?</summary><p>Да, если ты в команде: снимаем этапы, подготовку и интервью для реалити. Гости могут попасть в общие планы.</p></details>
       <h3>Деньги</h3>
-      <details><summary>Как оплатить?</summary><p>Сначала 100 €: реквизиты пришлём после ответа «Ты в команде!». Остальное можно платить частями до 8 апреля.</p></details>
-      <details><summary>Сколько ещё взять с собой?</summary><p>Отдельно оплачиваешь билеты, страховку, жильё, питание и трансфер. Гала-ужин для участниц команды уже в цене.</p></details>
-      <details><summary>Что если я не смогу поехать?</summary><p>Бронь не возвращаем, но её можно перенести на следующий сезон или передать другому человеку. Если событие отменим мы, вернём деньги или перенесём участие, как тебе удобнее.</p></details>
+      <details><summary>Как оплатить?</summary><p>Сначала бронь 100 €, одинаковая для всех: реквизиты пришлём после заявки. Остальное делим на три платежа: в январе, в марте и до 8 апреля.</p></details>
+      <details><summary>Сколько ещё взять с собой?</summary><p>Отдельно оплачиваешь билеты, страховку, жильё, питание и трансфер. Gala Dinner уже входит в участие в команде, остальным 250 €.</p></details>
+      <details><summary>Что если я не смогу поехать?</summary><p>Бронь не возвращаем, но её можно перенести на следующий сезон или передать другому человеку. Если помешает форс-мажор, перенесём событие или вернём деньги по условиям оферты.</p></details>
       <h3>Поездка</h3>
       <details><summary>Где всё проходит?</summary><p>В Тбилиси. Адрес площадки пришлём участницам заранее. Жильё лучше выбирать после этого, чтобы жить рядом.</p></details>
       <details><summary>Нужны виза и страховка?</summary><p>Граждане Украины, стран ЕС и Израиля въезжают в Грузию без визы. Медицинская страховка обязательна: на весь срок поездки, с покрытием от 30 000 лари, на английском или грузинском. Перед вылетом проверь правила ещё раз.</p></details>
@@ -314,12 +318,12 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
 <section class="form" id="bron">
   <div class="in">
     <div class="lh"><h2 class="sl rv">Твоя профессия.<br>Твоя команда.<br><span class="gl">Твоя игра.</span></h2>
-    <ol class="st tm"><li><span class="md"><img class="ic" src="assets/tb/ic/note.webp?2" alt="" width="600" height="600" loading="lazy"></span>Заполни анкету за 2 минуты</li><li><span class="md"><img class="ic" src="assets/tb/ic/flag.webp?2" alt="" width="600" height="600" loading="lazy"></span>Дождись ответа «Ты в команде!»</li><li><span class="md"><img class="ic" src="assets/tb/ic/ticket.webp?2" alt="" width="600" height="600" loading="lazy"></span>Внеси 100 € и закрепи место</li></ol></div>
-    <div class="card lt"><div class="hd"><div><h3 class="ch" id="f-h">Анкета в команду</h3>
-    <p id="f-t" class="ft">Две минуты. Ответит команда Beauty Games.</p></div><img class="ic" src="assets/tb/ic/note.webp?2" alt="" width="600" height="600" loading="lazy"></div>
+    <ol class="st tm"><li><span class="md"><img class="ic" src="assets/tb/ic/note.webp?2" alt="" width="600" height="600" loading="lazy"></span>Оставь заявку</li><li><span class="md"><img class="ic" src="assets/tb/ic/flag.webp?2" alt="" width="600" height="600" loading="lazy"></span>Получи реквизиты</li><li><span class="md"><img class="ic" src="assets/tb/ic/ticket.webp?2" alt="" width="600" height="600" loading="lazy"></span>Внеси бронь 100 € и закрепи место</li></ol></div>
+    <div class="card lt"><div class="hd"><div><h3 class="ch" id="f-h">Заявка в команду</h3>
+    <p id="f-t" class="ft">Пришлём реквизиты для брони 100 €, а после неё позвонит менеджер.</p></div><img class="ic" src="assets/tb/ic/note.webp?2" alt="" width="600" height="600" loading="lazy"></div>
     <form id="f" novalidate>
       <div class="fields">
-        <label for="f-pkg">Как хочешь поехать</label><select id="f-pkg" name="package"><option>Выступать в команде, 1680 €</option><option>VIP-гость на день, 300 €</option><option>Один этап чемпионата</option><option>Хочу собрать свою команду</option></select>
+        <label for="f-pkg">Как хочешь поехать</label><select id="f-pkg" name="package"><option>Выступать в команде, 1680 €</option><option>VIP-гость, один день, 300 €</option><option>Отдельные этапы чемпионата</option><option>Хочу собрать свою команду</option><option>Gala Dinner, 250 €</option></select>
         <div class="two">
           <div><label for="f-name">Имя</label><input id="f-name" name="name" required autocomplete="name"></div>
           <div><label for="f-contact">Телефон или Telegram</label><input id="f-contact" name="contact" required placeholder="+48… или @username"></div>
@@ -331,13 +335,12 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
             <div><label for="f-exp">Опыт</label><select id="f-exp" name="experience"><option value="">Выбери</option><option>Меньше года</option><option>1–3 года</option><option>4–7 лет</option><option>Больше 7 лет</option></select></div>
           </div>
           <label for="f-ig">Instagram с работами</label><input id="f-ig" name="instagram" placeholder="@username" autocapitalize="none">
-          <label for="f-why">Почему в команду нужно взять именно тебя?</label><textarea id="f-why" name="why" rows="3" placeholder="Твоя сильная сторона: руки, продажи, переговоры, съёмка…"></textarea>
         </div>
         <label for="f-cur">Кто пригласил (если есть)</label><input id="f-cur" name="curator">
         <input class="hp" name="bot" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="err" role="alert"></p>
-        <button class="btn" type="submit" id="f-b">Отправить анкету</button>
-        <p class="fine"><span id="f-n">Предоплата 100 € только после ответа «Ты в команде!».</span> Отправляя форму, ты соглашаешься с <a href="oferta.html">офертой</a> и <a href="privacy.html">политикой конфиденциальности</a>.</p>
+        <button class="btn" type="submit" id="f-b">Отправить заявку</button>
+        <p class="fine"><span id="f-n">Бронь после заявки: 100 €.</span> Отправляя форму, ты соглашаешься с <a href="oferta.html">офертой</a> и <a href="privacy.html">политикой конфиденциальности</a>.</p>
       </div>
       <div class="ok" tabindex="-1"><h3></h3><p></p></div>
     </form></div>
@@ -350,7 +353,7 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
   <a href="tel:+380676311431">+38 (067) 631-14-31</a> · <a href="mailto:beautygames.pro@gmail.com">beautygames.pro@gmail.com</a> · <a href="oferta.html">Оферта</a> · <a href="privacy.html">Конфиденциальность</a>
 </footer>
 
-<div class="fix" id="fix"><a class="btn" href="#bron" data-p="0">Пройти отбор</a></div>
+<div class="fix" id="fix"><a class="btn" href="#bron" data-p="0">Участвовать</a></div>
 
 <script src="pixel.js"></script>
 <script src="leads.js"></script>
@@ -461,16 +464,13 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
   if (Date.now() > Date.parse('2027-01-21T23:59:59+02:00')) document.querySelectorAll('.w1').forEach(e => e.remove());
 
 
-  // Анкета в сборную или обычная заявка: зависит от того, как человек хочет поехать
+  // Команде нужны ещё профессия и опыт, остальным хватает короткой заявки
   const pkg = document.getElementById('f-pkg'), isTeam = () => pkg.selectedIndex === 0 || pkg.selectedIndex === 3;
   const txt = (id, t) => { document.getElementById(id).textContent = t; };
   const mode = () => {
     const t = isTeam();
     document.querySelectorAll('.tm').forEach(e => { e.hidden = !t; });
-    txt('f-h', t ? 'Анкета в команду' : 'Занять место');
-    txt('f-t', t ? 'Две минуты. Ответит команда Beauty Games.' : 'Пришлём реквизиты для предоплаты 100 €, а после неё позвонит менеджер.');
-    txt('f-b', t ? 'Отправить анкету' : 'Занять место');
-    txt('f-n', t ? 'Предоплата 100 € только после ответа «Ты в команде!».' : 'Предоплата после заявки: 100 €.');
+    txt('f-h', t ? 'Заявка в команду' : 'Занять место');
   };
   pkg.addEventListener('change', mode); mode();
   document.querySelectorAll('[data-p]').forEach(a => a.addEventListener('click', () => { pkg.selectedIndex = +a.dataset.p; mode(); }));
@@ -492,13 +492,13 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
     if (miss) { miss.focus(); return; }
     const b = f.querySelector('button'); const label = b.textContent; b.disabled = true; b.textContent = 'Отправляем…';
     const data = { name: E.name.value, contact: E.contact.value, place: E.place.value,
-                   package: t ? 'ОТБОР, команда: ' + E.place.value + ' · ' + E.package.value + ' · реквизиты только после «Ты в команде!»' : E.package.value + ' · предоплата 100 €, прислать реквизиты',
+                   package: (t ? 'КОМАНДА, ' + E.place.value + ' · ' : '') + E.package.value + ' · бронь 100 €, прислать реквизиты',
                    curator: E.curator.value, source: 'Тбилиси 2027, страница события', page: 'tbilisi' };
-    if (t) Object.assign(data, { team: E.place.value, direction: E.direction.value, experience: E.experience.value, instagram: E.instagram.value, why: E.why.value });
+    if (t) Object.assign(data, { team: E.place.value, direction: E.direction.value, experience: E.experience.value, instagram: E.instagram.value });
     const done = () => {
       const ok = f.querySelector('.ok');
-      ok.querySelector('h3').textContent = t ? 'Анкета у нас!' : 'Заявка у нас';
-      ok.querySelector('p').textContent = t ? 'Команда Beauty Games посмотрит её и ответит. Жди: «Ты в команде!» После этого пришлём реквизиты для предоплаты 100 €.' : 'В течение дня пришлём реквизиты для предоплаты. Когда оплата придёт, место закреплено за тобой, и менеджер позвонит.';
+      ok.querySelector('h3').textContent = 'Заявка у нас!';
+      ok.querySelector('p').textContent = 'В течение дня пришлём реквизиты для брони 100 €. Когда оплата придёт, место закреплено за тобой, и менеджер позвонит.';
       f.querySelector('.fields').style.display = 'none'; document.getElementById('f-t').hidden = true; ok.style.display = 'block'; ok.focus({ preventScroll: true }); bron.scrollIntoView();
     };
     (window.bgSendLead ? window.bgSendLead('participant', data) : Promise.reject()).then(done, () => {
