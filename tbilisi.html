@@ -93,6 +93,7 @@ h1 .i{font-size:.4em;letter-spacing:.565em;line-height:1.15;margin-bottom:.14em;
 .tg b{font-weight:600;font-size:15px}.tg span{color:var(--gold);transition:color .3s}
 .tg button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,#4d0a22,#8a1236 55%,#c4005c);clip-path:circle(0 at var(--cx,50%) var(--cy,50%));transition:clip-path .6s cubic-bezier(.16,1,.3,1)}
 .tg [aria-pressed=true]{border-color:#0000}.tg [aria-pressed=true]:before{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}.tg [aria-pressed=true] span{color:#fff4e6}
+.th{margin-top:10px;color:#ded4c8;line-height:1.45}.tg b{padding-right:30px}.tg button:after{content:"";position:absolute;right:12px;top:12px;width:20px;height:20px;border:1px solid #f3e9da80;background:center/14px no-repeat}.tg [aria-pressed=true]:after{border-color:#fff4e6;background-color:#fff4e6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%238a1236' stroke-width='2.4'%3E%3Cpath d='M2 7.5l3.5 3.5L12 3.5'/%3E%3C/svg%3E")}
 .tr{margin-top:16px;min-height:3em;color:#ded4c8;line-height:1.45}
 .own{display:inline-block;margin-top:20px;text-underline-offset:5px}
 
@@ -266,11 +267,12 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
     <h2 class="rv">Одна команда<br><span class="gl">Разные таланты</span></h2>
     <p class="lead">В команде до 10 специалистов, и у каждого своя сильная сторона. Вместе вы проходите 5 этапов, а мы снимаем это как реалити.</p>
     <div class="ta" role="group" aria-labelledby="ta-h">
-      <h3 id="ta-h">В чём сильна ты?</h3>
-      <div class="tg"><button type="button" aria-pressed="false"><b>Рисую и чувствую цвет</b><span>9 апреля, PMU Art Battle</span></button><button type="button" aria-pressed="false"><b>Снимаю рилсы</b><span>11 апреля, Reels</span></button><button type="button" aria-pressed="false"><b>Умею договариваться</b><span>11 апреля, Beauty Talks</span></button><button type="button" aria-pressed="false"><b>Думаю про бизнес</b><span>11 апреля, Beauty Pitch</span></button><button type="button" aria-pressed="false"><b>Умею принимать гостей</b><span>10 апреля, Званый ужин</span></button><button type="button" aria-pressed="false"><b>Быстро соображаю</b><span>8 апреля, Квест и квиз</span></button></div>
-      <p class="tr" role="status">Нажми на свои сильные стороны и увидишь, где ты пригодишься команде.</p>
+      <h3 id="ta-h">Что у тебя получается лучше всего?</h3>
+      <p class="th">На каждом этапе нужен свой навык. Отметь свои, и мы увидим их в твоей заявке.</p>
+      <div class="tg"><button type="button" aria-pressed="false"><b>Рисовать портрет</b><span>PMU Art Battle, 9&nbsp;апреля</span></button><button type="button" aria-pressed="false"><b>Снимать рилсы</b><span>Reels, 11&nbsp;апреля</span></button><button type="button" aria-pressed="false"><b>Вести переговоры</b><span>Beauty Talks, 11&nbsp;апреля</span></button><button type="button" aria-pressed="false"><b>Защищать бизнес-проект</b><span>Beauty Pitch, 11&nbsp;апреля</span></button><button type="button" aria-pressed="false"><b>Принимать гостей</b><span>Званый ужин, 10&nbsp;апреля</span></button><button type="button" aria-pressed="false"><b>Решать загадки</b><span>Квест и квиз, 8&nbsp;апреля</span></button></div>
+      <p class="tr" role="status">Можно выбрать несколько.</p>
     </div>
-    <a class="btn gh" href="#bron" data-p="0">Вступить в команду</a>
+    <a class="btn gh" id="tj" href="#bron" data-p="0">Вступить в команду</a>
     <a class="own" href="#bron" data-p="3">Готова собрать свою команду? Велком!</a>
   </div>
 </section>
@@ -506,8 +508,9 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
     const q = b.getBoundingClientRect();
     b.style.setProperty('--cx', (e.detail ? e.clientX - q.left : q.width / 2) + 'px'); b.style.setProperty('--cy', (e.detail ? e.clientY - q.top : q.height / 2) + 'px');
     b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
-    const n = picked().length;
-    document.querySelector('.tr').textContent = !n ? 'Нажми на свои сильные стороны и увидишь, где ты пригодишься команде.' : n === 6 ? 'Шесть из шести! Тебе пора собирать свою команду.' : 'Твоих сильных сторон: ' + n + ' из 6. Остальное закроет команда.';
+    const s = [...document.querySelectorAll('.tg [aria-pressed=true] span')].map(x => x.textContent.split(',')[0]);
+    document.querySelector('.tr').textContent = !s.length ? 'Можно выбрать несколько.' : s.length === 1 ? 'Твой этап: ' + s[0] + '. На остальных поможет команда.' : 'Твои этапы: ' + s.join(', ') + (s.length < 6 ? '. На остальных поможет команда.' : '. Тебе пора собирать свою команду!');
+    document.getElementById('tj').textContent = s.length ? 'Подать заявку с моим выбором' : 'Вступить в команду';
   }));
 
   // Билет: блик под пальцем, корешок отрывается по нажатию
@@ -593,7 +596,7 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
     if (miss) { miss.focus(); return; }
     const b = f.querySelector('button'); const label = b.textContent; b.disabled = true; b.textContent = 'Отправляем…';
     const data = { name: E.name.value, contact: E.contact.value, place: E.place.value,
-                   package: (t ? 'КОМАНДА, ' + E.place.value + ' · ' : '') + E.package.value + (picked().length ? ' · сильна в: ' + picked().join(', ').toLowerCase() : '') + ' · бронь 100 €, прислать реквизиты',
+                   package: (t ? 'КОМАНДА, ' + E.place.value + ' · ' : '') + E.package.value + (picked().length ? ' · лучше всего получается: ' + picked().join(', ').toLowerCase() : '') + ' · бронь 100 €, прислать реквизиты',
                    curator: E.curator.value, source: 'Тбилиси 2027, страница события', page: 'tbilisi' };
     if (t) Object.assign(data, { team: E.place.value, direction: E.direction.value, experience: E.experience.value, instagram: E.instagram.value });
     const done = () => {
