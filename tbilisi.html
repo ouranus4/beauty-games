@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>International Beauty Championship. Tbilisi, April 8–13, 2027 | Beauty Games by Verbova Iryna</title>
-<link rel="preload" as="image" href="assets/tb/hero-live.webp">
+<link rel="preload" as="image" href="assets/tb/hero-live2.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bebas-bold.woff2" crossorigin>
 <meta name="description" content="Международный чемпионат по перманенту и бизнесу в формате реалити-шоу для мастеров перманента и косметологов. Тбилиси, 8–13 апреля 2027. Beauty Games by Verbova Iryna.">
 <meta property="og:type" content="website">
@@ -200,7 +200,7 @@ h1{--f1:min((min(53.7vw,72vw - 32.5vh) - 3.5vw)/4.42,23.6vh,(max(100vh,520px) - 
 .stage:after{background:linear-gradient(#0c0a0db3,#0c0a0d00 18%),linear-gradient(#0c0a0d00 82%,#0c0a0d)}
 .txt{bottom:6.5vh;right:auto}}
 @media(prefers-reduced-motion:no-preference){
-.set>*{animation:dawn 1.4s ease-out both,near 16s ease-in-out 1.4s infinite alternate}@keyframes dawn{from{filter:brightness(.25)}to{filter:none}}@keyframes near{to{transform:scale(1.07)}}
+.set>*{animation:dawn 1.4s ease-out both}@keyframes dawn{from{filter:brightness(.25)}to{filter:none}}
 h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{animation-delay:.1s}h1 span:nth-child(2) b{animation-delay:.2s}h1 span:nth-child(3) b{animation-delay:.3s}@keyframes rise{from{transform:translateY(108%)}to{transform:none}}
 .txt>*{animation:in 1s ease-out both .4s}.txt>:nth-child(2){animation-delay:.48s}.txt>:nth-child(3){animation-delay:.56s}.txt>:nth-child(4){animation-delay:.64s}.top{animation:in 1s ease-out both .3s}@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .js .beam:before{opacity:0}.js .beam.lit:before{opacity:1;animation:fallin 1.5s cubic-bezier(.3,.6,.2,1)}@keyframes fallin{from{opacity:0;clip-path:inset(0 0 100% 0)}25%{opacity:1}to{clip-path:inset(0)}}
@@ -215,7 +215,7 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
 <body>
 
 <header class="hero" id="top">
-  <div class="stage"><div class="set"><picture><img src="assets/tb/hero-live.webp" alt="Команда мастеров выполняет большой портрет на латексе на террасе над Тбилиси, рядом операторы с камерами" width="1080" height="1920" fetchpriority="high"></picture><video id="hv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="stage"><div class="set"><picture><img src="assets/tb/hero-live2.webp" alt="Команда мастеров выполняет большой портрет на латексе на террасе над Тбилиси, рядом операторы с камерами" width="1080" height="1920" fetchpriority="high"></picture><video id="hv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
     <div class="ttl"><h1><span class="i"><b>International</b></span> <span><b>Beauty</b></span> <span><b>Championship</b></span></h1></div></div>
   <div class="top"><img src="assets/logo-horizontal.svg" alt="Beauty Games by Verbova Iryna" width="576" height="81"><nav><a href="#programma">Программа</a><a href="#sudi">Судьи</a><a href="#ibv">Фото</a><a href="#irina">Организатор</a><a href="#uchastie">Цена</a><a href="#faq">Вопросы</a></nav></div>
   <div class="txt">
@@ -427,7 +427,7 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
   const hv = document.getElementById('hv');
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
     hv.addEventListener('timeupdate', () => { if (hv.currentTime > .1) hv.classList.add('on'); });
-    hv.src = 'assets/video/hero-live.mp4';
+    hv.src = 'assets/video/hero-live2.mp4';
     new IntersectionObserver(e => { if (e[0].isIntersecting) hv.play().catch(() => {}); else hv.pause(); }).observe(hv);
   }
   // Блоки выезжают при прокрутке
