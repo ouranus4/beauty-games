@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>International Beauty Championship. Tbilisi, April 8–13, 2027 | Beauty Games by Verbova Iryna</title>
-<link rel="preload" as="image" href="assets/tb/hero-live2.webp">
+<link rel="preload" as="image" href="assets/tb/hero-live3.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bebas-bold.woff2" crossorigin>
 <meta name="description" content="Международный чемпионат по перманенту и бизнесу в формате реалити-шоу для мастеров перманента и косметологов. Тбилиси, 8–13 апреля 2027. Beauty Games by Verbova Iryna.">
 <meta property="og:type" content="website">
@@ -193,6 +193,7 @@ section{padding:120px 0}.fix.show{display:none}footer{padding-bottom:50px}
 .faq .in{display:grid;grid-template-columns:1fr 1.4fr;gap:5vw}.fq{margin-top:0}
 .form .in{display:grid;grid-template-columns:1fr 1.05fr;gap:0 5vw;align-items:start}.form .lh{position:sticky;top:60px}.card{padding:48px}.two{grid-template-columns:1fr 1fr}.card .ch{font-size:48px}
 }
+@media(max-aspect-ratio:3/4){.set{top:-7vh;bottom:7vh}}
 @media(min-aspect-ratio:1/1){
 .hero{--pad:3.5vw}.set{left:auto;width:max(54vw,64vh);-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}.stage :is(img,video){object-position:50% 74%}h1 .i{letter-spacing:.44em}
 /* последнее значение: чтобы название не налезало на дату в невысоком окне */
@@ -215,7 +216,7 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
 <body>
 
 <header class="hero" id="top">
-  <div class="stage"><div class="set"><picture><img src="assets/tb/hero-live2.webp" alt="Команда мастеров выполняет большой портрет на латексе на террасе над Тбилиси, рядом операторы с камерами" width="1080" height="1920" fetchpriority="high"></picture><video id="hv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="stage"><div class="set"><picture><img src="assets/tb/hero-live3.webp" alt="Команда мастеров выполняет большой портрет на латексе на террасе над Тбилиси, рядом операторы с камерами" width="1080" height="1920" fetchpriority="high"></picture><video id="hv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
     <div class="ttl"><h1><span class="i"><b>International</b></span> <span><b>Beauty</b></span> <span><b>Championship</b></span></h1></div></div>
   <div class="top"><img src="assets/logo-horizontal.svg" alt="Beauty Games by Verbova Iryna" width="576" height="81"><nav><a href="#programma">Программа</a><a href="#sudi">Судьи</a><a href="#ibv">Фото</a><a href="#irina">Организатор</a><a href="#uchastie">Цена</a><a href="#faq">Вопросы</a></nav></div>
   <div class="txt">
@@ -427,7 +428,7 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
   const hv = document.getElementById('hv');
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
     hv.addEventListener('timeupdate', () => { if (hv.currentTime > .1) hv.classList.add('on'); });
-    hv.src = 'assets/video/hero-live2.mp4';
+    hv.src = 'assets/video/hero-live3.mp4';
     new IntersectionObserver(e => { if (e[0].isIntersecting) hv.play().catch(() => {}); else hv.pause(); }).observe(hv);
   }
   // Блоки выезжают при прокрутке
