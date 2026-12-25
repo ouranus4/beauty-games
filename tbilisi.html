@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>International Beauty Championship. Tbilisi, April 8–13, 2027 | Beauty Games by Verbova Iryna</title>
-<link rel="preload" as="image" href="assets/tb/face-m.webp" media="(max-aspect-ratio:1/1)"><link rel="preload" as="image" href="assets/tb/face.webp" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="assets/tb/hero-live.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bebas-bold.woff2" crossorigin>
 <meta name="description" content="Международный чемпионат по перманенту и бизнесу в формате реалити-шоу для мастеров перманента и косметологов. Тбилиси, 8–13 апреля 2027. Beauty Games by Verbova Iryna.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="International Beauty Championship. Tbilisi, April 8–13, 2027">
 <meta property="og:description" content="Чемпионат по перманенту и бизнесу в формате реалити-шоу для мастеров перманента и косметологов. Beauty Games by Verbova Iryna">
 <meta property="og:url" content="https://beauty-games.pro/tbilisi">
-<meta property="og:image" content="https://beauty-games.pro/assets/tb/og-2212d.jpg">
+<meta property="og:image" content="https://beauty-games.pro/assets/tb/og-live.jpg">
 <meta name="theme-color" content="#0c0a0d">
 <link rel="icon" href="assets/logo-emblem.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,16 +50,14 @@ section{padding:84px 0;position:relative}
 .ic{display:block;width:100%;height:auto;aspect-ratio:1}
 .md{display:block;flex:none;width:84px;height:84px;background:#ece1d0;overflow:hidden;padding:8px;isolation:isolate}
 
-/* Первый экран: название стоит между небом и лицом. Маска .ttl и картинка лежат в одной рамке .stage, поэтому совпадают при любом размере */
-.hero{height:100svh;min-height:520px;position:relative;overflow:hidden;isolation:isolate;padding:0;background:#17151d;--m:url(assets/tb/face-m-mask.webp);--x:64%;--y:0%}
-.stage{position:absolute;inset:0 0 -11%}
-.stage :is(img,video,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x) var(--y)}
-.stage :is(video,canvas){opacity:0;transition:opacity 1.2s}.stage :is(video,canvas).on{opacity:1}
-.ttl{position:absolute;inset:0;-webkit-mask:var(--m) var(--x) var(--y)/cover no-repeat;mask:var(--m) var(--x) var(--y)/cover no-repeat}
+/* Первый экран: команда над Тбилиси. На телефоне фото во весь экран, на компьютере справа, слева текст на тёмном */
+.hero{height:100svh;min-height:520px;position:relative;overflow:hidden;isolation:isolate;padding:0;background:#0c0a0d}
+.stage,.set,.set>*,.ttl{position:absolute;inset:0}.set{overflow:hidden}
+.set>*{width:100%;height:100%;transform-origin:50% 42%}.stage :is(img,video){width:100%;height:100%;object-fit:cover;object-position:50% 60%}.set video{opacity:0;transition:opacity .6s}.set .on{opacity:1}
 h1{--f1:min(18.9vw,(max(25.3svh,40.5vw) - 78px)/1.85);position:absolute;left:var(--pad);top:78px;font-size:var(--f1);line-height:.86;color:#f6ead8}
 h1 span{display:block;overflow:hidden;padding-top:.05em;margin-top:-.05em}h1 b{display:block;font-weight:700}
 h1 .i{font-size:.4em;letter-spacing:.565em;line-height:1.15;margin-bottom:.14em;white-space:nowrap}
-.ttl{z-index:2}.stage:after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:max(100svh,520px);background:linear-gradient(#0c0a0d8c,#0c0a0d00 13%),linear-gradient(#0c0a0d00 66%,#0c0a0dcc 80%,#0c0a0d 97%)}
+.ttl{z-index:2}.stage:after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:max(100svh,520px);background:linear-gradient(#0c0a0df2,#0c0a0dc4 18%,#0c0a0d00 38%),linear-gradient(#0c0a0d00 54%,#0c0a0ddb 73%,#0c0a0d 90%)}
 .top{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad)}
 .top img{width:min(62vw,250px)}.top nav{display:none}
 .txt{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:max(22px,env(safe-area-inset-bottom))}
@@ -117,8 +115,10 @@ h1 .i{font-size:.4em;letter-spacing:.565em;line-height:1.15;margin-bottom:.14em;
 .dd .n{grid-row:1/4;font:700 58px/.9 var(--h);color:var(--gold)}.ap{font-size:var(--f5);line-height:1.3;color:var(--gold)}
 .dd>li:nth-child(n+3) .n{margin-left:-3px}.dd h3{margin-top:5px;font-size:27px}.dd p{grid-column:2;margin-top:6px;font-size:16px;color:var(--s)}
 .cost{margin:-8px 0 16px;color:#e6dccf}.cost b{font:700 24px/1 var(--h);color:var(--gold);margin-right:4px}
-.jd{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}.jd h3{font-size:30px}.jd ul{list-style:none;margin:14px 0 0;padding:0}.jd li{padding:10px 0;font-size:16px;line-height:1.45;color:var(--s)}.jd li b{font-weight:600;color:var(--w)}
-.ev{grid-column:2;margin-top:16px}.ev h4{margin:0;font:600 15px/1.3 var(--t);color:var(--gold)}.ev ul{list-style:none;margin:8px 0 0;padding:0}.ev ul li{display:block;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--s)}.ev li b{font-weight:600;color:var(--w)}
+.kr{background:#0c0a0d;padding:72px 0}.kr dl{margin:26px 0 0}.kr dl div{padding:16px 0;border-top:1px solid var(--line)}.kr dt{font:700 24px/1.1 var(--h);color:var(--gold)}.kr dd{margin:6px 0 0;line-height:1.45}
+.ju{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}.ju li{background:#fbf6ee;padding:22px}.ju h3{font-size:27px}.ju p{margin-top:8px;line-height:1.4}.ju span{display:block;margin-top:14px;font-weight:600;color:#8a1236}
+.ev{margin-top:44px}.ev h3{font-size:27px}.ev ul{list-style:none;margin:12px 0 0;padding:0}.ev li{padding:12px 0;border-top:1px solid #1a141833;line-height:1.45}.ev li b{font-weight:600}
+.py{display:grid;gap:34px;margin-top:44px}.py h3{font-size:27px}.py ol,.py ul{margin:12px 0 0;padding-left:20px;line-height:1.45}.py li{padding:5px 0}
 
 .spk{overflow:hidden}
 .drf{display:inline-block;margin-top:22px;padding:8px 12px;background:var(--gold);color:var(--k);font-size:var(--f5);font-weight:600}
@@ -172,7 +172,8 @@ footer{padding:44px var(--pad) 110px;font-size:13px;color:#9b9189;line-height:1.
 .fix{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none}.fix{padding:0 12px calc(12px + env(safe-area-inset-bottom))}.fix .btn{box-shadow:0 8px 30px #0008}.fix.show{display:block}
 
 @media(max-width:350px){.fmt h3{font-size:22px}.top img{width:200px}}
-@media(max-height:760px) and (max-aspect-ratio:1/1){.stage{bottom:-22%}h1{--f1:min(18.9vw,(max(27.8svh,40.5vw) - 62px)/1.72);top:62px}.who{margin:6px 0 12px;font-size:15px}.date{font-size:26px}}
+@media(max-aspect-ratio:11/20){.stage :is(img,video){object-position:50% 50%}}
+@media(max-height:760px) and (max-aspect-ratio:1/1){h1{--f1:min(18.9vw,(max(27.8svh,40.5vw) - 62px)/1.72);top:62px}.who{margin:6px 0 12px;font-size:15px}.date{font-size:26px}}
 @media(min-width:900px){
 section{padding:120px 0}.fix.show{display:none}footer{padding-bottom:50px}
 .top{padding-top:30px}.top img{width:290px}.top nav{display:flex;gap:34px;font-size:var(--f5);font-weight:500;color:#fff}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
@@ -180,6 +181,7 @@ section{padding:120px 0}.fix.show{display:none}footer{padding-bottom:50px}
 .real{padding-bottom:120px}.hall{height:min(66vw,92vh);object-fit:cover;object-position:50% 45%;-webkit-mask:linear-gradient(#0000,#000 14%,#000 50%,#0000 94%);mask:linear-gradient(#0000,#000 14%,#000 50%,#0000 94%)}.real .in{margin-top:-90px}.fact{grid-template-columns:auto auto;justify-content:start;gap:70px;margin-top:40px}.fact dt{font-size:84px}.fact dd{font-size:17px}
 .ibs{margin:60px 0 0}.sc{aspect-ratio:16/9;max-height:78vh;width:100%}.sb{padding:0;gap:14px;grid-template-columns:repeat(4,1fr)}.sb button{font-size:32px;padding:24px 0 14px}.sb button:hover{color:var(--w)}.fl{gap:12px;margin-top:44px}.fl img{height:min(30vw,440px)}.fl button:hover img{transform:scale(1.04)}
 .irina .who2{display:grid;grid-template-columns:43vw 1fr;align-items:center}.art .tx{padding:110px var(--pad)}.art h2{max-width:9em}.fmt{grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}.fmt h3{font-size:32px;margin-top:20px}.fmt p{font-size:16px}
+.kr{padding:110px 0}.kr dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:44px}.kr dl div{padding:24px 0 34px}.kr dt{font-size:30px}.ju{grid-template-columns:repeat(3,1fr);gap:20px}.ju li{padding:28px}.ev ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.py{grid-template-columns:1fr 1fr;gap:48px}
 .six{padding:120px var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}.six .in{padding:0;order:-1}.scene{position:sticky;top:40px;max-height:calc(100vh - 80px);width:100%}.scene{-webkit-mask:none;mask:none}.dd>li{grid-template-columns:90px 1fr}.dd .n{font-size:76px}.dd h3{font-size:32px}
 .teams{padding:190px 0;min-height:min(62vw,940px);display:flex;align-items:center}.teams .in{width:100%;position:relative;z-index:1}.teams .in>*{max-width:48%}.tp{position:absolute;right:0;top:0;width:50%;height:100%;margin:0;object-fit:cover;object-position:50% 60%;-webkit-mask:linear-gradient(90deg,#0000,#000 32%);mask:linear-gradient(90deg,#0000,#000 32%)}.haze{filter:blur(46px) saturate(.6);opacity:.42}
 .prize{padding:0;min-height:100vh;display:flex;align-items:center}.prize picture{position:absolute;inset:0;z-index:-1}.prize picture img{height:100%;object-fit:cover;object-position:78% 50%}.prize .in{margin:0;width:100%}.prize h2{max-width:4em}.big{font-size:min(16vw,250px);margin-top:34px}
@@ -192,15 +194,14 @@ section{padding:120px 0}.fix.show{display:none}footer{padding-bottom:50px}
 .form .in{display:grid;grid-template-columns:1fr 1.05fr;gap:0 5vw;align-items:start}.form .lh{position:sticky;top:60px}.card{padding:48px}.two{grid-template-columns:1fr 1fr}.card .ch{font-size:48px}
 }
 @media(min-aspect-ratio:1/1){
-/* край лица: 53.7% ширины, а если экран уже 16:9, то 72vw - 32.5vh */
-.hero{--pad:3.5vw;--m:url(assets/tb/face-mask.webp);--x:72%;--y:22%}.stage{inset:0}h1 .i{letter-spacing:.44em}
+.hero{--pad:3.5vw}.set{left:auto;width:max(54vw,64vh);-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}.stage :is(img,video){object-position:50% 74%}h1 .i{letter-spacing:.44em}
 /* последнее значение: чтобы название не налезало на дату в невысоком окне */
 h1{--f1:min((min(53.7vw,72vw - 32.5vh) - 3.5vw)/4.42,23.6vh,(max(100vh,520px) - 6.5vh - max(94px,12.5vh) - 250px)/2.24);top:max(94px,12.5vh)}
-.stage:after{background:linear-gradient(#0c0a0d99,#0c0a0d00 16%),linear-gradient(75deg,#0c0a0de6 4%,#0c0a0d8c 24%,#0c0a0d00 46%),linear-gradient(#0c0a0d00 82%,#0c0a0d)}
+.stage:after{background:linear-gradient(#0c0a0db3,#0c0a0d00 18%),linear-gradient(#0c0a0d00 82%,#0c0a0d)}
 .txt{bottom:6.5vh;right:auto}}
 @media(prefers-reduced-motion:no-preference){
-.stage>img,.stage video{animation:dawn 2.6s cubic-bezier(.3,0,.2,1) both}@keyframes dawn{from{filter:brightness(0) contrast(1.5)}45%{filter:brightness(.42) contrast(1.3)}to{filter:none}}
-h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{animation-delay:.6s}h1 span:nth-child(2) b{animation-delay:.74s}h1 span:nth-child(3) b{animation-delay:.9s}@keyframes rise{from{transform:translateY(108%)}to{transform:none}}
+.set>*{animation:dawn 1.4s ease-out both,near 16s ease-in-out 1.4s infinite alternate}@keyframes dawn{from{filter:brightness(.25)}to{filter:none}}@keyframes near{to{transform:scale(1.07)}}
+h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{animation-delay:.1s}h1 span:nth-child(2) b{animation-delay:.2s}h1 span:nth-child(3) b{animation-delay:.3s}@keyframes rise{from{transform:translateY(108%)}to{transform:none}}
 .txt>*{animation:in 1s ease-out both .4s}.txt>:nth-child(2){animation-delay:.48s}.txt>:nth-child(3){animation-delay:.56s}.txt>:nth-child(4){animation-delay:.64s}.top{animation:in 1s ease-out both .3s}@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .js .beam:before{opacity:0}.js .beam.lit:before{opacity:1;animation:fallin 1.5s cubic-bezier(.3,.6,.2,1)}@keyframes fallin{from{opacity:0;clip-path:inset(0 0 100% 0)}25%{opacity:1}to{clip-path:inset(0)}}
 .js .prize picture img{filter:brightness(.05)}.js .prize.lit picture img{filter:none;animation:lamp 1.9s linear}@keyframes lamp{0%{filter:brightness(.04)}12%{filter:brightness(.55)}18%{filter:brightness(.08)}34%{filter:brightness(.1)}40%{filter:brightness(.8)}46%{filter:brightness(.35)}100%{filter:none}}
@@ -214,9 +215,9 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
 <body>
 
 <header class="hero" id="top">
-  <div class="stage"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/tb/face-m.webp"><img src="assets/tb/face.webp" alt="Каменное лицо высотой с дом над Тбилиси. Мастера на лесах рисуют ему брови и полируют кожу" width="1920" height="1080" fetchpriority="high"></picture><video id="hv" muted autoplay loop playsinline preload="none" aria-hidden="true"></video><canvas id="hc" width="720" height="1280" aria-hidden="true"></canvas>
+  <div class="stage"><div class="set"><picture><img src="assets/tb/hero-live.webp" alt="Команда мастеров выполняет большой портрет на латексе на террасе над Тбилиси, рядом операторы с камерами" width="1080" height="1920" fetchpriority="high"></picture><video id="hv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
     <div class="ttl"><h1><span class="i"><b>International</b></span> <span><b>Beauty</b></span> <span><b>Championship</b></span></h1></div></div>
-  <div class="top"><img src="assets/logo-horizontal.svg" alt="Beauty Games by Verbova Iryna" width="576" height="81"><nav><a href="#programma">Программа</a><a href="#ibv">Фото</a><a href="#irina">Организатор</a><a href="#uchastie">Цена</a><a href="#faq">Вопросы</a></nav></div>
+  <div class="top"><img src="assets/logo-horizontal.svg" alt="Beauty Games by Verbova Iryna" width="576" height="81"><nav><a href="#programma">Программа</a><a href="#sudi">Судьи</a><a href="#ibv">Фото</a><a href="#irina">Организатор</a><a href="#uchastie">Цена</a><a href="#faq">Вопросы</a></nav></div>
   <div class="txt">
     <div class="date">Tbilisi, April 8–13, 2027<img class="ge" src="assets/tb/ge.svg" alt="Грузия" width="27" height="18"></div>
     <p class="who">Чемпионат по перманенту и бизнесу в формате реалити-шоу для мастеров перманента и косметологов</p>
@@ -224,6 +225,20 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
     <a class="btn" href="#bron" data-p="0">Участвовать</a>
   </div>
 </header>
+
+<section class="kr" id="korotko">
+  <div class="in">
+    <h2 class="rv">Коротко <span class="gl">о главном</span></h2>
+    <dl>
+      <div><dt>Что это</dt><dd>Командный чемпионат из 5 этапов. Соревнуетесь в перманенте и в бизнесе, а мы снимаем об этом реалити.</dd></div>
+      <div><dt>Для кого</dt><dd>Мастера перманента и косметологи. Можно приехать без своей команды, мы познакомим.</dd></div>
+      <div><dt>Когда и где</dt><dd>8–13 апреля 2027 года, Тбилиси.</dd></div>
+      <div><dt>Сколько стоит</dt><dd>1680 € за участие в команде. Перелёт, жильё и питание отдельно. <a href="#uchastie">Что входит</a></dd></div>
+      <div><dt>За что борются</dt><dd>Гран-при для команды-победителя и награды за отдельные этапы.</dd></div>
+      <div><dt>Как попасть</dt><dd>Заявка, потом бронь 100 €. Остальное платишь частями до 8 апреля.</dd></div>
+    </dl>
+  </div>
+</section>
 
 <section class="art lt">
   <div class="tx">
@@ -238,9 +253,38 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
   </div>
 </section>
 
+<section class="six" id="programma">
+    <div class="scene" role="img" aria-label="Огромный портрет в золотой раме, за окнами Тбилиси. Команда мастеров превращает набросок в готовую картину"><picture><img src="assets/tb/day8-m.webp" alt="" width="900" height="1208" loading="lazy" draggable="false"></picture><canvas class="br"></canvas><picture><img src="assets/tb/day11-m.webp" alt="" width="900" height="1208" loading="lazy" draggable="false"></picture><picture><img src="assets/tb/day13-m2.webp" alt="" width="900" height="1208" loading="lazy" draggable="false"></picture><canvas class="cf"></canvas><p class="hint" aria-hidden="true"></p></div>
+    <div class="in"><h2 class="rv">Шесть дней <span class="gl">в&nbsp;Тбилиси</span></h2><p class="lead">5 этапов чемпионата.</p>
+    <ol class="dd">
+      <li><b class="n">8</b><span class="ap">апреля, этап чемпионата 1</span><h3>Квест и квиз</h3><p>Проверка логики и эрудиции, скорости мышления и умения принимать решения в сжатые сроки</p></li>
+      <li><b class="n">9</b><span class="ap">апреля, этап чемпионата 2</span><h3>PMU Art Battle</h3><p>Участники выполняют художественный портрет на латексе с использованием аппарата для перманентного макияжа. Плюс Mastermind 1: Reels</p></li>
+      <li><b class="n">10</b><span class="ap">апреля, этап чемпионата 3</span><h3>Званый ужин</h3><p>Вкус прибыли. Проект с нуля: от поиска ресурсов до продажи. Здесь команда отрабатывает переговоры, продажи и питчинг, которые понадобятся 11&nbsp;апреля. Плюс Mastermind 2</p></li>
+      <li><b class="n">11</b><span class="ap">апреля, этапы чемпионата 4 и 5</span><h3>Reels Battle, Beauty Talks, Beauty Pitch</h3><p>Чемпионат Reels для бьюти-бизнеса, переговоры и вечером защита проекта. Лига мастеров и лига руководителей. Плюс Mastermind 3</p></li>
+      <li><b class="n">12</b><span class="ap">апреля</span><h3>Ретрит</h3><p>По желанию экскурсия</p></li>
+      <li><b class="n">13</b><span class="ap">апреля</span><h3>Gala Dinner</h3><p>Вечером награждение чемпионов</p></li>
+    </ol>
+    </div>
+</section>
+
+<section class="lt jg" id="sudi">
+  <div class="in">
+    <h2 class="rv">Кто <span class="gl">судит</span></h2>
+    <p class="lead">На каждом этапе свои судьи. Итог подписывает главный судья.</p>
+    <!-- Когда Ирина назовёт судей: в .f вставить <img src="assets/people/ИМЯ.jpg" alt="Имя Фамилия" loading="lazy">, в h3 имя, в p регалии -->
+    <ul class="ju">
+      <li><h3>Главный судья</h3><p>Перманент, PMU Art Battle</p><span>Имя объявим здесь</span></li>
+      <li><h3>Коучи и приглашённые судьи</h3><p>Остальные этапы</p><span>Имена объявим здесь</span></li>
+      <li><h3>Зрители</h3><p>Голосуют вместе с судьями в Reels Battle</p></li>
+    </ul>
+    <div class="ev"><h3>Что оценивают на званом ужине</h3><ul><li><b>Бутстрэппинг.</b> Найти ресурсы без бюджета: бартер, отсрочка, доля от выручки</li><li><b>Переговоры.</b> Расположить к себе незнакомого человека и договориться</li><li><b>Продакшн.</b> Продумать меню, уложиться в сроки и себестоимость, соблюсти санитарию</li><li><b>Ценообразование.</b> Обосновать цену готового блюда</li><li><b>Питчинг.</b> Продать судьям вкус, историю блюда, подачу и сервис</li></ul></div>
+    <p class="note">Правила и критерии остальных этапов участницы получат до начала чемпионата.</p>
+  </div>
+</section>
+
 <section class="teams" id="komandy">
   <div class="haze" aria-hidden="true"><img src="assets/tb/ua.webp" alt=""><img src="assets/tb/it.webp" alt=""><img src="assets/tb/pl.webp" alt=""><img src="assets/tb/ge.svg" alt=""><img src="assets/tb/ro.webp" alt=""><img src="assets/tb/de.webp" alt=""><img src="assets/tb/bg.webp" alt=""><img src="assets/tb/il.webp" alt=""><img src="assets/tb/cz.webp" alt=""></div>
-  <img class="tp" src="assets/tb/team.webp" alt="Команда мастеров пишет портрет на террасе над Тбилиси, вокруг съёмочная группа" width="1080" height="1350" loading="lazy">
+  <img class="tp" src="assets/tb/team-hall.webp" alt="Команда мастеров вместе выполняет портрет на латексе, в глубине зала работает другая команда" width="1080" height="1350" loading="lazy">
   <div class="in">
     <h2 class="rv">Одна команда<br><span class="gl">Разные таланты</span></h2>
     <p class="lead">В команде до 10 специалистов, и у каждого своя сильная сторона. Вместе вы проходите 5 этапов, а мы снимаем это как реалити.</p>
@@ -253,22 +297,6 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
     <a class="btn gh" id="tj" href="#bron" data-p="0">Вступить в команду</a>
     <a class="own" href="#bron" data-p="3">Хочу собрать свою команду</a>
   </div>
-</section>
-
-<section class="six" id="programma">
-    <div class="scene" role="img" aria-label="Огромный портрет в золотой раме, за окнами Тбилиси. Команда мастеров превращает набросок в готовую картину"><picture><img src="assets/tb/day8-m.webp" alt="" width="900" height="1208" loading="lazy" draggable="false"></picture><canvas class="br"></canvas><picture><img src="assets/tb/day11-m.webp" alt="" width="900" height="1208" loading="lazy" draggable="false"></picture><picture><img src="assets/tb/day13-m2.webp" alt="" width="900" height="1208" loading="lazy" draggable="false"></picture><canvas class="cf"></canvas><p class="hint" aria-hidden="true"></p></div>
-    <div class="in"><h2 class="rv">Шесть дней <span class="gl">в&nbsp;Тбилиси</span></h2><p class="lead">5 этапов чемпионата.</p>
-    <ol class="dd">
-      <li><b class="n">8</b><span class="ap">апреля, этап чемпионата 1</span><h3>Квест и квиз</h3><p>Проверка логики и эрудиции, скорости мышления и умения принимать решения в сжатые сроки</p></li>
-      <li><b class="n">9</b><span class="ap">апреля, этап чемпионата 2</span><h3>PMU Art Battle</h3><p>Участники выполняют художественный портрет на латексе с использованием аппарата для перманентного макияжа. Плюс Mastermind 1: Reels</p></li>
-      <li><b class="n">10</b><span class="ap">апреля, этап чемпионата 3</span><h3>Званый ужин</h3><p>Вкус прибыли. Проект с нуля: от поиска ресурсов до продажи. Здесь команда отрабатывает переговоры, продажи и питчинг, которые понадобятся 11&nbsp;апреля. Плюс Mastermind 2</p>
-        <div class="ev"><h4>Что оценивают судьи</h4><ul><li><b>Бутстрэппинг.</b> Найти ресурсы без бюджета: бартер, отсрочка, доля от выручки</li><li><b>Переговоры.</b> Расположить к себе незнакомого человека и договориться</li><li><b>Продакшн.</b> Продумать меню, уложиться в сроки и себестоимость, соблюсти санитарию</li><li><b>Ценообразование.</b> Обосновать цену готового блюда</li><li><b>Питчинг.</b> Продать судьям вкус, историю блюда, подачу и сервис</li></ul></div></li>
-      <li><b class="n">11</b><span class="ap">апреля, этапы чемпионата 4 и 5</span><h3>Reels Battle, Beauty Talks, Beauty Pitch</h3><p>Чемпионат Reels для бьюти-бизнеса, переговоры и вечером защита проекта. Лига мастеров и лига руководителей. Плюс Mastermind 3</p></li>
-      <li><b class="n">12</b><span class="ap">апреля</span><h3>Ретрит</h3><p>По желанию экскурсия</p></li>
-      <li><b class="n">13</b><span class="ap">апреля</span><h3>Gala Dinner</h3><p>Вечером награждение чемпионов</p></li>
-    </ol>
-    <div class="jd"><h3>Как судят</h3><ul><li><b>На каждом этапе свои судьи.</b> Это коучи, которые ведут обучение, и приглашённые судьи.</li><li><b>Итог подписывает главный судья.</b></li><li><b>В Reels Battle голосуют ещё и зрители.</b></li><li>Имена судей объявляем на этой странице поэтапно.</li></ul></div>
-    </div>
 </section>
 
 <section class="prize beam" id="fond">
@@ -323,7 +351,11 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
       <div class="tk rv"><div class="tb"><h3>Отдельные этапы</h3><p>Один или несколько этапов чемпионата на выбор, кроме званого ужина. За них свои награды, за Гран-при борются только команды.</p></div>
         <div class="ts"><a class="btn gh" href="#bron" data-p="2">Узнать цену</a></div></div>
     </div>
-    <p class="note">Бронь 100 €, остальное тремя платежами до 8 апреля. Gala Dinner отдельно: 250 €.<br><b>Не входит в цену:</b> перелёт, страховка, жильё, питание, трансфер и экскурсия.<br>Есть вопрос до брони? <a href="https://t.me/beauty_games_pro" target="_blank" rel="noopener">Напиши в Telegram</a></p>
+    <div class="py">
+      <div><h3>Как платить</h3><ol><li>Бронь 100 € после заявки. Она входит в цену и закрепляет место.</li><li>30 % остатка до 21 января</li><li>30 % остатка в марте</li><li>Всё остальное до 8 апреля</li></ol></div>
+      <div><h3>Не входит в цену</h3><ul><li>Перелёт и страховка</li><li>Жильё и трансфер</li><li>Питание</li><li>Экскурсия</li></ul></div>
+    </div>
+    <p class="note">Gala Dinner для тех, у кого он не входит в участие: 250 €. Есть вопрос до брони? <a href="https://t.me/beauty_games_pro" target="_blank" rel="noopener">Напиши в Telegram</a></p>
   </div>
 </section>
 
@@ -334,13 +366,11 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
       <details><summary>Я косметолог. Что мне делать на чемпионате?</summary><p>В команде тебя ждут этапы, где перманент не нужен: квест и квиз, званый ужин, Reels Battle, переговоры и защита проекта. Ещё есть отдельный онлайн-чемпионат по губам с индивидуальным зачётом: делаешь работу у себя и присылаешь фото. Какие нужны ракурсы, подскажем после заявки.</p></details>
       <details><summary>У меня нет команды. Можно?</summary><p>Да. Оставь заявку, и мы познакомим тебя с командой.</p></details>
       <details><summary>Можно участвовать без команды?</summary><p>Да, в отдельных этапах: портрет, рилсы, переговоры. За них есть свои награды, но Гран-при получает только команда. Стоимость пришлём после заявки.</p></details>
-      <details><summary>Мне хватит опыта?</summary><p>Отбора нет. В команде у каждого своя сильная сторона: отметь в заявке, что у тебя получается лучше всего.</p></details>
+      <details><summary>Мне хватит опыта?</summary><p>Да, опыт может быть любым. В команде у каждого своя сильная сторона: отметь в заявке, что у тебя получается лучше всего.</p></details>
       <details><summary>Что я получу, если команда не победит?</summary><p>Награды есть и за отдельные этапы. А Mastermind, онлайн-библиотека, бизнес-обучение в подарок и съёмки в реалити входят в участие при любом результате.</p></details>
       <details><summary>Меня будут снимать?</summary><p>Да, если ты в команде: снимаем этапы, подготовку и интервью для реалити. Гости могут попасть в общие планы.</p></details>
       <h3>Деньги</h3>
-      <details><summary>Как оплатить?</summary><p>Сначала бронь 100 €, одинаковая для всех: реквизиты пришлём после заявки. Остальное делим на три платежа: в январе, в марте и до 8 апреля.</p></details>
-      <details><summary>Сколько ещё взять с собой?</summary><p>Отдельно оплачиваешь билеты, страховку, жильё, питание и трансфер. Gala Dinner уже входит в участие в команде, остальным 250 €.</p></details>
-      <details><summary>Что если я не смогу поехать?</summary><p>Бронь не возвращаем, но её можно перенести на следующий сезон или передать другому человеку. Если помешает форс-мажор, перенесём событие или вернём деньги по условиям оферты.</p></details>
+      <details><summary>Что если я не смогу поехать?</summary><p>Бронь не возвращаем, но её можно перенести на следующий сезон или передать другому человеку. Если помешает форс-мажор, перенесём событие или вернём деньги по условиям <a href="oferta.html">оферты</a>.</p></details>
       <h3>Поездка</h3>
       <details><summary>Где всё проходит?</summary><p>В Тбилиси. Адрес площадки пришлём участницам заранее. Жильё лучше выбирать после этого, чтобы жить рядом.</p></details>
       <details><summary>Нужны виза и страховка?</summary><p>Граждане Украины, стран ЕС и Израиля въезжают в Грузию без визы. Медицинская страховка обязательна: на весь срок поездки, с покрытием от 30 000 лари, на английском или грузинском. Перед вылетом проверь правила ещё раз.</p></details>
@@ -393,25 +423,13 @@ h1 b{animation:rise 1.25s cubic-bezier(.16,1,.3,1) both}h1 span:nth-child(1) b{a
 <script src="leads.js"></script>
 <script>
 {
-  // Живой фон: картинка видна сразу, ролик проявляется поверх, когда реально пошёл
-  // Телефон в экономии заряда ролик не запускает: тогда на холсте идут 48 лёгких кадров из него же
-  const hv = document.getElementById('hv'), hc = document.getElementById('hc'), tall = matchMedia('(max-aspect-ratio:1/1)').matches;
-  let played = false;
-  const frames = () => {
-    if (played || !tall) return;
-    played = true; hv.remove();
-    const N = 48, c = hc.getContext('2d'), im = Array.from({ length: N }, (_, k) => { const i = new Image(); i.src = `assets/tb/hf2/${String(k + 1).padStart(2, '0')}.webp`; return i; });
-    Promise.all(im.map(i => i.decode())).then(() => {
-      let vis = true; new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(hc);
-      hc.classList.add('on');
-      const draw = t => { if (vis) { const x = t / 1000 * 6 % N, k = x | 0; c.globalAlpha = 1; c.drawImage(im[k], 0, 0, 720, 1280); c.globalAlpha = x - k; c.drawImage(im[(k + 1) % N], 0, 0, 720, 1280); } requestAnimationFrame(draw); };
-      requestAnimationFrame(draw);
-    }).catch(() => {});
-  };
-  hv.addEventListener('timeupdate', () => { if (!played && hv.currentTime > .1) { played = true; hv.classList.add('on'); } });
-  hv.src = tall ? 'assets/video/face-m2.mp4' : 'assets/video/face2.mp4';
-  hv.play().catch(frames);
-  setTimeout(frames, 6000);
+  // Первый экран: сразу видна картинка, ролик проявляется, когда пошёл. Не пошёл (экономия заряда, трафика) — остаётся картинка
+  const hv = document.getElementById('hv');
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
+    hv.addEventListener('timeupdate', () => { if (hv.currentTime > .1) hv.classList.add('on'); });
+    hv.src = 'assets/video/hero-live.mp4';
+    new IntersectionObserver(e => { if (e[0].isIntersecting) hv.play().catch(() => {}); else hv.pause(); }).observe(hv);
+  }
   // Блоки выезжают при прокрутке
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rv,.fmt li').forEach(e => rv.observe(e));
